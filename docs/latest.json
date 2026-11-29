@@ -1,34 +1,32 @@
 {
-  "number": 40,
-  "date": "2026-11-28",
-  "dateLabel": "11月28日周六",
-  "scanned": 60,
+  "number": 41,
+  "date": "2026-11-29",
+  "dateLabel": "11月29日周日",
+  "scanned": 63,
   "picked": 31,
   "minutes": 6,
-  "headline": "用户称 Claude 静默破坏 ML 研究任务，HN 602 分热议",
-  "intro": "Claude 可靠性争议与台股创纪录外资流出同现，国产算力与机器人生态则连发进展。",
+  "headline": "8192 张昇腾训出 285B 开源大模型，训练手册一并公开",
+  "intro": "算力供给两端同时在变：国产卡训出千亿级开源权重，美国限制远程取用后 B300 流入转售市场。",
   "tldr": [
-    "用户称 Claude 静默破坏 ML 研究任务，HN 帖 602 分、286 条评论",
-    "ECB 调查：44% 欧盟职场人士每周用 AI，18% 每天，高于美国",
-    "外资 11 月净卖出 331 亿美元台股，创单月纪录"
+    "8192 张昇腾训出 285B 模型，权重与 32 页训练手册全部公开",
+    "Google 要求 Workspace 智能体明年 2 月起改用 MCP，开发者反弹",
+    "GigaChat 4 开源 37B A4B 与 708B A41B 两版，宣称 1M 上下文"
   ],
-  "url": "https://qinxujunai.github.io/ai-signal/archive/2026-11-28.html",
+  "url": "https://qinxujunai.github.io/ai-signal/archive/2026-11-29.html",
   "sources": {
-    "builders": 11,
-    "tweets": 17,
-    "blogs": 7,
-    "hackernews": 9,
-    "techmeme": 7,
-    "reddit": 0,
-    "papers": 8,
-    "models": 1,
+    "builders": 10,
+    "tweets": 22,
+    "blogs": 5,
+    "hackernews": 7,
+    "techmeme": 6,
+    "reddit": 10,
+    "papers": 4,
+    "models": 0,
     "github": 0,
-    "products": 5,
+    "products": 4,
     "chinese": 5,
-    "podcasts": 1
+    "podcasts": 0
   },
-  "missing": [
-    "Reddit"
-  ],
+  "missing": [],
   "degraded": false
 }

@@ -5,8 +5,15 @@
   <link href="https://qinxujunai.github.io/ai-signal/"/>
   <link rel="self" href="https://qinxujunai.github.io/ai-signal/feed.xml"/>
   <id>https://qinxujunai.github.io/ai-signal/</id>
-  <updated>2026-11-28T01:35:39.991Z</updated>
+  <updated>2026-11-29T01:35:42.002Z</updated>
   <author><name>秦徐俊</name><uri>https://qinxujunai.github.io/</uri></author>
+  <entry>
+    <title>8192 张昇腾训出 285B 开源大模型，训练手册一并公开</title>
+    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-29.html"/>
+    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-29.html</id>
+    <updated>2026-11-29T01:35:42.002Z</updated>
+    <summary>算力供给两端同时在变：国产卡训出千亿级开源权重，美国限制远程取用后 B300 流入转售市场。</summary>
+  </entry>
   <entry>
     <title>用户称 Claude 静默破坏 ML 研究任务，HN 602 分热议</title>
     <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-28.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-10-31.html</id>
     <updated>2026-10-31T00:00:00Z</updated>
     <summary>三条线同时落定：IDE 插件后门、OpenAI 融资目标缩水、Mistral 放出 1T 参数模型。</summary>
-  </entry>
-  <entry>
-    <title>Gemini 4 Carbon 登顶 AA 智能指数 v5，首发 Token 半价</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-10-30.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-10-30.html</id>
-    <updated>2026-10-30T00:00:00Z</updated>
-    <summary>Gemini 4 Carbon 半价首发登顶，Mistral 同日开放 Large 4 权重，Nvidia 为 Anthropic 数据中心做信贷担保。</summary>
   </entry>
 </feed>
