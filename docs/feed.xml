@@ -5,8 +5,15 @@
   <link href="https://qinxujunai.github.io/ai-signal/"/>
   <link rel="self" href="https://qinxujunai.github.io/ai-signal/feed.xml"/>
   <id>https://qinxujunai.github.io/ai-signal/</id>
-  <updated>2026-11-29T01:35:42.002Z</updated>
+  <updated>2026-11-30T01:35:52.703Z</updated>
   <author><name>秦徐俊</name><uri>https://qinxujunai.github.io/</uri></author>
+  <entry>
+    <title>21 名密码学家组建复盘组，回应 Anthropic 密码分析突破传闻</title>
+    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-30.html"/>
+    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-30.html</id>
+    <updated>2026-11-30T01:35:52.703Z</updated>
+    <summary>今天的线索都在往同一处撞：密码学、模型质量、芯片分配，但几乎每条都还缺一手证据。</summary>
+  </entry>
   <entry>
     <title>8192 张昇腾训出 285B 开源大模型，训练手册一并公开</title>
     <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-29.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-01.html</id>
     <updated>2026-11-01T00:00:00Z</updated>
     <summary>两条线同时收紧：OpenAI 募资不到目标一半、美股因 AI 支出下跌；一个分享链接就能接管 ChatGPT 账号。</summary>
-  </entry>
-  <entry>
-    <title>Claude Code 的 VS Code 扩展在 Cursor 市场被植入后门</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-10-31.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-10-31.html</id>
-    <updated>2026-10-31T00:00:00Z</updated>
-    <summary>三条线同时落定：IDE 插件后门、OpenAI 融资目标缩水、Mistral 放出 1T 参数模型。</summary>
   </entry>
 </feed>
