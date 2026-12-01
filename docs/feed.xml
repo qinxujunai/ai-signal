@@ -5,8 +5,15 @@
   <link href="https://qinxujunai.github.io/ai-signal/"/>
   <link rel="self" href="https://qinxujunai.github.io/ai-signal/feed.xml"/>
   <id>https://qinxujunai.github.io/ai-signal/</id>
-  <updated>2026-11-30T01:35:52.703Z</updated>
+  <updated>2026-12-01T01:35:47.606Z</updated>
   <author><name>秦徐俊</name><uri>https://qinxujunai.github.io/</uri></author>
+  <entry>
+    <title>Anthropic 公布格密码学数学结果，称无实际后果</title>
+    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-01.html"/>
+    <id>https://qinxujunai.github.io/ai-signal/archive/2026-12-01.html</id>
+    <updated>2026-12-01T01:35:47.606Z</updated>
+    <summary>密码学界为一份格密码分析结果当日组队审查，OpenAI 内部同时叫停同类数学研究。</summary>
+  </entry>
   <entry>
     <title>21 名密码学家组建复盘组，回应 Anthropic 密码分析突破传闻</title>
     <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-30.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-02.html</id>
     <updated>2026-11-02T00:00:00Z</updated>
     <summary>OpenAI 调整额度，沙特阿美以 26 亿美元入股 Humain，Hyperbolic 融资 3000 万美元，AI 的用量与资本正在被重新定价。</summary>
-  </entry>
-  <entry>
-    <title>ChatGPT 分享链接漏洞可接管账号，Parameter Labs 披露沙盒逃逸</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-01.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-01.html</id>
-    <updated>2026-11-01T00:00:00Z</updated>
-    <summary>两条线同时收紧：OpenAI 募资不到目标一半、美股因 AI 支出下跌；一个分享链接就能接管 ChatGPT 账号。</summary>
   </entry>
 </feed>
