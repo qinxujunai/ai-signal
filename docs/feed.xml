@@ -5,8 +5,15 @@
   <link href="https://qinxujunai.github.io/ai-signal/"/>
   <link rel="self" href="https://qinxujunai.github.io/ai-signal/feed.xml"/>
   <id>https://qinxujunai.github.io/ai-signal/</id>
-  <updated>2026-12-01T01:35:47.606Z</updated>
+  <updated>2026-12-02T01:35:53.813Z</updated>
   <author><name>秦徐俊</name><uri>https://qinxujunai.github.io/</uri></author>
+  <entry>
+    <title>Anthropic 密码分析论文标题泄露，实用影响尚无定论</title>
+    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-02.html"/>
+    <id>https://qinxujunai.github.io/ai-signal/archive/2026-12-02.html</id>
+    <updated>2026-12-02T01:35:53.813Z</updated>
+    <summary>今天安全侧的消息都还停留在传闻阶段，而工程侧的成本与工效数据已经非常具体。</summary>
+  </entry>
   <entry>
     <title>Anthropic 公布格密码学数学结果，称无实际后果</title>
     <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-01.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-03.html</id>
     <updated>2026-11-03T04:17:02.645Z</updated>
     <summary>部分投资人对 Anthropic 的 IPO 估值更为谨慎；研究者探索 AI 直接修改模型权重。</summary>
-  </entry>
-  <entry>
-    <title>OpenAI 合并 ChatGPT 与 Codex 的用量限制</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-02.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-02.html</id>
-    <updated>2026-11-02T00:00:00Z</updated>
-    <summary>OpenAI 调整额度，沙特阿美以 26 亿美元入股 Humain，Hyperbolic 融资 3000 万美元，AI 的用量与资本正在被重新定价。</summary>
   </entry>
 </feed>
