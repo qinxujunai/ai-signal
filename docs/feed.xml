@@ -5,8 +5,15 @@
   <link href="https://qinxujunai.github.io/ai-signal/"/>
   <link rel="self" href="https://qinxujunai.github.io/ai-signal/feed.xml"/>
   <id>https://qinxujunai.github.io/ai-signal/</id>
-  <updated>2026-12-02T01:35:53.813Z</updated>
+  <updated>2026-12-03T01:36:02.215Z</updated>
   <author><name>秦徐俊</name><uri>https://qinxujunai.github.io/</uri></author>
+  <entry>
+    <title>Amazon 发布首个开源权重模型 Ergo，量子位称万亿参数</title>
+    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-03.html"/>
+    <id>https://qinxujunai.github.io/ai-signal/archive/2026-12-03.html</id>
+    <updated>2026-12-03T01:36:02.215Z</updated>
+    <summary>Amazon 开源权重、Meta 租 Google TPU、有人提议 RSI 前须先公开部署 90 天：成本和准入门槛正同时被改写。</summary>
+  </entry>
   <entry>
     <title>Anthropic 密码分析论文标题泄露，实用影响尚无定论</title>
     <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-02.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-04.html</id>
     <updated>2026-11-04T01:35:52.458Z</updated>
     <summary>同一天里，编码推理账单被打到十分之一，模型回答开始带密码学出处签名——省钱与验真两条线同时推进。</summary>
-  </entry>
-  <entry>
-    <title>Anthropic 三季度营收 170 亿美元，部分投资人倾向更谨慎估值</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-03.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-03.html</id>
-    <updated>2026-11-03T04:17:02.645Z</updated>
-    <summary>部分投资人对 Anthropic 的 IPO 估值更为谨慎；研究者探索 AI 直接修改模型权重。</summary>
   </entry>
 </feed>

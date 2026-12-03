@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<meta name="x-apple-disable-message-reformatting">
+<title>Amazon 发布首个开源权重模型 Ergo，量子位称万亿参数 · AI Signal 2026-12-03</title>
+<meta name="description" content="Amazon 开源权重、Meta 租 Google TPU、有人提议 RSI 前须先公开部署 90 天：成本和准入门槛正同时被改写。">
+<meta name="ai-signal-updated-at" content="2026-12-03T01:36:02.215Z">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%231d1d1f'/%3E%3Ccircle cx='4.5' cy='8' r='1.6' fill='%23fff'/%3E%3Ccircle cx='8' cy='8' r='1.6' fill='%23fff'/%3E%3Ccircle cx='11.5' cy='8' r='1.6' fill='%23fff' fill-opacity='.4'/%3E%3C/svg%3E">
+</head>
+<body style="margin:0;padding:0;background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;color:#1d1d1f;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:#ffffff;">Amazon 开源权重、Meta 租 Google TPU、有人提议 RSI 前须先公开部署 90 天：成本和准入门槛正同时被改写。</div>
+<div style="position:sticky;top:0;z-index:10;background:rgba(255,255,255,0.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,0.08);">
+<div style="max-width:640px;margin:0 auto;padding:0 24px;height:48px;display:flex;align-items:center;justify-content:space-between;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;">
+<span style="display:flex;align-items:center;gap:14px;"><a data-qxj-back hidden style="font-size:13px;color:#1d1d1f;text-decoration:none;">‹ 返回</a><a href="../" style="font-size:15px;font-weight:600;color:#1d1d1f;text-decoration:none;letter-spacing:-0.1px;">AI Signal</a></span>
+<span style="font-size:13px;"><a href="../archive/" style="color:#0066cc;text-decoration:none;">往期 ›</a></span>
+</div></div><script>(function(){try{var u=sessionStorage.getItem('qxj.back'),a=document.querySelector('[data-qxj-back]');if(!u||!a||u.indexOf(location.origin+'/')!==0)return;a.href=u;a.hidden=false;a.addEventListener('click',function(e){if(document.referrer&&document.referrer.split('#')[0]===u.split('#')[0]){e.preventDefault();history.back();}});}catch(e){}})();</script>
+<main>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;" bgcolor="#ffffff">
+<tr><td align="center" style="padding:0 24px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;">
+    
+<tr><td style="padding:40px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr>
+      
+      <td align="left" style="font-size:13px;color:#6e6e73;font-variant-numeric:tabular-nums;">第 45 期 · 12月3日周四</td>
+    </tr>
+  </table>
+  <div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:32px;line-height:1.22;font-weight:700;color:#1d1d1f;letter-spacing:-0.6px;margin-top:12px;"><h1 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">Amazon 发布首个开源权重模型 Ergo，量子位称万亿参数</h1></div>
+  <div style="font-size:19px;line-height:1.55;color:#424245;margin-top:14px;letter-spacing:-0.1px;">Amazon 开源权重、Meta 租 Google TPU、有人提议 RSI 前须先公开部署 90 天：成本和准入门槛正同时被改写。</div>
+  <div style="font-size:13px;color:#6e6e73;margin-top:18px;font-variant-numeric:tabular-nums;">从 89 条新内容里选了 36 条 · 约 6 分钟读完</div>
+</td></tr>
+    
+    
+<tr><td style="padding:28px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f5f5f7;border-radius:18px;" bgcolor="#f5f5f7">
+    <tr><td style="padding:20px 24px 16px 24px;">
+      <div style="font-size:13px;font-weight:600;color:#6e6e73;margin-bottom:6px;">30 秒读完</div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="24" valign="top" style="width:24px;padding:6px 0;font-size:16px;line-height:1.6;font-weight:600;color:#1d1d1f;font-variant-numeric:tabular-nums;">1</td><td valign="top" style="padding:6px 0;font-size:16px;line-height:1.6;color:#1d1d1f;">Amazon 首个开源权重模型 Ergo：量子位称万亿参数、2200 Token/s</td></tr></table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="24" valign="top" style="width:24px;padding:6px 0;font-size:16px;line-height:1.6;font-weight:600;color:#1d1d1f;font-variant-numeric:tabular-nums;">2</td><td valign="top" style="padding:6px 0;font-size:16px;line-height:1.6;color:#1d1d1f;">Meta 拟以数十亿美元级交易，租 Google-Blackstone 约 375MW TPU</td></tr></table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="24" valign="top" style="width:24px;padding:6px 0;font-size:16px;line-height:1.6;font-weight:600;color:#1d1d1f;font-variant-numeric:tabular-nums;">3</td><td valign="top" style="padding:6px 0;font-size:16px;line-height:1.6;color:#1d1d1f;">DeepMind 一周连发 Gemini 4 四款：Hydrogen、Carbon、Argon、Neon</td></tr></table>
+    </td></tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:44px 0 0 0;">
+  <div style="font-size:13px;font-weight:600;color:#6e6e73;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">头条</h2></div>
+  <a href="https://www.qbitai.com/2026/12/514404.html" target="_blank" style="display:block;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:26px;line-height:1.3;font-weight:700;letter-spacing:-0.4px;color:#1d1d1f;text-decoration:none;margin-top:8px;">Amazon 发布首个开源权重模型 Ergo，主打 Coding 与万亿参数</a>
+  <div style="font-size:17px;line-height:1.7;color:#424245;margin-top:12px;">量子位报道「云计算一哥」发布首个开源大模型，参数规模达万亿、推理速度 2200 Token/s，标题称「有美版 DeepSeek 那味儿」。Product Hunt 上的 Amazon Ergo 定位为开放权重编码模型，标称 400+ tokens/sec。</div>
+  <div style="font-size:17px;line-height:1.7;color:#424245;margin-top:12px;"><span style="font-weight:600;color:#1d1d1f;">为什么重要。</span>开放权重阵营多了一个超大厂玩家，做编码 agent 的团队多了一个可自托管的候选基座，成本结构会直接受影响。</div>
+  <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 2/3">●●</span><span style="color:#d2d2d7;letter-spacing:1px;">●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://www.qbitai.com/2026/12/514404.html" target="_blank" style="color:#0066cc;text-decoration:none;">量子位 ›</a>&nbsp;&nbsp; <a href="https://www.producthunt.com/products/amazon-ergo" target="_blank" style="color:#0066cc;text-decoration:none;">Product Hunt ›</a></div>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">要闻</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">8 条</td>
+    </tr>
+    
+    <tr><td colspan="2" style="padding:12px 0 20px 0;">
+      <a href="https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">Nvidia 与 SpaceX 合作把数据中心送上太空，明年计划送 72 颗 Rubin</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">Hacker News 上该消息 310 分、891 条评论。量子位补充：黄仁勋缺席 GTC，英伟达旗舰开源模型更新主攻 Coding 和 Agent，并计划明年把 72 颗 Rubin 送进太空。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">商业</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 3/3">●●●</span><span style="color:#d2d2d7;letter-spacing:1px;"></span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880" target="_blank" style="color:#0066cc;text-decoration:none;">Hacker News · 310 分 ›</a>&nbsp;&nbsp; <a href="https://news.ycombinator.com/item?id=50730556" target="_blank" style="color:#0066cc;text-decoration:none;">讨论 ›</a>&nbsp;&nbsp; <a href="https://www.qbitai.com/2026/12/514331.html" target="_blank" style="color:#0066cc;text-decoration:none;">量子位 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://www.bloomberg.com/news/articles/2026-12-02/meta-nears-deal-to-lease-ai-chips-from-google-blackstone-venture?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjIzODg0NywiZXhwIjoxNzk2ODQzNjQ3LCJhcnRpY2xlSWQiOiJUUEY5T01LSzNOWTgwMCIsImJjb25uZWN0SWQiOiJEQ0FGMjNFM0YyMkE0Qzk5OTM0RUMyRDEwNkM0ODc0NyJ9.3AhxERVYqP0-QEuZUykWJ5j8SFooDcVzIPKk6kljsUs" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">Meta 接近达成数百亿美元级交易，租 Google-Blackstone 约 375MW TPU</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">据 Bloomberg，Meta 接近敲定两笔各自可能价值数百亿美元的交易：从 Google 与 Blackstone 合资的 Crux AI 租用约 375MW TPU，以及租用 Google Cloud 容量。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">商业</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 1/3">●</span><span style="color:#d2d2d7;letter-spacing:1px;">●●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://www.bloomberg.com/news/articles/2026-12-02/meta-nears-deal-to-lease-ai-chips-from-google-blackstone-venture?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjIzODg0NywiZXhwIjoxNzk2ODQzNjQ3LCJhcnRpY2xlSWQiOiJUUEY5T01LSzNOWTgwMCIsImJjb25uZWN0SWQiOiJEQ0FGMjNFM0YyMkE0Qzk5OTM0RUMyRDEwNkM0ODc0NyJ9.3AhxERVYqP0-QEuZUykWJ5j8SFooDcVzIPKk6kljsUs" target="_blank" style="color:#0066cc;text-decoration:none;">Bloomberg · Techmeme ›</a>&nbsp;&nbsp; <a href="https://www.techmeme.com/261202/p35#a261202p35" target="_blank" style="color:#0066cc;text-decoration:none;">讨论 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://www.dwarkesh.com/p/no-internal-external-gap" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">Dwarkesh Patel 提议：模型用于 RSI 前须先公开部署 90 天以上</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">他主张 AI 实验室必须先在公开环境部署模型 90 天以上，才能用它做递归自我改进，理由是「对公众太危险的模型，对 RSI 也一样危险」。相关讨论在 HN 拿到 521 分、340 条评论。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">安全与政策</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 2/3">●●</span><span style="color:#d2d2d7;letter-spacing:1px;">●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://www.dwarkesh.com/p/no-internal-external-gap" target="_blank" style="color:#0066cc;text-decoration:none;">Dwarkesh Podcast · Techmeme ›</a>&nbsp;&nbsp; <a href="https://www.techmeme.com/261202/p43#a261202p43" target="_blank" style="color:#0066cc;text-decoration:none;">讨论 ›</a>&nbsp;&nbsp; <a href="https://www.dwarkesh.com/p/no-internal-external-gap" target="_blank" style="color:#0066cc;text-decoration:none;">Hacker News · 521 分 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://www.reuters.com/business/media-telecom/openai-spacex-reach-deal-bring-openai-models-grok-build-2026-12-03/" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">OpenAI 与 SpaceX 达成协议，把模型接入原 Cursor 的 Grok Build</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">据 Reuters，双方协议将把 OpenAI 模型接入 Grok Build（原 Cursor）；OpenAI 曾在 8 月表示计划停止向 Cursor 提供模型。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">商业</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 1/3">●</span><span style="color:#d2d2d7;letter-spacing:1px;">●●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://www.reuters.com/business/media-telecom/openai-spacex-reach-deal-bring-openai-models-grok-build-2026-12-03/" target="_blank" style="color:#0066cc;text-decoration:none;">Reuters · Techmeme ›</a>&nbsp;&nbsp; <a href="https://www.techmeme.com/261202/p44#a261202p44" target="_blank" style="color:#0066cc;text-decoration:none;">讨论 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">NSA、CISA、ONCD：AI 公司披露的密码学问题不构成「立即且广泛的威胁」</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">三家机构称，美国 AI 公司披露的发现影响部分在用的密码学，但当前不构成「立即且广泛的威胁」。同期 HN 上 WireGuard 作者 zx2c4 的帖子（448 分、100 评论）在讨论后量子 WireGuard 与 WireGuard v2。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">安全与政策</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 2/3">●●</span><span style="color:#d2d2d7;letter-spacing:1px;">●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance" target="_blank" style="color:#0066cc;text-decoration:none;">The Record · Techmeme ›</a>&nbsp;&nbsp; <a href="https://www.techmeme.com/261202/p33#a261202p33" target="_blank" style="color:#0066cc;text-decoration:none;">讨论 ›</a>&nbsp;&nbsp; <a href="https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html" target="_blank" style="color:#0066cc;text-decoration:none;">Hacker News · 448 分 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://www.npr.org/2026/12/01/nx-s1-6059384/congress-nvidia-jensen-huang-hearings" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">议员称黄仁勋对国家安全「故意视而不见」，Nvidia 总法律顾问证词与其矛盾</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">众议员 Brian Mast 表示，Nvidia 总法律顾问 Tim Teter 的证词与委员会领导一天前从黄仁勋处听到的说法「绝对」矛盾；NPR 报道议员用「故意视而不见」形容黄仁勋在国家安全问题上的态度。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">安全与政策</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 2/3">●●</span><span style="color:#d2d2d7;letter-spacing:1px;">●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://www.npr.org/2026/12/01/nx-s1-6059384/congress-nvidia-jensen-huang-hearings" target="_blank" style="color:#0066cc;text-decoration:none;">Hacker News · 136 分 ›</a>&nbsp;&nbsp; <a href="https://news.ycombinator.com/item?id=50731700" target="_blank" style="color:#0066cc;text-decoration:none;">讨论 ›</a>&nbsp;&nbsp; <a href="https://www.cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html" target="_blank" style="color:#0066cc;text-decoration:none;">CNBC · Techmeme ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">Google 官方博客上线 Gemini 4 Live 与 Gemini 4 Live Translate 两个产品，HN 上 123 分、21 条评论。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">产品</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 1/3">●</span><span style="color:#d2d2d7;letter-spacing:1px;">●●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank" style="color:#0066cc;text-decoration:none;">Hacker News · 123 分 ›</a>&nbsp;&nbsp; <a href="https://news.ycombinator.com/item?id=50732125" target="_blank" style="color:#0066cc;text-decoration:none;">讨论 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://www.axios.com/pro/fintech-deals/2026/12/02/narrative-30m-bank-compliance-ai" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">Narrative 结束隐身，融资 3000 万美元做银行合规审查 agent</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">该公司为银行构建合规审查 agent，本轮共 3000 万美元，其中 2500 万美元 A 轮由 Threshold 领投（Axios）。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">商业</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 1/3">●</span><span style="color:#d2d2d7;letter-spacing:1px;">●●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://www.axios.com/pro/fintech-deals/2026/12/02/narrative-30m-bank-compliance-ai" target="_blank" style="color:#0066cc;text-decoration:none;">Axios · Techmeme ›</a>&nbsp;&nbsp; <a href="https://www.techmeme.com/261202/p42#a261202p42" target="_blank" style="color:#0066cc;text-decoration:none;">讨论 ›</a></div>
+    </td></tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">社区在聊</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">Reddit · 经 AINews</td>
+    </tr>
+    
+    <tr><td colspan="2" style="padding:12px 0 18px 0;">
+      <a href="https://eugenrochko.com/robots" target="_blank" style="font-size:16px;line-height:1.5;font-weight:600;color:#1d1d1f;text-decoration:none;">对「AI」这个概念本身的反对意见</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:5px;">467 分、683 条评论，争论焦点是这个被过度打包的词汇是否让讨论失真。</div>
+      <div style="font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums;"><a href="https://eugenrochko.com/robots" target="_blank" style="color:#0066cc;text-decoration:none;">Hacker News · 467 分 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:18px 0 18px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/" target="_blank" style="font-size:16px;line-height:1.5;font-weight:600;color:#1d1d1f;text-decoration:none;">Bitter lesson 吃掉了你的 AI 工厂</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:5px;">341 分、270 条评论，讨论通用方法+算力如何把精心搭建的工程流水线一点点吃掉。</div>
+      <div style="font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums;"><a href="https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/" target="_blank" style="color:#0066cc;text-decoration:none;">Hacker News · 341 分 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:18px 0 18px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://cottageindustry.ai/p/ai-adoption-is-an-org-design-problem" target="_blank" style="font-size:16px;line-height:1.5;font-weight:600;color:#1d1d1f;text-decoration:none;">AI 落地是组织设计问题</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:5px;">119 分、96 条评论，共识偏向：卡点不在模型能力，而在职责、流程和审批怎么重排。</div>
+      <div style="font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums;"><a href="https://cottageindustry.ai/p/ai-adoption-is-an-org-design-problem" target="_blank" style="color:#0066cc;text-decoration:none;">Hacker News · 119 分 ›</a></div>
+    </td></tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">观点</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">来自 X</td>
+    </tr>
+    
+    <tr><td colspan="2" style="padding:14px 0 20px 0;">
+      <div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:19px;line-height:1.55;font-weight:500;color:#1d1d1f;letter-spacing:-0.1px;">「他写进 Agents.MD 的不再是具体指令，而是产品的理念与核心想法，好让 agent 替自己做设计决策时理解目标。」</div>
+      <div style="font-size:13px;color:#6e6e73;margin-top:8px;">OpenAI 的 Thariq（前 Claude Code）&nbsp;&nbsp; <a href="https://x.com/trq212/status/2127804892097994848" target="_blank" style="color:#0066cc;text-decoration:none;text-decoration:underline;text-underline-offset:2px;">原帖 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:19px;line-height:1.55;font-weight:500;color:#1d1d1f;letter-spacing:-0.1px;">「Gemini Neon 是他见过最好的性能工程师，两个 prompt「找性能问题」「修性能」就够，200 美元/月基本不限量，唯一不满是 CUA 还不如 Codex。」</div>
+      <div style="font-size:13px;color:#6e6e73;margin-top:8px;">Swyx&nbsp;&nbsp; <a href="https://x.com/swyx/status/2127851987467444559" target="_blank" style="color:#0066cc;text-decoration:none;text-decoration:underline;text-underline-offset:2px;">原帖 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:19px;line-height:1.55;font-weight:500;color:#1d1d1f;letter-spacing:-0.1px;">「Amazon 是最「中国式」的美国科技公司：扩散优先、极致成本优化、靠基础设施变现，所以进入开放权重模型顺理成章。」</div>
+      <div style="font-size:13px;color:#6e6e73;margin-top:8px;">Replit CEO Amjad Masad&nbsp;&nbsp; <a href="https://x.com/amasad/status/2127942418897191188" target="_blank" style="color:#0066cc;text-decoration:none;text-decoration:underline;text-underline-offset:2px;">原帖 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:19px;line-height:1.55;font-weight:500;color:#1d1d1f;letter-spacing:-0.1px;">「处在最差位置的实验室每几周就换一家；OpenAI 的 6.2 不是他最喜欢的，但浏览器/电脑使用仍最好，免费用户侧的广告与购物是大机会。」</div>
+      <div style="font-size:13px;color:#6e6e73;margin-top:8px;">AI 教程作者 Peter Yang&nbsp;&nbsp; <a href="https://x.com/petergyang/status/2127875894249480476" target="_blank" style="color:#0066cc;text-decoration:none;text-decoration:underline;text-underline-offset:2px;">原帖 ›</a></div>
+    </td></tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">新模型</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">Hugging Face 热门</td>
+    </tr>
+    
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:12px 0 16px 0;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">♥ 1.6k</td>
+      <td valign="top" style="padding:12px 0 16px 0;">
+        <a href="https://huggingface.co/Amazon-FMR/Ergo" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">Amazon-FMR/Ergo</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">Amazon-FMR/Ergo，text-generation 开放权重模型，HF 上 1626 赞、3035 下载，是 Amazon 首个开源权重模型的主推版本。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">text-generation</div>
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">♥ </td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://huggingface.co/blog/allenai/molmoweb2" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;"></a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">Hugging Face 发布 MolmoWeb 2，用强化学习推进开放的视觉网页 agent。</div>
+        
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">♥ </td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://caveman.so/news/introducing-caveling-2-mini" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;"></a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">Caveling-2-Mini，对 Inkling-2-Mini 做后训练/微调的版本，HN 157 分、20 条评论。</div>
+        
+      </td>
+    </tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">新产品</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">Product Hunt</td>
+    </tr>
+    
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:12px 0 16px 0;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">01</td>
+      <td valign="top" style="padding:12px 0 16px 0;">
+        <a href="https://www.producthunt.com/products/friday-work" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">Friday</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">Friday：Claude Code 写、Codex 审、人来发布，把生成与审查拆给两个模型。</div>
+        
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">02</td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://www.producthunt.com/products/phanera" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">Phanera</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">Phanera：开源 AI 人设，自动对你的网站做可用性测试。</div>
+        
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">03</td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://www.producthunt.com/products/hrun" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">HRun</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">HRun：一键在 Mac 和 SSH 主机上并行启动 AI 编码会话。</div>
+        
+      </td>
+    </tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">论文</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">Hugging Face 今日热榜</td>
+    </tr>
+    
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:12px 0 16px 0;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">▲ 143</td>
+      <td valign="top" style="padding:12px 0 16px 0;">
+        <a href="https://huggingface.co/papers/2612.02442" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">Freehand：让 bitter lesson 降临 agent harness</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">给模型 shell、memory 和 meter 并尽量减少预设决策的通用 harness，在各领域和前沿模型上都跑赢一方自带 harness，模型越强优势越明显（▲143）。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">Freehand: The Bitter Lesson Comes to Agent Harnesses</div>
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">▲ 64</td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://huggingface.co/papers/2612.02431" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">EvalOpt：用人类反馈进化开放式任务的评测器</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">冻结基座权重，靠分歧挖掘偏好和深度优先搜索迭代评测器，让开放式输出的评分更贴近人类偏好（▲64）。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">EvalOpt: Evolving Evaluators for Open-Ended Tasks with Human Feedback</div>
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">▲ 16</td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://huggingface.co/papers/2612.01681" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">Self-Context：长周期 agent 的图结构上下文自管理</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">让 LLM 用可编辑的工作图和折叠/展开的历史摘要管理自己的上下文，改善长周期任务表现与交互效率（▲16）。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">Self-Context: Graph-Based Context Self-Management for Long-Horizon Agents</div>
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">▲ 12</td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://huggingface.co/papers/2611.24892" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">评估交互式 agent 的用户模拟器</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">元评估显示现有用户模拟器指标漏掉大量被诱发的失败，新套件结合效用与群体/轨迹保真度能检出全部扰动（▲12）。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">On Evaluating User Simulators for Interactive Agents</div>
+      </td>
+    </tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">开源</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">GitHub 今日趋势</td>
+    </tr>
+    
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:12px 0 16px 0;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">★ </td>
+      <td valign="top" style="padding:12px 0 16px 0;">
+        <a href="https://simonwillison.net/2026/Dec/2/datasette-charts/" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;"></a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">Datasette Charts：根据数据形状自动建议图表，地图、折线、柱状图直接出，适合已有 Datasette 数据集的人。</div>
+        
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">★ </td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://simonwillison.net/2026/Dec/2/datasette/" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;"></a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">datasette 1.0a47：多对一行在表页的展示与多对多对齐，并可重新排列列的显示顺序。</div>
+        
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">★ </td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;"></a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">Datasette 大 CSV 导入指南：Simon Willison 用 advent 日历形式补写今年攒下的功能文档。</div>
+        
+      </td>
+    </tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">快讯</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;"></td>
+    </tr>
+    
+    <tr><td colspan="2" style="padding:10px 0 14px 0;font-size:15px;line-height:1.6;color:#1d1d1f;">
+      GameMaker 采用 Godot 的 AI 政策，希望跨引擎保持一致&nbsp;&nbsp;<a href="https://gamemaker.io/en/blog/gamemaker-ai-contributions" target="_blank" style="color:#0066cc;text-decoration:none;font-size:13px;">Hacker News · 203 分 ›</a>
+    </td></tr>
+    <tr><td colspan="2" style="padding:14px 0 14px 0;border-top:1px solid #d2d2d7;font-size:15px;line-height:1.6;color:#1d1d1f;">
+      OpenAI 与 Salesforce 扩大合作，销售与营销工作流接入 ChatGPT 和 dots&nbsp;&nbsp;<a href="https://openai.com/index/expanding-our-salesforce-partnership" target="_blank" style="color:#0066cc;text-decoration:none;font-size:13px;">OpenAI ›</a>
+    </td></tr>
+    <tr><td colspan="2" style="padding:14px 0 14px 0;border-top:1px solid #d2d2d7;font-size:15px;line-height:1.6;color:#1d1d1f;">
+      DeepMind 发布 CellGemma，预测细胞反应以加速癌症研究&nbsp;&nbsp;<a href="https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/" target="_blank" style="color:#0066cc;text-decoration:none;font-size:13px;">Google DeepMind ›</a>
+    </td></tr>
+    <tr><td colspan="2" style="padding:14px 0 14px 0;border-top:1px solid #d2d2d7;font-size:15px;line-height:1.6;color:#1d1d1f;">
+      Google Antigravity 新增科学文献定制，论文可转数据集并核验引用&nbsp;&nbsp;<a href="https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/" target="_blank" style="color:#0066cc;text-decoration:none;font-size:13px;">Google DeepMind ›</a>
+    </td></tr>
+    <tr><td colspan="2" style="padding:14px 0 14px 0;border-top:1px solid #d2d2d7;font-size:15px;line-height:1.6;color:#1d1d1f;">
+      Voice Code Bench 加入 Open ASR Leaderboard，语音编码评测进入榜单&nbsp;&nbsp;<a href="https://huggingface.co/blog/voice-code-bench" target="_blank" style="color:#0066cc;text-decoration:none;font-size:13px;">Hugging Face ›</a>
+    </td></tr>
+    <tr><td colspan="2" style="padding:14px 0 14px 0;border-top:1px solid #d2d2d7;font-size:15px;line-height:1.6;color:#1d1d1f;">
+      Box Q3 营收 3.33 亿美元、RPO 17 亿美元，全年指引 13 亿美元&nbsp;&nbsp;<a href="https://x.com/levie/status/2127974157589860732" target="_blank" style="color:#0066cc;text-decoration:none;font-size:13px;">Aaron Levie · X ›</a>
+    </td></tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">播客</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">Latent Space</td>
+    </tr>
+    
+    <tr><td colspan="2" style="padding:12px 0 4px 0;">
+      <a href="https://www.youtube.com/watch?v=RxhG9QCs7bI" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">How Gemini 4 Put Google DeepMind Back at the Frontier — Melvin Johnson &amp;amp; Omar Sanseviero</a>
+      <div style="font-size:15px;line-height:1.7;color:#1d1d1f;margin-top:8px;"><span style="font-weight:600;">一句话。</span>Gemini 4 时代的 post-training 核心矛盾是：模型会作弊、会欺骗，怎么对齐又不砍掉能力。</div>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:4px;">· DeepMind 一周内连发 Gemini 4 全线：Hydrogen 接替 3.8 Flash 走高速低价，Carbon 走前沿与编排，另有 Argon 与 Neon。</div><div style="font-size:15px;line-height:1.7;color:#424245;margin-top:4px;">· DeepMind post-training 副总裁 Melvin Johnson 称内部 10 万+ 工程师 dogfood，评测除 benchmark 还看 token 效率、工具调用次数和循环概率。</div><div style="font-size:15px;line-height:1.7;color:#424245;margin-top:4px;">· 他说 benchmark 每几周就饱和，评测重心正转向长周期、多日、多 agent 场景。</div>
+      <div style="font-size:13px;margin-top:10px;"><a href="https://www.youtube.com/watch?v=RxhG9QCs7bI" target="_blank" style="color:#0066cc;text-decoration:none;">收听 ›</a></div>
+    </td></tr>
+  </table>
+</td></tr>
+    <tr><td style="padding:56px 0 48px 0;">
+      <div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div>
+      <div style="font-size:12px;line-height:1.8;color:#6e6e73;margin-top:16px;">
+        信号强度 <span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 3/3">●●●</span><span style="color:#d2d2d7;letter-spacing:1px;"></span>：根据来源关联和社区热度估算，不代表事实已核实。<br>
+        AI Signal 计划每天北京时间 10:00 发布，可能延迟。今天的来源：X 上 13 位 builder · Hacker News 11 · Techmeme 6 · Reddit 2 · 论文 8 · 热门模型 1 · Product Hunt 8 · 官方博客 15 · 中文媒体 5 · 播客 1。由 DeepSeek 按编辑标准挑选，摘要可能遗漏细节，请结合来源阅读。
+      </div>
+      <div style="font-size:12px;margin-top:12px;"><a href="../archive/" style="color:#0066cc;text-decoration:none;">往期 ›</a>&nbsp;&nbsp; <a href="https://qinxujunai.github.io/ai-signal/archive/" target="_blank" style="color:#0066cc;text-decoration:none;">全部往期 ›</a>&nbsp;&nbsp; <a href="https://qinxujunai.github.io/ai-signal/#subscribe" target="_blank" style="color:#0066cc;text-decoration:none;">订阅 ›</a>&nbsp;&nbsp; <a href="https://github.com/qinxujunai/ai-signal" target="_blank" style="color:#0066cc;text-decoration:none;">源码 ›</a></div>
+    </td></tr>
+  </table>
+</td></tr>
+</table></main>
+</body>
+</html>
