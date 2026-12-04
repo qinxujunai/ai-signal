@@ -5,8 +5,15 @@
   <link href="https://qinxujunai.github.io/ai-signal/"/>
   <link rel="self" href="https://qinxujunai.github.io/ai-signal/feed.xml"/>
   <id>https://qinxujunai.github.io/ai-signal/</id>
-  <updated>2026-12-03T01:36:02.215Z</updated>
+  <updated>2026-12-04T01:35:41.530Z</updated>
   <author><name>秦徐俊</name><uri>https://qinxujunai.github.io/</uri></author>
+  <entry>
+    <title>Amazon 开源 Ergo：1.1T MoE、55B 激活、1M 上下文</title>
+    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-04.html"/>
+    <id>https://qinxujunai.github.io/ai-signal/archive/2026-12-04.html</id>
+    <updated>2026-12-04T01:35:41.530Z</updated>
+    <summary>今天两个方向同时在动：开放权重被推到 1.1T 量级，监管开始直接介入前沿实验室的研究节奏与安全团队配置。</summary>
+  </entry>
   <entry>
     <title>Amazon 发布首个开源权重模型 Ergo，量子位称万亿参数</title>
     <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-03.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-05.html</id>
     <updated>2026-11-05T01:35:41.505Z</updated>
     <summary>OpenAI 一边收购公司补 Codex 工具链，一边用自动化 Agent 在 Linux 内核扫出 948 个提权漏洞。</summary>
-  </entry>
-  <entry>
-    <title>Revolut 用自托管 GLM 替换 Claude Code，编码推理成本降约 90%</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-04.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-04.html</id>
-    <updated>2026-11-04T01:35:52.458Z</updated>
-    <summary>同一天里，编码推理账单被打到十分之一，模型回答开始带密码学出处签名——省钱与验真两条线同时推进。</summary>
   </entry>
 </feed>
