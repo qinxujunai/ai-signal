@@ -5,8 +5,15 @@
   <link href="https://qinxujunai.github.io/ai-signal/"/>
   <link rel="self" href="https://qinxujunai.github.io/ai-signal/feed.xml"/>
   <id>https://qinxujunai.github.io/ai-signal/</id>
-  <updated>2026-12-04T01:35:41.530Z</updated>
+  <updated>2026-12-05T01:35:52.268Z</updated>
   <author><name>秦徐俊</name><uri>https://qinxujunai.github.io/</uri></author>
+  <entry>
+    <title>Qwen4-35B-A3B 开放权重，本地推理栈已提前就绪</title>
+    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-05.html"/>
+    <id>https://qinxujunai.github.io/ai-signal/archive/2026-12-05.html</id>
+    <updated>2026-12-05T01:35:52.268Z</updated>
+    <summary>今天主线是开源模型把战场推到端侧：Qwen4 与 MiniCPM5 同时主打本地；另一条是九家公司联署推动后量子加密迁移。</summary>
+  </entry>
   <entry>
     <title>Amazon 开源 Ergo：1.1T MoE、55B 激活、1M 上下文</title>
     <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-04.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-06.html</id>
     <updated>2026-11-06T01:35:56.765Z</updated>
     <summary>资本市场先给 AI 交易踩刹车；模型侧同日仍有多条发布，安全与评估侧接连出现质疑。</summary>
-  </entry>
-  <entry>
-    <title>Claude Code 产品负责人 Cat Wu 离职加入 OpenAI</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-05.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-05.html</id>
-    <updated>2026-11-05T01:35:41.505Z</updated>
-    <summary>OpenAI 一边收购公司补 Codex 工具链，一边用自动化 Agent 在 Linux 内核扫出 948 个提权漏洞。</summary>
   </entry>
 </feed>
