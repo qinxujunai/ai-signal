@@ -1,32 +1,34 @@
 {
-  "number": 47,
-  "date": "2026-12-05",
-  "dateLabel": "12月5日周六",
-  "scanned": 100,
-  "picked": 36,
+  "number": 48,
+  "date": "2026-12-06",
+  "dateLabel": "12月6日周日",
+  "scanned": 78,
+  "picked": 33,
   "minutes": 6,
-  "headline": "Qwen4-35B-A3B 开放权重，本地推理栈已提前就绪",
-  "intro": "今天主线是开源模型把战场推到端侧：Qwen4 与 MiniCPM5 同时主打本地；另一条是九家公司联署推动后量子加密迁移。",
+  "headline": "OpenAI 与 Anthropic 称测试未发布模型时发现加密弱点",
+  "intro": "两家前沿实验室披露互联网加密弱点，云厂商同日推动 PQC 迁移；开源方面，Qwen4 将 100 万 token 上下文带到消费级硬件。",
   "tldr": [
-    "Qwen4-35B-A3B 开放权重，unsloth GGUF 下载已达 357 万次，llama.cpp 提前合并支持",
-    "Nvidia 未按期提交 10-Q、披露内控重大缺陷，当日股价跌 7.8%",
-    "九家公司联署推动后量子加密迁移，Replit 已默认启用 PQC"
+    "OpenAI 与 Anthropic 称测试未发布模型时发现互联网加密弱点，不影响 NIST PQC 标准",
+    "Qwen4-35B-A3B 开放权重：35B 总参/3B 激活，原生 1,048,576 token 上下文",
+    "OpenAI CFO：广告业务在 Cyber Monday 达到年化 3B 美元，不到一个月前还是 2B"
   ],
-  "url": "https://qinxujunai.github.io/ai-signal/archive/2026-12-05.html",
+  "url": "https://qinxujunai.github.io/ai-signal/archive/2026-12-06.html",
   "sources": {
     "builders": 13,
-    "tweets": 29,
-    "blogs": 16,
+    "tweets": 25,
+    "blogs": 12,
     "hackernews": 12,
-    "techmeme": 7,
+    "techmeme": 10,
     "reddit": 10,
-    "papers": 8,
-    "models": 2,
-    "github": 2,
-    "products": 8,
-    "chinese": 5,
+    "papers": 4,
+    "models": 0,
+    "github": 4,
+    "products": 0,
+    "chinese": 0,
     "podcasts": 1
   },
-  "missing": [],
+  "missing": [
+    "量子位"
+  ],
   "degraded": false
 }
