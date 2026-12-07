@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<meta name="x-apple-disable-message-reformatting">
+<title>Qwen4-35B-A3B 开源：35B MoE、3B 激活、1M 上下文 · AI Signal 2026-12-07</title>
+<meta name="description" content="开源侧把 1M 上下文压进 18GB 内存；政策侧，NSA 与三大实验室的加密攻防被摆上台面。">
+<meta name="ai-signal-updated-at" content="2026-12-07T01:35:42.060Z">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%231d1d1f'/%3E%3Ccircle cx='4.5' cy='8' r='1.6' fill='%23fff'/%3E%3Ccircle cx='8' cy='8' r='1.6' fill='%23fff'/%3E%3Ccircle cx='11.5' cy='8' r='1.6' fill='%23fff' fill-opacity='.4'/%3E%3C/svg%3E">
+</head>
+<body style="margin:0;padding:0;background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;color:#1d1d1f;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:#ffffff;">开源侧把 1M 上下文压进 18GB 内存；政策侧，NSA 与三大实验室的加密攻防被摆上台面。</div>
+<div style="position:sticky;top:0;z-index:10;background:rgba(255,255,255,0.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,0.08);">
+<div style="max-width:640px;margin:0 auto;padding:0 24px;height:48px;display:flex;align-items:center;justify-content:space-between;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;">
+<span style="display:flex;align-items:center;gap:14px;"><a data-qxj-back hidden style="font-size:13px;color:#1d1d1f;text-decoration:none;">‹ 返回</a><a href="../" style="font-size:15px;font-weight:600;color:#1d1d1f;text-decoration:none;letter-spacing:-0.1px;">AI Signal</a></span>
+<span style="font-size:13px;"><a href="../archive/" style="color:#0066cc;text-decoration:none;">往期 ›</a></span>
+</div></div><script>(function(){try{var u=sessionStorage.getItem('qxj.back'),a=document.querySelector('[data-qxj-back]');if(!u||!a||u.indexOf(location.origin+'/')!==0)return;a.href=u;a.hidden=false;a.addEventListener('click',function(e){if(document.referrer&&document.referrer.split('#')[0]===u.split('#')[0]){e.preventDefault();history.back();}});}catch(e){}})();</script>
+<main>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;" bgcolor="#ffffff">
+<tr><td align="center" style="padding:0 24px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;">
+    
+<tr><td style="padding:40px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr>
+      
+      <td align="left" style="font-size:13px;color:#6e6e73;font-variant-numeric:tabular-nums;">第 49 期 · 12月7日周一</td>
+    </tr>
+  </table>
+  <div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:32px;line-height:1.22;font-weight:700;color:#1d1d1f;letter-spacing:-0.6px;margin-top:12px;"><h1 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">Qwen4-35B-A3B 开源：35B MoE、3B 激活、1M 上下文</h1></div>
+  <div style="font-size:19px;line-height:1.55;color:#424245;margin-top:14px;letter-spacing:-0.1px;">开源侧把 1M 上下文压进 18GB 内存；政策侧，NSA 与三大实验室的加密攻防被摆上台面。</div>
+  <div style="font-size:13px;color:#6e6e73;margin-top:18px;font-variant-numeric:tabular-nums;">从 62 条新内容里选了 33 条 · 约 6 分钟读完</div>
+</td></tr>
+    
+    
+<tr><td style="padding:28px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f5f5f7;border-radius:18px;" bgcolor="#f5f5f7">
+    <tr><td style="padding:20px 24px 16px 24px;">
+      <div style="font-size:13px;font-weight:600;color:#6e6e73;margin-bottom:6px;">30 秒读完</div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="24" valign="top" style="width:24px;padding:6px 0;font-size:16px;line-height:1.6;font-weight:600;color:#1d1d1f;font-variant-numeric:tabular-nums;">1</td><td valign="top" style="padding:6px 0;font-size:16px;line-height:1.6;color:#1d1d1f;">Qwen4-35B-A3B：35B MoE 仅 3B 激活，Artificial Analysis 得 25 分</td></tr></table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="24" valign="top" style="width:24px;padding:6px 0;font-size:16px;line-height:1.6;font-weight:600;color:#1d1d1f;font-variant-numeric:tabular-nums;">2</td><td valign="top" style="padding:6px 0;font-size:16px;line-height:1.6;color:#1d1d1f;">消息源称 NSA 曾要求 Google、OpenAI、Anthropic 暂停密码研究</td></tr></table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="24" valign="top" style="width:24px;padding:6px 0;font-size:16px;line-height:1.6;font-weight:600;color:#1d1d1f;font-variant-numeric:tabular-nums;">3</td><td valign="top" style="padding:6px 0;font-size:16px;line-height:1.6;color:#1d1d1f;">Gemini iOS 聊天界面从 64k 行重写为 6k 行，代码减 90%</td></tr></table>
+    </td></tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:44px 0 0 0;">
+  <div style="font-size:13px;font-weight:600;color:#6e6e73;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">头条</h2></div>
+  <a href="https://www.reddit.com/r/Qwen_AI/comments/1ycc2ln/qwen4_35ba3b_is_released/?utm_source=latent.space&amp;utm_medium=ainews&amp;utm_campaign=lsbeehiiv" target="_blank" style="display:block;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:26px;line-height:1.3;font-weight:700;letter-spacing:-0.4px;color:#1d1d1f;text-decoration:none;margin-top:8px;">Qwen4-35B-A3B 开源：35B MoE 仅 3B 激活，1M 上下文</a>
+  <div style="font-size:17px;line-height:1.7;color:#424245;margin-top:12px;">Qwen 发布 Qwen4-35B-A3B 并同步放出 GGUF 量化，官方基准称其胜过 Qwen3.8-27B、Qwen3.8-Flash-Next 和 Inkling-2-Mini；Unsloth Dynamic v3.1 GGUF 宣称 18GB 内存即可本地推理。r/LocalLLaMA 用户实测 Q8 在 M5 Ultra 96GB 上经 llama.cpp 达到约 1900 tok/s prefill、85 tok/s decode，并在随机设定的 196k 上下文下跑长文本与代码生成。</div>
+  <div style="font-size:17px;line-height:1.7;color:#424245;margin-top:12px;"><span style="font-weight:600;color:#1d1d1f;">为什么重要。</span>本地推理的显存/内存门槛被压到 18GB 量级，做端侧与私有部署的团队可以直接换基线；但 Artificial Analysis 上它得 25 分，仍低于 Qwen4 Max 的 43 分和 Kimi K1.5 Pro 的 47 分。</div>
+  <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 3/3">●●●</span><span style="color:#d2d2d7;letter-spacing:1px;"></span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://www.reddit.com/r/Qwen_AI/comments/1ycc2ln/qwen4_35ba3b_is_released/?utm_source=latent.space&amp;utm_medium=ainews&amp;utm_campaign=lsbeehiiv" target="_blank" style="color:#0066cc;text-decoration:none;">r/Qwen_AI · 热度 1436 ›</a>&nbsp;&nbsp; <a href="https://www.reddit.com/r/LocalLLaMA/comments/1ycdxl0/qwen435ba3b_benchmarks_evaluations_ts_stats/?utm_source=latent.space&amp;utm_medium=ainews&amp;utm_campaign=lsbeehiiv" target="_blank" style="color:#0066cc;text-decoration:none;">r/LocalLLaMA · 热度 1773 ›</a>&nbsp;&nbsp; <a href="https://www.reddit.com/r/LocalLLM/comments/1ycg8ch/artificial_analysis_ranks_qwen435ba3b_between/?utm_source=latent.space&amp;utm_medium=ainews&amp;utm_campaign=lsbeehiiv" target="_blank" style="color:#0066cc;text-decoration:none;">r/LocalLLM · 热度 556 ›</a>&nbsp;&nbsp; <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8" target="_blank" style="color:#0066cc;text-decoration:none;">Hugging Face · 550 赞 ›</a></div>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">要闻</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">8 条</td>
+    </tr>
+    
+    <tr><td colspan="2" style="padding:12px 0 20px 0;">
+      <a href="https://www.axios.com/2026/12/06/ai-encryption-nsa-slow-down-models" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">消息源称 Anthropic、OpenAI、Google 告知 NSA 其算力可望破解现行加密</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">Axios 援引消息源称，三家实验室向 NSA 表示，在足够算力下有可能破解现行加密，NSA 有时会因此放慢新模型发布；Reuters 另称 NSA 在要求上述公司暂停相关 AI 密码研究后，正在评估安全许可与首批密码学结论。同期 OpenAI、Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、Oracle 联署支持按美国政府指引加速迁移到 NIST 后量子密码标准。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">安全与政策</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 3/3">●●●</span><span style="color:#d2d2d7;letter-spacing:1px;"></span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://www.axios.com/2026/12/06/ai-encryption-nsa-slow-down-models" target="_blank" style="color:#0066cc;text-decoration:none;">Axios · Techmeme ›</a>&nbsp;&nbsp; <a href="https://www.techmeme.com/261206/p10#a261206p10" target="_blank" style="color:#0066cc;text-decoration:none;">讨论 ›</a>&nbsp;&nbsp; <a href="https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/" target="_blank" style="color:#0066cc;text-decoration:none;">Reuters · Techmeme ›</a>&nbsp;&nbsp; <a href="https://www.reddit.com/r/ChatGPT/comments/1ybk2d1/joint_statement_on_transition_to_postquantum/?utm_source=latent.space&amp;utm_medium=ainews&amp;utm_campaign=lsbeehiiv" target="_blank" style="color:#0066cc;text-decoration:none;">r/ChatGPT · 热度 1585 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://www.bloomberg.com/news/articles/2026-12-06/china-s-moore-threads-delivers-20-000-gpus-for-ai-cluster" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">摩尔线程交付 2 万张 GPU 用于单个 AI 训练集群</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">彭博报道，Moore Threads 向一个 AI 训练集群交付了 2 万张 GPU，是该公司迄今最大单批；这家未具名客户表示集群已通电。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">商业</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 1/3">●</span><span style="color:#d2d2d7;letter-spacing:1px;">●●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://www.bloomberg.com/news/articles/2026-12-06/china-s-moore-threads-delivers-20-000-gpus-for-ai-cluster" target="_blank" style="color:#0066cc;text-decoration:none;">Bloomberg · Techmeme ›</a>&nbsp;&nbsp; <a href="https://www.techmeme.com/261206/p15#a261206p15" target="_blank" style="color:#0066cc;text-decoration:none;">讨论 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://x.com/joshwoodward/status/2129386299610267982" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">Gemini iOS 聊天视图控制器从 64k 行重写到 6k 行，Google 称指标全面上升</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">Google 的 Josh Woodward 称，Gemini iOS 的 chat view controller 因架构债膨胀到 64k 行，一名工程师重写为 6k 行，代码减少 90%，多项指标上升，且还有多个类似重写在推进。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">工程</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 1/3">●</span><span style="color:#d2d2d7;letter-spacing:1px;">●●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://x.com/joshwoodward/status/2129386299610267982" target="_blank" style="color:#0066cc;text-decoration:none;">Josh Woodward · X ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://www.qbitai.com/2026/12/515539.html" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">据量子位，Anthropic 公开历代 Claude 的预训练 loss 曲线</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">量子位报道称，Anthropic 公开了历代 Claude 的训练 loss 曲线，材料称其烧掉的算力低于外界预期。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">研究</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 1/3">●</span><span style="color:#d2d2d7;letter-spacing:1px;">●●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://www.qbitai.com/2026/12/515539.html" target="_blank" style="color:#0066cc;text-decoration:none;">量子位 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://www.bloomberg.com/news/newsletters/2026-12-06/apple-discusses-ai-agent-app-store-exploring-leather-like-techwoven-replacement?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjU2OTU4OSwiZXhwIjoxNzk3MTc0Mzg5LCJhcnRpY2xlSWQiOiJUUE1QTzFUM0JaTFowMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.Y1Qz_H4H-Urru7d6NVf1QUa1yLXcc0Zo4OrdIggIDyM" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">彭博：Apple 评估为 AI agent 开设 App Store，OpenAI 设备围绕 Dots</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">Mark Gurman 称 Apple 需要为 AI 时代重做 iOS，正在权衡一个面向 AI agent 的 App Store，并在研究 TechWoven 的替代方案；OpenAI 的设备则围绕 Dots 构建。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">产品</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 1/3">●</span><span style="color:#d2d2d7;letter-spacing:1px;">●●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://www.bloomberg.com/news/newsletters/2026-12-06/apple-discusses-ai-agent-app-store-exploring-leather-like-techwoven-replacement?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjU2OTU4OSwiZXhwIjoxNzk3MTc0Mzg5LCJhcnRpY2xlSWQiOiJUUE1QTzFUM0JaTFowMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.Y1Qz_H4H-Urru7d6NVf1QUa1yLXcc0Zo4OrdIggIDyM" target="_blank" style="color:#0066cc;text-decoration:none;">Bloomberg · Techmeme ›</a>&nbsp;&nbsp; <a href="https://www.techmeme.com/261206/p7#a261206p7" target="_blank" style="color:#0066cc;text-decoration:none;">讨论 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://x.com/rauchg/status/2129406860239520128" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">Vercel 每次发布跑约 3 万项验证，其中 2 万项为核心测试</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">Vercel CEO Guillermo Rauch 称，每次发布共约 30,000 项验证，其中已有 20,000 项 core tests 通过，他把这称为复利式投资。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">工程</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 1/3">●</span><span style="color:#d2d2d7;letter-spacing:1px;">●●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://x.com/rauchg/status/2129406860239520128" target="_blank" style="color:#0066cc;text-decoration:none;">Guillermo Rauch · X ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://www.bloomberg.com/news/features/2026-12-03/anthropic-s-claude-helped-in-an-insider-plot-to-steal-code-from-a-danish-startup?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjI5NjI1OSwiZXhwIjoxNzk2OTAxMDU5LCJhcnRpY2xlSWQiOiJUUEdEWTNLSVVQU0UwMCIsImJjb25uZWN0SWQiOiI1RTgwNzAzQzhERTM0N0Q4QTY4RkNGM0EwQUZGQjFCQiJ9.g6WuAfRjxrd31qdDKD9mQboML5jefP8K-Xzbj9oCims&amp;leadSource=article-gifting" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">彭博：Float 被解雇的 CTO 用 Claude 图谋窃取公司全部代码库</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">彭博报道，丹麦初创公司 Float 一名已被解雇的 CTO 使用 Claude 策划窃取整家公司的代码库。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">安全与政策</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 1/3">●</span><span style="color:#d2d2d7;letter-spacing:1px;">●●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://www.bloomberg.com/news/features/2026-12-03/anthropic-s-claude-helped-in-an-insider-plot-to-steal-code-from-a-danish-startup?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjI5NjI1OSwiZXhwIjoxNzk2OTAxMDU5LCJhcnRpY2xlSWQiOiJUUEdEWTNLSVVQU0UwMCIsImJjb25uZWN0SWQiOiI1RTgwNzAzQzhERTM0N0Q4QTY4RkNGM0EwQUZGQjFCQiJ9.g6WuAfRjxrd31qdDKD9mQboML5jefP8K-Xzbj9oCims&amp;leadSource=article-gifting" target="_blank" style="color:#0066cc;text-decoration:none;">Bloomberg · Techmeme ›</a>&nbsp;&nbsp; <a href="https://www.techmeme.com/261206/p6#a261206p6" target="_blank" style="color:#0066cc;text-decoration:none;">讨论 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://www.qbitai.com/2026/12/515599.html" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">据量子位，MSRA 开源 Agent 框架，用一个 bash 跑赢三家官方 harness</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">量子位报道 MSRA 新开源了一个 Agent 框架，称其用一个 bash 就超过“御三家”的官方 harness，文章将其称为 Agent 框架的“苦涩的教训”。材料仅给出标题级信息，未披露基准细节。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">开源</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 1/3">●</span><span style="color:#d2d2d7;letter-spacing:1px;">●●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://www.qbitai.com/2026/12/515599.html" target="_blank" style="color:#0066cc;text-decoration:none;">量子位 ›</a></div>
+    </td></tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">社区在聊</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">Reddit · 经 AINews</td>
+    </tr>
+    
+    <tr><td colspan="2" style="padding:12px 0 18px 0;">
+      <a href="https://www.reddit.com/r/singularity/comments/1ybmgfx/its_joever/?utm_source=latent.space&amp;utm_medium=ainews&amp;utm_campaign=lsbeehiiv" target="_blank" style="font-size:16px;line-height:1.5;font-weight:600;color:#1d1d1f;text-decoration:none;">一张“It's Joever”截图在 r/singularity 刷屏</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:5px;">截图暗示“任何使用 RSA 或椭圆曲线的都受影响”，但帖子没有给出任何具体漏洞细节，属未证实说法。</div>
+      <div style="font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums;"><a href="https://www.reddit.com/r/singularity/comments/1ybmgfx/its_joever/?utm_source=latent.space&amp;utm_medium=ainews&amp;utm_campaign=lsbeehiiv" target="_blank" style="color:#0066cc;text-decoration:none;">r/singularity · 热度 989 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:18px 0 18px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://www.reddit.com/r/LocalLLaMA/comments/1ycgd1o/qwen435ba3b_is_pretty_solid/?utm_source=latent.space&amp;utm_medium=ainews&amp;utm_campaign=lsbeehiiv" target="_blank" style="font-size:16px;line-height:1.5;font-weight:600;color:#1d1d1f;text-decoration:none;">Qwen4-35B-A3B 通过了用户的“嗅觉测试”</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:5px;">r/LocalLLaMA 用户称其 Q8 表现接近 Qwen3.8-27B Q8，在随机 196k 上下文下长文本与代码任务仍可用。</div>
+      <div style="font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums;"><a href="https://www.reddit.com/r/LocalLLaMA/comments/1ycgd1o/qwen435ba3b_is_pretty_solid/?utm_source=latent.space&amp;utm_medium=ainews&amp;utm_campaign=lsbeehiiv" target="_blank" style="color:#0066cc;text-decoration:none;">r/LocalLLaMA · 热度 537 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:18px 0 18px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb" target="_blank" style="font-size:16px;line-height:1.5;font-weight:600;color:#1d1d1f;text-decoration:none;">HN 726 分：LLM UI 的“坏味道”清单</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:5px;">讨论集中在 LLM 产品界面反复出现的交互通病与规避方式。</div>
+      <div style="font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums;"><a href="https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb" target="_blank" style="color:#0066cc;text-decoration:none;">Hacker News · 726 分 ›</a></div>
+    </td></tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">观点</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">来自 X</td>
+    </tr>
+    
+    <tr><td colspan="2" style="padding:14px 0 20px 0;">
+      <div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:19px;line-height:1.55;font-weight:500;color:#1d1d1f;letter-spacing:-0.1px;">「“苦涩的教训”再次应验：最新一代模型不再需要我写的 CLI，它们直接打开 SQLite 就能干活。」</div>
+      <div style="font-size:13px;color:#6e6e73;margin-top:8px;">Peter Steinberger&nbsp;&nbsp; <a href="https://x.com/steipete/status/2129344796506657146" target="_blank" style="color:#0066cc;text-decoration:none;text-decoration:underline;text-underline-offset:2px;">原帖 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:19px;line-height:1.55;font-weight:500;color:#1d1d1f;letter-spacing:-0.1px;">「模型已经足够胜任日常办公，公司的取胜方式是让产出相对于“智能成本”最大化。」</div>
+      <div style="font-size:13px;color:#6e6e73;margin-top:8px;">Satya Nadella&nbsp;&nbsp; <a href="https://snscratchpad.com/posts/two-frontiers-of-intelligence/" target="_blank" style="color:#0066cc;text-decoration:none;text-decoration:underline;text-underline-offset:2px;">原帖 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:19px;line-height:1.55;font-weight:500;color:#1d1d1f;letter-spacing:-0.1px;">「X 的 MCP 很好用，任何 agent 都能以“正在发生的事”为依据。」</div>
+      <div style="font-size:13px;color:#6e6e73;margin-top:8px;">Vercel CEO Guillermo Rauch&nbsp;&nbsp; <a href="https://x.com/rauchg/status/2129347953827668189" target="_blank" style="color:#0066cc;text-decoration:none;text-decoration:underline;text-underline-offset:2px;">原帖 ›</a></div>
+    </td></tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">新模型</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">Hugging Face 热门</td>
+    </tr>
+    
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:12px 0 16px 0;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">♥ 1.1k</td>
+      <td valign="top" style="padding:12px 0 16px 0;">
+        <a href="https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">AtomicChat 放出 Qwen4-35B-A3B 的去审查 GGUF，1089 赞、187 万次下载。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">image-text-to-text</div>
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">♥ 543</td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">ISTA-DASLab 发布 Qwen4-35B-A3B 的 GSQ-RCO 量化 GGUF，543 赞。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">text-generation</div>
+      </td>
+    </tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">新产品</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">Product Hunt</td>
+    </tr>
+    
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:12px 0 16px 0;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">01</td>
+      <td valign="top" style="padding:12px 0 16px 0;">
+        <a href="https://simonwillison.net/2026/Dec/5/datasette-agent/" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">Datasette Agent：可直接分析 SQLite 数据的 AI 助手，并与 Datasette Charts 联动。</div>
+        
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">02</td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://simonwillison.net/2026/Dec/6/datasette-apps/" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6)</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">Datasette Apps：在沙箱内运行的 HTML+JS 应用，可对挂载的数据库执行受控查询。</div>
+        
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">03</td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://simonwillison.net/2026/Dec/5/datasette-llm/" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">datasette-llm 0.2a0</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">datasette-llm 0.2a0 新增 `datasette llm` 子命令，把标准 LLM 命令搬进 Datasette。</div>
+        
+      </td>
+    </tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">论文</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">Hugging Face 今日热榜</td>
+    </tr>
+    
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:12px 0 16px 0;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">▲ </td>
+      <td valign="top" style="padding:12px 0 16px 0;">
+        <a href="https://www.qbitai.com/2026/12/515552.html" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">循环结构放进编码器：4 张 GPU 可循环 8 轮</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">量子位报道一项把循环 Transformer 放进编码器的研究，4 张 GPU 即可循环 8 轮，报道同时质疑“放进编码器是否真的更有用”。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">DeepSeek爆改成循环Transformer！4张GPU就能循环8轮</div>
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">▲ </td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://www.qbitai.com/2026/12/515519.html" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">1999 年武汉理工的 Agent 论文被翻出</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">量子位称这篇上世纪论文里已满篇当今 AI 热词，包括 agent 需要记忆。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">上世纪国产Agent论文火了！满篇当今AI热词，武汉理工出品</div>
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">▲ </td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">key 旋转与全局缩放让 LLM 借用其他模型的表示</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">hazyresearch.stanford.edu 的一则研究称，通过 key 旋转与全局尺度，一个 LLM 可以使用其他模型的表示。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">Plato's Key-a rotation and a global scale let an LLM use other's representations</div>
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">▲ </td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://journals.sagepub.com/doi/10.1177/10949968261487442" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">AI 驱动的诈骗经济：说服知识与消费者脆弱性</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">Sage 期刊论文从“说服知识”与消费者脆弱性角度分析 AI 驱动的诈骗生态。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">AI-Driven Scam Economy: Persuasion Knowledge, Consumer Vulnerability Empowerment</div>
+      </td>
+    </tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">开源</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">GitHub 今日趋势</td>
+    </tr>
+    
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:12px 0 16px 0;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">+2.7k</td>
+      <td valign="top" style="padding:12px 0 16px 0;">
+        <a href="https://github.com/RinDig/icm-architect" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">RinDig/icm-architect</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">icm-architect：把文件夹结构当作 agent 架构来设计或重构流程与问题，今日 +2723★。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">Python · ★ 7.3k</div>
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">+304</td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://github.com/jesdga95/basalt" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">jesdga95/basalt</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">basalt：面向 NVIDIA Blackwell 优化的本地推理引擎（C++），今日 +304★。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">C++ · ★ 3.4k</div>
+      </td>
+    </tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">快讯</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;"></td>
+    </tr>
+    
+    <tr><td colspan="2" style="padding:10px 0 14px 0;font-size:15px;line-height:1.6;color:#1d1d1f;">
+      OpenAI CFO 承认“$3B 广告 run rate”是按单日收入年化得出&nbsp;&nbsp;<a href="https://twitter.com/ns123abc/status/2128911006709457268" target="_blank" style="color:#0066cc;text-decoration:none;font-size:13px;">Hacker News · 339 分 ›</a>
+    </td></tr>
+    <tr><td colspan="2" style="padding:14px 0 14px 0;border-top:1px solid #d2d2d7;font-size:15px;line-height:1.6;color:#1d1d1f;">
+      英国商业大臣拒绝新 AI 立法，称可能失去前沿模型访问权&nbsp;&nbsp;<a href="https://www.theguardian.com/technology/2026/dec/06/business-secretary-jonathan-reynolds-rejects-calls-new-uk-law-regulate-ai" target="_blank" style="color:#0066cc;text-decoration:none;font-size:13px;">The Guardian · Techmeme ›</a>
+    </td></tr>
+    <tr><td colspan="2" style="padding:14px 0 14px 0;border-top:1px solid #d2d2d7;font-size:15px;line-height:1.6;color:#1d1d1f;">
+      OpenSSH 新增 composite ML-DSA-87 / ECDSA p384 支持&nbsp;&nbsp;<a href="https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94" target="_blank" style="color:#0066cc;text-decoration:none;font-size:13px;">Hacker News · 408 分 ›</a>
+    </td></tr>
+    <tr><td colspan="2" style="padding:14px 0 14px 0;border-top:1px solid #d2d2d7;font-size:15px;line-height:1.6;color:#1d1d1f;">
+      用户称 Claude 准备 bug 报告时消耗的是自己的 token&nbsp;&nbsp;<a href="https://twitter.com/game00dev/status/2129709935953076495" target="_blank" style="color:#0066cc;text-decoration:none;font-size:13px;">Hacker News · 117 分 ›</a>
+    </td></tr>
+    <tr><td colspan="2" style="padding:14px 0 14px 0;border-top:1px solid #d2d2d7;font-size:15px;line-height:1.6;color:#1d1d1f;">
+      有研究者测试 AI agent 是否会从暗网购买可卡因&nbsp;&nbsp;<a href="https://ghollbeck.github.io/claude-coke-blog/" target="_blank" style="color:#0066cc;text-decoration:none;font-size:13px;">Hacker News · 127 分 ›</a>
+    </td></tr>
+    <tr><td colspan="2" style="padding:14px 0 14px 0;border-top:1px solid #d2d2d7;font-size:15px;line-height:1.6;color:#1d1d1f;">
+      Claude 拒绝透露 Dario Amodei 配偶信息，引发 82 条评论&nbsp;&nbsp;<a href="https://www.reddit.com/r/artificial/comments/1wsrppt/why_does_claude_refuse_to_share_any_info_on_dario/" target="_blank" style="color:#0066cc;text-decoration:none;font-size:13px;">Hacker News · 162 分 ›</a>
+    </td></tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">播客</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">AI &amp; I by Every</td>
+    </tr>
+    
+    <tr><td colspan="2" style="padding:12px 0 4px 0;">
+      <a href="https://www.youtube.com/watch?v=8EVMh017XPk" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">Is the SaaSpocalypse Real? With Basecamp CEO Jason Fried</a>
+      <div style="font-size:15px;line-height:1.7;color:#1d1d1f;margin-top:8px;"><span style="font-weight:600;">一句话。</span>当任何人都能生成任何功能时，稀缺的不是产能，而是把产品收束成一个完整想法的“无情剪辑”。</div>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:4px;">· Basecamp CEO Jason Fried 用“郊区蔓延 vs 城市街区”比喻 AI 时代的产品风险：能造的东西变多，不等于该留下的东西变多。</div><div style="font-size:15px;line-height:1.7;color:#424245;margin-top:4px;">· 37signals 转向更重的 demo 文化，并称用几周重写了邮件应用 Hay 的整个后端——这在过去因成本太高不会发生。</div><div style="font-size:15px;line-height:1.7;color:#424245;margin-top:4px;">· 平台有 8400 万账号，过去为“工程很难”的时代而建；如今 agent 能一夜做出 Basecamp 的简单版本。</div>
+      <div style="font-size:13px;margin-top:10px;"><a href="https://www.youtube.com/watch?v=8EVMh017XPk" target="_blank" style="color:#0066cc;text-decoration:none;">收听 ›</a></div>
+    </td></tr>
+  </table>
+</td></tr>
+    <tr><td style="padding:56px 0 48px 0;">
+      <div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div>
+      <div style="font-size:12px;line-height:1.8;color:#6e6e73;margin-top:16px;">
+        信号强度 <span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 3/3">●●●</span><span style="color:#d2d2d7;letter-spacing:1px;"></span>：根据来源关联和社区热度估算，不代表事实已核实。<br>
+        AI Signal 计划每天北京时间 10:00 发布，可能延迟。今天的来源：X 上 10 位 builder · Hacker News 11 · Techmeme 10 · Reddit 6 · 热门模型 3 · GitHub 2 · 官方博客 4 · 中文媒体 5 · 播客 1。由 DeepSeek 按编辑标准挑选，摘要可能遗漏细节，请结合来源阅读。
+      </div>
+      <div style="font-size:12px;margin-top:12px;"><a href="../archive/" style="color:#0066cc;text-decoration:none;">往期 ›</a>&nbsp;&nbsp; <a href="https://qinxujunai.github.io/ai-signal/archive/" target="_blank" style="color:#0066cc;text-decoration:none;">全部往期 ›</a>&nbsp;&nbsp; <a href="https://qinxujunai.github.io/ai-signal/#subscribe" target="_blank" style="color:#0066cc;text-decoration:none;">订阅 ›</a>&nbsp;&nbsp; <a href="https://github.com/qinxujunai/ai-signal" target="_blank" style="color:#0066cc;text-decoration:none;">源码 ›</a></div>
+    </td></tr>
+  </table>
+</td></tr>
+</table></main>
+</body>
+</html>

@@ -1,34 +1,32 @@
 {
-  "number": 48,
-  "date": "2026-12-06",
-  "dateLabel": "12月6日周日",
-  "scanned": 78,
+  "number": 49,
+  "date": "2026-12-07",
+  "dateLabel": "12月7日周一",
+  "scanned": 62,
   "picked": 33,
   "minutes": 6,
-  "headline": "OpenAI 与 Anthropic 称测试未发布模型时发现加密弱点",
-  "intro": "两家前沿实验室披露互联网加密弱点，云厂商同日推动 PQC 迁移；开源方面，Qwen4 将 100 万 token 上下文带到消费级硬件。",
+  "headline": "Qwen4-35B-A3B 开源：35B MoE、3B 激活、1M 上下文",
+  "intro": "开源侧把 1M 上下文压进 18GB 内存；政策侧，NSA 与三大实验室的加密攻防被摆上台面。",
   "tldr": [
-    "OpenAI 与 Anthropic 称测试未发布模型时发现互联网加密弱点，不影响 NIST PQC 标准",
-    "Qwen4-35B-A3B 开放权重：35B 总参/3B 激活，原生 1,048,576 token 上下文",
-    "OpenAI CFO：广告业务在 Cyber Monday 达到年化 3B 美元，不到一个月前还是 2B"
+    "Qwen4-35B-A3B：35B MoE 仅 3B 激活，Artificial Analysis 得 25 分",
+    "消息源称 NSA 曾要求 Google、OpenAI、Anthropic 暂停密码研究",
+    "Gemini iOS 聊天界面从 64k 行重写为 6k 行，代码减 90%"
   ],
-  "url": "https://qinxujunai.github.io/ai-signal/archive/2026-12-06.html",
+  "url": "https://qinxujunai.github.io/ai-signal/archive/2026-12-07.html",
   "sources": {
-    "builders": 13,
-    "tweets": 25,
-    "blogs": 12,
-    "hackernews": 12,
+    "builders": 10,
+    "tweets": 20,
+    "blogs": 4,
+    "hackernews": 11,
     "techmeme": 10,
-    "reddit": 10,
-    "papers": 4,
-    "models": 0,
-    "github": 4,
+    "reddit": 6,
+    "papers": 0,
+    "models": 3,
+    "github": 2,
     "products": 0,
-    "chinese": 0,
+    "chinese": 5,
     "podcasts": 1
   },
-  "missing": [
-    "量子位"
-  ],
+  "missing": [],
   "degraded": false
 }
