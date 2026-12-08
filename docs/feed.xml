@@ -5,8 +5,15 @@
   <link href="https://qinxujunai.github.io/ai-signal/"/>
   <link rel="self" href="https://qinxujunai.github.io/ai-signal/feed.xml"/>
   <id>https://qinxujunai.github.io/ai-signal/</id>
-  <updated>2026-12-07T01:35:42.060Z</updated>
+  <updated>2026-12-08T01:35:44.566Z</updated>
   <author><name>秦徐俊</name><uri>https://qinxujunai.github.io/</uri></author>
+  <entry>
+    <title>Anthropic 发现椭圆曲线加密弱点，OpenAI 已复现，NSA 警觉</title>
+    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-08.html"/>
+    <id>https://qinxujunai.github.io/ai-signal/archive/2026-12-08.html</id>
+    <updated>2026-12-08T01:35:44.566Z</updated>
+    <summary>加密被攻破的担忧让 MiniMax 推迟开源权重，加州准备把审计员派驻 AI 公司——安全议题在同一天进入监管。</summary>
+  </entry>
   <entry>
     <title>Qwen4-35B-A3B 开源：35B MoE、3B 激活、1M 上下文</title>
     <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-07.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-09.html</id>
     <updated>2026-11-09T01:36:02.203Z</updated>
     <summary>Agent 一边日烧 92 万亿 token，一边靠 34 亿美元买燃气发电机供电——今天两条主线是同一张账单。</summary>
-  </entry>
-  <entry>
-    <title>Claude Code 的「Don't Ask Again」把密码写进 1,122 个公开 GitHub 文件</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-08.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-08.html</id>
-    <updated>2026-11-08T01:36:03.162Z</updated>
-    <summary>同一天里，Claude Code 泄露凭据、微软收缩 AI 研究团队并退租算力，OpenAI 融资只到账一半，安全与资本同时收紧。</summary>
   </entry>
 </feed>
