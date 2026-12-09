@@ -1,34 +1,32 @@
 {
-  "number": 50,
-  "date": "2026-12-08",
-  "dateLabel": "12月8日周二",
-  "scanned": 68,
-  "picked": 32,
+  "number": 51,
+  "date": "2026-12-09",
+  "dateLabel": "12月9日周三",
+  "scanned": 91,
+  "picked": 34,
   "minutes": 6,
-  "headline": "Anthropic 发现椭圆曲线加密弱点，OpenAI 已复现，NSA 警觉",
-  "intro": "加密被攻破的担忧让 MiniMax 推迟开源权重，加州准备把审计员派驻 AI 公司——安全议题在同一天进入监管。",
+  "headline": "美众议院国防法案打包三项芯片与设备出口管制法案",
+  "intro": "同一天，出口管制的手写进国防法案，密码学研究被写进使用政策。",
   "tldr": [
-    "NYT：Anthropic 10 月找到椭圆曲线加密弱点，OpenAI 11 月基本复现，NSA 担忧",
-    "MiniMax 限制 M4 部分能力并推迟权重发布，理由同为加密风险",
-    "加州拟立法把审计员派驻 AI 公司，并授权州官员紧急叫停训练"
+    "美众议院年度国防法案纳入 AI Overwatch、Chip Security、Match 三项芯片出口管制法案",
+    "Anthropic 使用政策禁止 Claude 用于密码分析，密歇根研究者公开反对",
+    "微软 12 月补丁日修 1329 个漏洞，含被 OpenAI Daybreak 模型发现的 .NET RCE"
   ],
-  "url": "https://qinxujunai.github.io/ai-signal/archive/2026-12-08.html",
+  "url": "https://qinxujunai.github.io/ai-signal/archive/2026-12-09.html",
   "sources": {
-    "builders": 10,
-    "tweets": 18,
-    "blogs": 6,
+    "builders": 12,
+    "tweets": 25,
+    "blogs": 14,
     "hackernews": 9,
-    "techmeme": 10,
-    "reddit": 0,
+    "techmeme": 9,
+    "reddit": 10,
     "papers": 8,
     "models": 1,
-    "github": 2,
+    "github": 1,
     "products": 8,
     "chinese": 5,
     "podcasts": 1
   },
-  "missing": [
-    "Reddit"
-  ],
+  "missing": [],
   "degraded": false
 }

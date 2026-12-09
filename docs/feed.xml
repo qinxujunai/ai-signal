@@ -5,8 +5,15 @@
   <link href="https://qinxujunai.github.io/ai-signal/"/>
   <link rel="self" href="https://qinxujunai.github.io/ai-signal/feed.xml"/>
   <id>https://qinxujunai.github.io/ai-signal/</id>
-  <updated>2026-12-08T01:35:44.566Z</updated>
+  <updated>2026-12-09T01:35:42.885Z</updated>
   <author><name>秦徐俊</name><uri>https://qinxujunai.github.io/</uri></author>
+  <entry>
+    <title>美众议院国防法案打包三项芯片与设备出口管制法案</title>
+    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-09.html"/>
+    <id>https://qinxujunai.github.io/ai-signal/archive/2026-12-09.html</id>
+    <updated>2026-12-09T01:35:42.885Z</updated>
+    <summary>同一天，出口管制的手写进国防法案，密码学研究被写进使用政策。</summary>
+  </entry>
   <entry>
     <title>Anthropic 发现椭圆曲线加密弱点，OpenAI 已复现，NSA 警觉</title>
     <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-08.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-10.html</id>
     <updated>2026-11-10T01:35:52.822Z</updated>
     <summary>Anthropic 用降价 20% 加更快的输出刷新旗舰，Meta 同日用小模型打单位美元智能——模型竞争回到单价。</summary>
-  </entry>
-  <entry>
-    <title>DeepSeek Harness 日活 154 万，日均消耗 92 万亿 token</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-09.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-09.html</id>
-    <updated>2026-11-09T01:36:02.203Z</updated>
-    <summary>Agent 一边日烧 92 万亿 token，一边靠 34 亿美元买燃气发电机供电——今天两条主线是同一张账单。</summary>
   </entry>
 </feed>
