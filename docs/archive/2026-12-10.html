@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<meta name="x-apple-disable-message-reformatting">
+<title>Google 发布 Nano Banana 3，接入搜索与 Flow · AI Signal 2026-12-10</title>
+<meta name="description" content="今天的更新集中在降本与降价：MiniMax 把 KV cache 搬到 SSD，Broadcom AI 芯片收入同比 +245%，秘塔把视频打到 1 分钱/秒。">
+<meta name="ai-signal-updated-at" content="2026-12-10T01:35:44.807Z">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%231d1d1f'/%3E%3Ccircle cx='4.5' cy='8' r='1.6' fill='%23fff'/%3E%3Ccircle cx='8' cy='8' r='1.6' fill='%23fff'/%3E%3Ccircle cx='11.5' cy='8' r='1.6' fill='%23fff' fill-opacity='.4'/%3E%3C/svg%3E">
+</head>
+<body style="margin:0;padding:0;background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;color:#1d1d1f;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:#ffffff;">今天的更新集中在降本与降价：MiniMax 把 KV cache 搬到 SSD，Broadcom AI 芯片收入同比 +245%，秘塔把视频打到 1 分钱/秒。</div>
+<div style="position:sticky;top:0;z-index:10;background:rgba(255,255,255,0.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,0.08);">
+<div style="max-width:640px;margin:0 auto;padding:0 24px;height:48px;display:flex;align-items:center;justify-content:space-between;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;">
+<span style="display:flex;align-items:center;gap:14px;"><a data-qxj-back hidden style="font-size:13px;color:#1d1d1f;text-decoration:none;">‹ 返回</a><a href="../" style="font-size:15px;font-weight:600;color:#1d1d1f;text-decoration:none;letter-spacing:-0.1px;">AI Signal</a></span>
+<span style="font-size:13px;"><a href="../archive/" style="color:#0066cc;text-decoration:none;">往期 ›</a></span>
+</div></div><script>(function(){try{var u=sessionStorage.getItem('qxj.back'),a=document.querySelector('[data-qxj-back]');if(!u||!a||u.indexOf(location.origin+'/')!==0)return;a.href=u;a.hidden=false;a.addEventListener('click',function(e){if(document.referrer&&document.referrer.split('#')[0]===u.split('#')[0]){e.preventDefault();history.back();}});}catch(e){}})();</script>
+<main>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;" bgcolor="#ffffff">
+<tr><td align="center" style="padding:0 24px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;">
+    
+<tr><td style="padding:40px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr>
+      
+      <td align="left" style="font-size:13px;color:#6e6e73;font-variant-numeric:tabular-nums;">第 52 期 · 12月10日周四</td>
+    </tr>
+  </table>
+  <div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:32px;line-height:1.22;font-weight:700;color:#1d1d1f;letter-spacing:-0.6px;margin-top:12px;"><h1 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">Google 发布 Nano Banana 3，接入搜索与 Flow</h1></div>
+  <div style="font-size:19px;line-height:1.55;color:#424245;margin-top:14px;letter-spacing:-0.1px;">今天的更新集中在降本与降价：MiniMax 把 KV cache 搬到 SSD，Broadcom AI 芯片收入同比 +245%，秘塔把视频打到 1 分钱/秒。</div>
+  <div style="font-size:13px;color:#6e6e73;margin-top:18px;font-variant-numeric:tabular-nums;">从 97 条新内容里选了 37 条 · 约 7 分钟读完</div>
+</td></tr>
+    
+    
+<tr><td style="padding:28px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f5f5f7;border-radius:18px;" bgcolor="#f5f5f7">
+    <tr><td style="padding:20px 24px 16px 24px;">
+      <div style="font-size:13px;font-weight:600;color:#6e6e73;margin-bottom:6px;">30 秒读完</div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="24" valign="top" style="width:24px;padding:6px 0;font-size:16px;line-height:1.6;font-weight:600;color:#1d1d1f;font-variant-numeric:tabular-nums;">1</td><td valign="top" style="padding:6px 0;font-size:16px;line-height:1.6;color:#1d1d1f;">Google 发布 Nano Banana 3：8K 输出、透明图层，接入搜索与 Flow</td></tr></table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="24" valign="top" style="width:24px;padding:6px 0;font-size:16px;line-height:1.6;font-weight:600;color:#1d1d1f;font-variant-numeric:tabular-nums;">2</td><td valign="top" style="padding:6px 0;font-size:16px;line-height:1.6;color:#1d1d1f;">MiniMax 开源 MFlashKV，把 KV cache 下沉到 SSD，称每 GB 便宜约 176 倍</td></tr></table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="24" valign="top" style="width:24px;padding:6px 0;font-size:16px;line-height:1.6;font-weight:600;color:#1d1d1f;font-variant-numeric:tabular-nums;">3</td><td valign="top" style="padding:6px 0;font-size:16px;line-height:1.6;color:#1d1d1f;">Broadcom Q4 AI 芯片收入 223 亿美元，同比 +245%，指引高于预期</td></tr></table>
+    </td></tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:44px 0 0 0;">
+  <div style="font-size:13px;font-weight:600;color:#6e6e73;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">头条</h2></div>
+  <a href="https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/" target="_blank" style="display:block;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:26px;line-height:1.3;font-weight:700;letter-spacing:-0.4px;color:#1d1d1f;text-decoration:none;margin-top:8px;">Google 发布 Nano Banana 3：8K 输出、透明背景与图层，直接进 Google 搜索</a>
+  <div style="font-size:17px;line-height:1.7;color:#424245;margin-top:12px;">Google DeepMind 发布图像模型 Nano Banana 3，支持 8K 输出、透明背景、图层，以及在搜索内直接生成和编辑图片。Product Hunt 的条目把它概括为「Google 的图像模型，8K 输出、透明度和图层」。</div>
+  <div style="font-size:17px;line-height:1.7;color:#424245;margin-top:12px;"><span style="font-weight:600;color:#1d1d1f;">为什么重要。</span>图像生成与编辑的入口从独立工具挪到了搜索框和 Flow，做电商图、广告素材、内容生产的团队需要重新评估现有工作流。</div>
+  <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 3/3">●●●</span><span style="color:#d2d2d7;letter-spacing:1px;"></span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/" target="_blank" style="color:#0066cc;text-decoration:none;">Google DeepMind ›</a>&nbsp;&nbsp; <a href="https://blog.google/products-and-platforms/products/search/nano-banana-3-search/" target="_blank" style="color:#0066cc;text-decoration:none;">Google AI ›</a>&nbsp;&nbsp; <a href="https://www.producthunt.com/products/nano-banana-3-6" target="_blank" style="color:#0066cc;text-decoration:none;">Product Hunt ›</a></div>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">要闻</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">9 条</td>
+    </tr>
+    
+    <tr><td colspan="2" style="padding:12px 0 20px 0;">
+      <a href="https://www.reddit.com/r/LocalLLaMA/comments/1yf4as0/minimax_casually_drops_a_way_to_replace_expensive/" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">MiniMax 开源 MFlashKV，把推理 KV cache 从 HBM 卸载到 SSD</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">MFlashKV 是一个开源 NVMe I/O 引擎，在推理时把 KV cache 从 HBM/DRAM 移到 SSD 上。其公布的对比是 HBM 约 $220/GB、SSD 约 $1.25/GB（约 176 倍差价），并称在 MiniMax-M4 的 replay 中，768 个会话下每个输出 token 的中位延迟为 14.2ms，与全 HBM 方案相当。以上为官方单方数据，暂未见第三方复现。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">开源</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 3/3">●●●</span><span style="color:#d2d2d7;letter-spacing:1px;"></span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://www.reddit.com/r/LocalLLaMA/comments/1yf4as0/minimax_casually_drops_a_way_to_replace_expensive/" target="_blank" style="color:#0066cc;text-decoration:none;">r/LocalLLaMA · 热度 3284 ›</a>&nbsp;&nbsp; <a href="https://www.reddit.com/r/singularity/comments/1yeykir/minimax_casually_drops_a_way_to_replace_expensive/" target="_blank" style="color:#0066cc;text-decoration:none;">r/singularity · 热度 3097 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://www.reddit.com/r/LocalLLaMA/comments/1yg0ct2/moe_streaming_now_on_llamacpp/" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">llama.cpp 上游合并 MoE 专家流式与缓存，支持从磁盘直接读取专家张量</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">llama.cpp 新增跨 VRAM、系统内存和磁盘的 MoE 专家流式与缓存：热专家用 --moe-cache-mib 缓存在显存，用 -cmoe / -ncmoe 控制常驻与主机内存中的专家数量，超大 GGUF 专家张量可通过 direct I/O 从磁盘流式读取。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">工程</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 2/3">●●</span><span style="color:#d2d2d7;letter-spacing:1px;">●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://www.reddit.com/r/LocalLLaMA/comments/1yg0ct2/moe_streaming_now_on_llamacpp/" target="_blank" style="color:#0066cc;text-decoration:none;">r/LocalLLaMA · 热度 1000 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">英国 AISI：Kimi K3.1 Pro 在其新 cyber ranges 上与 Claude Mythos 5 表现相当</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">英国 AI 安全研究所（AISI）公布的新 cyber ranges 测试中，Kimi K3.1 Pro 的表现与 Claude Mythos 5 相当。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">安全与政策</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 2/3">●●</span><span style="color:#d2d2d7;letter-spacing:1px;">●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges" target="_blank" style="color:#0066cc;text-decoration:none;">Hacker News · 307 分 ›</a>&nbsp;&nbsp; <a href="https://news.ycombinator.com/item?id=50826435" target="_blank" style="color:#0066cc;text-decoration:none;">讨论 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://www.bbc.com/news/articles/cmg46px4gee7o" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">Anthropic 试图阻止 Claude 被用于破解安全系统，并称破解 ECC 成本高达数十亿美元</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">BBC 报道 Anthropic 正试图阻止 Claude 被用于破解安全系统。NYT 援引 12 月 2 日的一次简报称，Anthropic 表示破解 ECC 的成本在数亿美元到数十亿美元之间，并认为中国可能已接近发现 ECC 的弱点。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">安全与政策</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 2/3">●●</span><span style="color:#d2d2d7;letter-spacing:1px;">●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://www.bbc.com/news/articles/cmg46px4gee7o" target="_blank" style="color:#0066cc;text-decoration:none;">Hacker News · 212 分 ›</a>&nbsp;&nbsp; <a href="https://news.ycombinator.com/item?id=50825328" target="_blank" style="color:#0066cc;text-decoration:none;">讨论 ›</a>&nbsp;&nbsp; <a href="https://www.nytimes.com/2026/12/09/us/anthropic-ai-encryption-internet-security.html?unlocked_article_code=1.WlE.U8Pv.dECK0Hid2bbL&amp;smid=url-share" target="_blank" style="color:#0066cc;text-decoration:none;">New York Times · Techmeme ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://www.wired.com/story/nvidia-warns-of-coming-financial-hits-for-jensen-huang-scandal/" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">Nvidia 10-Q 披露 SEC、DOJ、商务部及多州调查，并承认报告内控存在 material weaknesses</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">Nvidia 在 10-Q 中披露 SEC、DOJ、商务部和多个州对其展开调查，涉及 Megaspeed、出口管制、黄仁勋个人事务与董事会决策；同时表示正在审查台湾涉及一名未具名客户的出口管制芯片交付，潜在罚款「可能重大」。公司在 SEC 最终期限前提交了 10-Q，此前曾称会错过初次期限并提及报告保障中的「material weaknesses」；8-K 显示黄仁勋基本工资降至 1 美元至 FY2028。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">商业</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 3/3">●●●</span><span style="color:#d2d2d7;letter-spacing:1px;"></span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://www.wired.com/story/nvidia-warns-of-coming-financial-hits-for-jensen-huang-scandal/" target="_blank" style="color:#0066cc;text-decoration:none;">Wired · Techmeme ›</a>&nbsp;&nbsp; <a href="https://www.techmeme.com/261209/p54#a261209p54" target="_blank" style="color:#0066cc;text-decoration:none;">讨论 ›</a>&nbsp;&nbsp; <a href="https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html" target="_blank" style="color:#0066cc;text-decoration:none;">CNBC · Techmeme ›</a>&nbsp;&nbsp; <a href="https://www.bloomberg.com/news/articles/2026-12-09/nvidia-files-latest-quarterly-report-before-final-sec-deadline" target="_blank" style="color:#0066cc;text-decoration:none;">Bloomberg · Techmeme ›</a>&nbsp;&nbsp; <a href="https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/" target="_blank" style="color:#0066cc;text-decoration:none;">TechCrunch · Techmeme ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">Broadcom Q4 收入 354 亿美元同比 +97%，AI 芯片收入 223 亿美元同比 +245%</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">Broadcom Q4 收入 354 亿美元，同比增长 97%，高于 349 亿美元预期；AI 芯片收入 223 亿美元，同比增长 245%，高于 213 亿美元预期，并对 Q1 给出高于市场预期的收入指引。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">商业</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 1/3">●</span><span style="color:#d2d2d7;letter-spacing:1px;">●●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html" target="_blank" style="color:#0066cc;text-decoration:none;">CNBC · Techmeme ›</a>&nbsp;&nbsp; <a href="https://www.techmeme.com/261209/p46#a261209p46" target="_blank" style="color:#0066cc;text-decoration:none;">讨论 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://www.bloomberg.com/news/articles/2026-12-09/openai-is-testing-ability-for-ai-tool-to-make-outbound-calls" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">OpenAI 小范围测试 Dots agents 代用户拨打外呼电话，会主动说明自己是 AI</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">OpenAI 表示正与一小批用户测试 Dots agents 代替用户拨打外呼电话的能力，agent 会主动披露自己是 AI。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">产品</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 1/3">●</span><span style="color:#d2d2d7;letter-spacing:1px;">●●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://www.bloomberg.com/news/articles/2026-12-09/openai-is-testing-ability-for-ai-tool-to-make-outbound-calls" target="_blank" style="color:#0066cc;text-decoration:none;">Bloomberg · Techmeme ›</a>&nbsp;&nbsp; <a href="https://www.techmeme.com/261209/p51#a261209p51" target="_blank" style="color:#0066cc;text-decoration:none;">讨论 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">OpenAI 公布 ChatGPT 与 Codex 单次查询的能耗、水耗与排放估算</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">OpenAI 发布研究，估算回答 ChatGPT 和 Codex 查询所消耗的能源、水以及产生的排放，并公开了方法与局限。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">研究</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 2/3">●●</span><span style="color:#d2d2d7;letter-spacing:1px;">●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use" target="_blank" style="color:#0066cc;text-decoration:none;">OpenAI ›</a>&nbsp;&nbsp; <a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use/" target="_blank" style="color:#0066cc;text-decoration:none;">Hacker News · 163 分 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://openai.com/index/violence-interventions-in-chatgpt" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">OpenAI 与 Moonshot 合作，为 ChatGPT 加入暴力风险干预：对话内警告与临时封号</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:6px;">OpenAI 与 Moonshot 合作加强 ChatGPT 的暴力相关风险防护，手段包括对话内警告、结束对话，以及临时限制账号访问。</div>
+      <div style="font-size:13px;line-height:20px;color:#6e6e73;margin-top:8px;font-variant-numeric:tabular-nums;"><span style="color:#6e6e73;">安全与政策</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 2/3">●●</span><span style="color:#d2d2d7;letter-spacing:1px;">●</span><span style="color:#d2d2d7;">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a href="https://openai.com/index/violence-interventions-in-chatgpt" target="_blank" style="color:#0066cc;text-decoration:none;">OpenAI ›</a>&nbsp;&nbsp; <a href="https://www.cnbc.com/2026/12/09/openai-chatgpt-violence-safeguards.html" target="_blank" style="color:#0066cc;text-decoration:none;">CNBC · Techmeme ›</a></div>
+    </td></tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">社区在聊</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">Reddit · 经 AINews</td>
+    </tr>
+    
+    <tr><td colspan="2" style="padding:12px 0 18px 0;">
+      <a href="https://www.reddit.com/r/LocalLLaMA/comments/1yffkkd/us_gov_china_is_trying_to_get_us_companies/" target="_blank" style="font-size:16px;line-height:1.5;font-weight:600;color:#1d1d1f;text-decoration:none;">美国国会报告：中国在让美企对中国 AI 模型上瘾</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:5px;">众议院中国委员会与国土安全委员会联合报告称，美国平台接入中国开源权重模型会带来模型来源、训练数据、未授权蒸馏和获取渠道的依赖风险。</div>
+      <div style="font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums;"><a href="https://www.reddit.com/r/LocalLLaMA/comments/1yffkkd/us_gov_china_is_trying_to_get_us_companies/" target="_blank" style="color:#0066cc;text-decoration:none;">r/LocalLLaMA · 热度 1162 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:18px 0 18px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://www.reddit.com/r/singularity/comments/1yffe4g/theoretical_physicists_tested_ai_on_50/" target="_blank" style="font-size:16px;line-height:1.5;font-weight:600;color:#1d1d1f;text-decoration:none;">AI 在 50 道未发表理论物理题上解出 49 道</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:5px;">讨论焦点不在分数本身，而在这份说法没有给出模型名称与版本、基准协议和实验对照。</div>
+      <div style="font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums;"><a href="https://www.reddit.com/r/singularity/comments/1yffe4g/theoretical_physicists_tested_ai_on_50/" target="_blank" style="color:#0066cc;text-decoration:none;">r/singularity · 热度 1370 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:18px 0 18px 0;border-top:1px solid #d2d2d7;">
+      <a href="https://www.reddit.com/r/ClaudeAI/comments/1yfk296/anthropics_levent_alp%C3%B6ge_claims_to_have_solved/" target="_blank" style="font-size:16px;line-height:1.5;font-weight:600;color:#1d1d1f;text-decoration:none;">Anthropic 的 Levent Alpöge 声称借助 Claude 得到 abc 猜想相关结果</a>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:5px;">帖子称其与一名匿名合作者用 Claude 得到一批结果，社区在质疑这类 AI 辅助数学声明的可验证性。</div>
+      <div style="font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums;"><a href="https://www.reddit.com/r/ClaudeAI/comments/1yfk296/anthropics_levent_alp%C3%B6ge_claims_to_have_solved/" target="_blank" style="color:#0066cc;text-decoration:none;">r/ClaudeAI · 热度 1519 ›</a></div>
+    </td></tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">观点</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">来自 X</td>
+    </tr>
+    
+    <tr><td colspan="2" style="padding:14px 0 20px 0;">
+      <div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:19px;line-height:1.55;font-weight:500;color:#1d1d1f;letter-spacing:-0.1px;">「Nano Banana 3 是「我们最好的模型」：新增呼声最高的透明背景、对象分割、字体颜色与风格控制、拖动移动和标注编辑。」</div>
+      <div style="font-size:13px;color:#6e6e73;margin-top:8px;">Google VP Josh Woodward&nbsp;&nbsp; <a href="https://x.com/joshwoodward/status/2130413153288876277" target="_blank" style="color:#0066cc;text-decoration:none;text-decoration:underline;text-underline-offset:2px;">原帖 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:19px;line-height:1.55;font-weight:500;color:#1d1d1f;letter-spacing:-0.1px;">「agent 越聪明，软件就该越笨；在位者最大的考验是敢不敢砍掉老用户喜欢的功能。」</div>
+      <div style="font-size:13px;color:#6e6e73;margin-top:8px;">OpenAI Codex 团队成员、前 Linear 的 Nan Yu&nbsp;&nbsp; <a href="https://x.com/thenanyu/status/2130479161462673828" target="_blank" style="color:#0066cc;text-decoration:none;text-decoration:underline;text-underline-offset:2px;">原帖 ›</a></div>
+    </td></tr>
+    <tr><td colspan="2" style="padding:20px 0 20px 0;border-top:1px solid #d2d2d7;">
+      <div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:19px;line-height:1.55;font-weight:500;color:#1d1d1f;letter-spacing:-0.1px;">「他对 agent 最常用的指令是「skillify」：把做得更好的方法写进 skill 文件，之后照做——上下文内学习被普通用户低估了 1000 倍。」</div>
+      <div style="font-size:13px;color:#6e6e73;margin-top:8px;">YC 总裁兼 CEO Garry Tan&nbsp;&nbsp; <a href="https://x.com/garrytan/status/2130360804856004849" target="_blank" style="color:#0066cc;text-decoration:none;text-decoration:underline;text-underline-offset:2px;">原帖 ›</a></div>
+    </td></tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">新模型</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">Hugging Face 热门</td>
+    </tr>
+    
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:12px 0 16px 0;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">♥ </td>
+      <td valign="top" style="padding:12px 0 16px 0;">
+        <a href="https://www.reddit.com/r/LocalLLaMA/comments/1yf9a5w/qwen435ba3bunbound_is_finally_out_bf16_gguf/" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;"></a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">nokeep.ai 发布 Qwen4-35B-A3B-Unbound，Apache-2.0 的 BF16 微调版，附 GGUF 与 Basalt NVFP4 量化，声称在 EQ-Bench 的 AI slop 评分上取得最低的 5.66、RP-Bench 进 Tier A。</div>
+        
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">♥ </td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://www.reddit.com/r/LocalLLaMA/comments/1yf212f/qwen435ba3b_was_updated_with_an_improved_mtp/" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;"></a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">Qwen4-35B-A3B 在 12 月 7 日更新，只替换 MTP 模块、主权重不变；模型为 35B 总参数、约 3B 激活的混合线性/稀疏注意力 MoE。</div>
+        
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">♥ </td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://weightspacelabs.ai/theta/" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;"></a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">Weight Space Labs 的 Theta 是直接以神经网络权重为训练对象的基础模型，在 HN 拿到 483 分。</div>
+        
+      </td>
+    </tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">新产品</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">Product Hunt</td>
+    </tr>
+    
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:12px 0 16px 0;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">01</td>
+      <td valign="top" style="padding:12px 0 16px 0;">
+        <a href="https://www.producthunt.com/products/career-visibility-report-by-trove" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">Career Visibility Report by Trove</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">Trove 的 Career Visibility Report：免费查看 AI 会怎样向别人描述你。</div>
+        
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">02</td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://www.producthunt.com/products/invenio" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">Invenio</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">Invenio：Mac 上的离线 AI 搜索，可检索视频、照片与人脸。</div>
+        
+      </td>
+    </tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">论文</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">Hugging Face 今日热榜</td>
+    </tr>
+    
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:12px 0 16px 0;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">▲ 79</td>
+      <td valign="top" style="padding:12px 0 16px 0;">
+        <a href="https://huggingface.co/papers/2612.09310" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">ECOS：校准式在线自蒸馏</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">通过校准外推目标来控制生成熵，稳定了 on-policy 自蒸馏，提升任务表现与跨随机种子的稳定性。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">ECOS: Exploration-Calibrated On-Policy Self-Distillation</div>
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">▲ 70</td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://huggingface.co/papers/2612.12838" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">RSI-Exam 1.0：用可执行研究评测递归自我改进</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">评测 LLM agent 能否改进工作方法并把收益泛化到隐藏输入，结论是当前系统仍未达标。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research</div>
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">▲ 65</td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://huggingface.co/papers/2612.05657" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">HarnessTax：coding agent 的 harness 到底值多少成本</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">首个系统研究生产级 coding agent harness 及其各组件对成本与成功率影响的工作，分析了 harness 在哪里增加成本、何时改变模型能解的问题。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">HarnessTax: How Much Does the Harness Matter for Coding Agents?</div>
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">▲ 52</td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://huggingface.co/papers/2612.12517" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">Speak Early, Commit Late：全双工语音模型边推理边说</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">一个边私下推理边逐句输出的全双工音频语言模型，提高了口语问答准确率、减少了撤回，延迟增加很小。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model</div>
+      </td>
+    </tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">开源</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">GitHub 今日趋势</td>
+    </tr>
+    
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:12px 0 16px 0;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">+1.6k</td>
+      <td valign="top" style="padding:12px 0 16px 0;">
+        <a href="https://github.com/hindsightai/hindsight" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">hindsightai/hindsight</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">Hindsight：会学习的 agent 记忆层，今日 +1573★、总计 68393★。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">Python · ★ 68k</div>
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">+504</td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://github.com/PurpleDoubleD/locally-uncensored" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">PurpleDoubleD/locally-uncensored</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">locally-uncensored：桌面端本地 AI 工作室，聊天、图像与视频生成、coding agent 合为一体，Windows/Linux，免 Docker 与终端。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">TypeScript · ★ 6.4k</div>
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">+265</td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://github.com/langbot-app/LangBot" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">langbot-app/LangBot</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">LangBot：生产级多平台 IM 智能机器人平台，覆盖企业微信、公众号、飞书、钉钉、QQ、Discord、Slack 等，带 Agent 与插件编排。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">Python · ★ 21k</div>
+      </td>
+    </tr>
+    <tr>
+      <td width="60" valign="top" style="width:60px;padding:16px 0;border-top:1px solid #d2d2d7;font-size:14px;line-height:22px;font-weight:600;color:#6e6e73;white-space:nowrap;font-variant-numeric:tabular-nums;">+114</td>
+      <td valign="top" style="padding:16px 0;border-top:1px solid #d2d2d7;">
+        <a href="https://github.com/mksglu/context-mode" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:#1d1d1f;text-decoration:none;">mksglu/context-mode</a>
+        <div style="font-size:14px;line-height:1.65;color:#424245;margin-top:4px;">context-mode 把工具输出挡在 coding agent 的上下文之外，用沙箱加 SQLite FTS5 检索，称上下文字节数减少 99%，兼容 Claude Code、Codex、OpenCode 等。</div>
+        <div style="font-size:13px;line-height:1.5;color:#6e6e73;margin-top:4px;">JavaScript · ★ 35k</div>
+      </td>
+    </tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">快讯</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;"></td>
+    </tr>
+    
+    <tr><td colspan="2" style="padding:10px 0 14px 0;font-size:15px;line-height:1.6;color:#1d1d1f;">
+      ChatGPT 连续第二年成为美国 iPhone 免费应用下载榜第一&nbsp;&nbsp;<a href="https://techcrunch.com/2026/12/09/chatgpt-is-once-again-apples-most-downloaded-free-iphone-app-in-the-us/" target="_blank" style="color:#0066cc;text-decoration:none;font-size:13px;">TechCrunch · Techmeme ›</a>
+    </td></tr>
+    <tr><td colspan="2" style="padding:14px 0 14px 0;border-top:1px solid #d2d2d7;font-size:15px;line-height:1.6;color:#1d1d1f;">
+      Nscale 暂停为 Anthropic 供算力的西弗吉尼亚 Monarch 园区建设，称在处理项目融资&nbsp;&nbsp;<a href="https://www.bloomberg.com/news/articles/2026-12-09/nscale-pauses-construction-of-a-major-data-center-for-anthropic?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Njg2MDA0MSwiZXhwIjoxNzk3NDY0ODQxLCJhcnRpY2xlSWQiOiJUUFNWSTVLSkg2VjQwMCIsImJjb25uZWN0SWQiOiJEQ0FGMjNFM0YyMkE0Qzk5OTM0RUMyRDEwNkM0ODc0NyJ9.gkOTadlINLKjoqZyRf-t5yqLnFPWuyKI4wQqfvCIQQ8" target="_blank" style="color:#0066cc;text-decoration:none;font-size:13px;">Bloomberg · Techmeme ›</a>
+    </td></tr>
+    <tr><td colspan="2" style="padding:14px 0 14px 0;border-top:1px solid #d2d2d7;font-size:15px;line-height:1.6;color:#1d1d1f;">
+      秘塔用 MiniMax H3 把 AI 视频打到 1 分钱/秒，15 秒 2K 约 2 毛&nbsp;&nbsp;<a href="https://www.qbitai.com/2026/12/516214.html" target="_blank" style="color:#0066cc;text-decoration:none;font-size:13px;">量子位 ›</a>
+    </td></tr>
+    <tr><td colspan="2" style="padding:14px 0 14px 0;border-top:1px solid #d2d2d7;font-size:15px;line-height:1.6;color:#1d1d1f;">
+      英伟达开源模型获 NeurIPS 最佳论文，作者为浙大校友，三年内第二次&nbsp;&nbsp;<a href="https://www.qbitai.com/2026/12/516163.html" target="_blank" style="color:#0066cc;text-decoration:none;font-size:13px;">量子位 ›</a>
+    </td></tr>
+    <tr><td colspan="2" style="padding:14px 0 14px 0;border-top:1px solid #d2d2d7;font-size:15px;line-height:1.6;color:#1d1d1f;">
+      OpenAI 用 Codex 协调关键漏洞响应，在补丁发布前评估风险并测试防御&nbsp;&nbsp;<a href="https://openai.com/index/vulnerability-response-with-ai" target="_blank" style="color:#0066cc;text-decoration:none;font-size:13px;">OpenAI ›</a>
+    </td></tr>
+    <tr><td colspan="2" style="padding:14px 0 14px 0;border-top:1px solid #d2d2d7;font-size:15px;line-height:1.6;color:#1d1d1f;">
+      Google AI Ultra 订阅可在 Amp、Vercel fx、OpenCode 等编码 agent 中使用 Gemini 4&nbsp;&nbsp;<a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/" target="_blank" style="color:#0066cc;text-decoration:none;font-size:13px;">Google AI ›</a>
+    </td></tr>
+    <tr><td colspan="2" style="padding:14px 0 14px 0;border-top:1px solid #d2d2d7;font-size:15px;line-height:1.6;color:#1d1d1f;">
+      Knuth 的 2.56 美元纠错支票悬赏因错误报告暴增而暂停，有人一次报 91 个、200 多个&nbsp;&nbsp;<a href="https://x.com/amasad/status/2130330124990222784" target="_blank" style="color:#0066cc;text-decoration:none;font-size:13px;">Amjad Masad · X ›</a>
+    </td></tr>
+  </table>
+</td></tr>
+    
+<tr><td style="padding:48px 0 0 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td colspan="2" style="padding:0px 0 0 0;"><div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div></td></tr>
+    <tr>
+      <td style="padding:18px 0 4px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Helvetica Neue','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.2px;color:#1d1d1f;"><h2 style="margin:0;font:inherit;color:inherit;letter-spacing:inherit;">播客</h2></td>
+      <td align="right" valign="bottom" style="padding:18px 0 6px 0;font-size:13px;color:#6e6e73;white-space:nowrap;">Latent Space</td>
+    </tr>
+    
+    <tr><td colspan="2" style="padding:12px 0 4px 0;">
+      <a href="https://www.youtube.com/watch?v=RgKcyG61-3Y" target="_blank" style="font-size:17px;line-height:1.45;font-weight:600;color:#1d1d1f;text-decoration:none;">⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify</a>
+      <div style="font-size:15px;line-height:1.7;color:#1d1d1f;margin-top:8px;"><span style="font-weight:600;">一句话。</span>Apify CEO Jan Čurn：为 agent 提供工具的市场正在变成年化近 1 亿美元的生意，瓶颈已从供给转到需求。</div>
+      <div style="font-size:15px;line-height:1.7;color:#424245;margin-top:4px;">· Apify 平台上有约 10 万个工具、5000 名开发者、约 10 万客户，ARR 约 8000 万美元、同比增长约 3 倍。</div><div style="font-size:15px;line-height:1.7;color:#424245;margin-top:4px;">· 现在每月付给工具创作者约 200 万美元，是去年的 4 倍；有创作者围绕自家 actor 建起「软件工厂」，一天上线一个工具。</div><div style="font-size:15px;line-height:1.7;color:#424245;margin-top:4px;">· 他认为要给 agent 经济自主权：要让 agent 完成更长、更复杂的任务，迟早得给它们钱。</div>
+      <div style="font-size:13px;margin-top:10px;"><a href="https://www.youtube.com/watch?v=RgKcyG61-3Y" target="_blank" style="color:#0066cc;text-decoration:none;">收听 ›</a></div>
+    </td></tr>
+  </table>
+</td></tr>
+    <tr><td style="padding:56px 0 48px 0;">
+      <div style="height:1px;line-height:1px;font-size:0;background:#d2d2d7;">&nbsp;</div>
+      <div style="font-size:12px;line-height:1.8;color:#6e6e73;margin-top:16px;">
+        信号强度 <span style="color:#1d1d1f;letter-spacing:1px;" title="信号强度 3/3">●●●</span><span style="color:#d2d2d7;letter-spacing:1px;"></span>：根据来源关联和社区热度估算，不代表事实已核实。<br>
+        AI Signal 计划每天北京时间 10:00 发布，可能延迟。今天的来源：X 上 9 位 builder · Hacker News 13 · Techmeme 10 · Reddit 10 · 论文 8 · GitHub 4 · Product Hunt 4 · 官方博客 20 · 中文媒体 5 · 播客 1。由 DeepSeek 按编辑标准挑选，摘要可能遗漏细节，请结合来源阅读。
+      </div>
+      <div style="font-size:12px;margin-top:12px;"><a href="../archive/" style="color:#0066cc;text-decoration:none;">往期 ›</a>&nbsp;&nbsp; <a href="https://qinxujunai.github.io/ai-signal/archive/" target="_blank" style="color:#0066cc;text-decoration:none;">全部往期 ›</a>&nbsp;&nbsp; <a href="https://qinxujunai.github.io/ai-signal/#subscribe" target="_blank" style="color:#0066cc;text-decoration:none;">订阅 ›</a>&nbsp;&nbsp; <a href="https://github.com/qinxujunai/ai-signal" target="_blank" style="color:#0066cc;text-decoration:none;">源码 ›</a></div>
+    </td></tr>
+  </table>
+</td></tr>
+</table></main>
+</body>
+</html>
