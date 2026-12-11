@@ -5,8 +5,15 @@
   <link href="https://qinxujunai.github.io/ai-signal/"/>
   <link rel="self" href="https://qinxujunai.github.io/ai-signal/feed.xml"/>
   <id>https://qinxujunai.github.io/ai-signal/</id>
-  <updated>2026-12-10T01:35:44.807Z</updated>
+  <updated>2026-12-11T01:35:34.069Z</updated>
   <author><name>秦徐俊</name><uri>https://qinxujunai.github.io/</uri></author>
+  <entry>
+    <title>美国众议院推进两份 AI 法案：前沿模型联邦监管、开源权重下载实名</title>
+    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-11.html"/>
+    <id>https://qinxujunai.github.io/ai-signal/archive/2026-12-11.html</id>
+    <updated>2026-12-11T01:35:34.069Z</updated>
+    <summary>同一天三条线并行：美国国会推进 AI 立法，DeepSeek 传出 2500 亿美元 IPO，Ideogram 4.6 开放权重。</summary>
+  </entry>
   <entry>
     <title>Google 发布 Nano Banana 3，接入搜索与 Flow</title>
     <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-10.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-12.html</id>
     <updated>2026-11-12T01:36:02.594Z</updated>
     <summary>Nvidia 董事会据报筹备换帅；同日 AWS 称其服务模拟器代码全部由 agent 写成——控制权和基础设施代码同时被改写。</summary>
-  </entry>
-  <entry>
-    <title>Anthropic 发布 Claude Fable 5.2，同日启动 IPO 路演</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-11.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-11.html</id>
-    <updated>2026-11-11T01:35:53.793Z</updated>
-    <summary>今天三条线同时收紧：Fable 5.2 全量上线、Anthropic 启动 IPO 路演、Gemini 4 Carbon 全面开放。</summary>
   </entry>
 </feed>
