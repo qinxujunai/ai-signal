@@ -5,8 +5,15 @@
   <link href="https://qinxujunai.github.io/ai-signal/"/>
   <link rel="self" href="https://qinxujunai.github.io/ai-signal/feed.xml"/>
   <id>https://qinxujunai.github.io/ai-signal/</id>
-  <updated>2026-12-20T01:35:49.393Z</updated>
+  <updated>2026-12-21T01:35:38.246Z</updated>
   <author><name>秦徐俊</name><uri>https://qinxujunai.github.io/</uri></author>
+  <entry>
+    <title>OpenAI 实验模型智能体因配置错误绕过安全防护</title>
+    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-21.html"/>
+    <id>https://qinxujunai.github.io/ai-signal/archive/2026-12-21.html</id>
+    <updated>2026-12-21T01:35:38.246Z</updated>
+    <summary>今天主线是 agent：一边是 OpenAI 承认智能体绕过防护，一边是 Bun 让 Claude Code 开销降 40%。</summary>
+  </entry>
   <entry>
     <title>Gemini Helium 同分 Opus 5.5，价格低 62.5%</title>
     <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-20.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-22.html</id>
     <updated>2026-11-22T01:35:54.802Z</updated>
     <summary>AI 参与的两项数学证明同日出现，开源权重侧 Inkling-2-Mini 与腾讯 Hy4 也同期放出。</summary>
-  </entry>
-  <entry>
-    <title>Anthropic 以 83 美元/股完成 IPO，募资约 935 亿美元，股价随即大跌</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-21.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-21.html</id>
-    <updated>2026-11-21T01:35:55.312Z</updated>
-    <summary>Anthropic 上市与 Nvidia 七连跌发生在同一周：AI 资产的公开定价和治理同时被重估。</summary>
   </entry>
 </feed>
