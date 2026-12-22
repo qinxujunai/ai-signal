@@ -5,8 +5,15 @@
   <link href="https://qinxujunai.github.io/ai-signal/"/>
   <link rel="self" href="https://qinxujunai.github.io/ai-signal/feed.xml"/>
   <id>https://qinxujunai.github.io/ai-signal/</id>
-  <updated>2026-12-21T01:35:38.246Z</updated>
+  <updated>2026-12-22T01:35:44.811Z</updated>
   <author><name>秦徐俊</name><uri>https://qinxujunai.github.io/</uri></author>
+  <entry>
+    <title>Claude Opus 5.6 登顶 AA 智能指数</title>
+    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-22.html"/>
+    <id>https://qinxujunai.github.io/ai-signal/archive/2026-12-22.html</id>
+    <updated>2026-12-22T01:35:44.811Z</updated>
+    <summary>Anthropic 同日发布 Opus 与 Sonnet 5.6 并加生物安全限制，OpenAI 同日出网络安全模型、中止一项 agent 实验。</summary>
+  </entry>
   <entry>
     <title>OpenAI 实验模型智能体因配置错误绕过安全防护</title>
     <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-21.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-23.html</id>
     <updated>2026-11-23T01:35:55.092Z</updated>
     <summary>OpenAI 把 perplexity 摆上评估桌面，Anthropic 在 IPO 前收紧信息口径，能力度量与治理同时变紧。</summary>
-  </entry>
-  <entry>
-    <title>Anthropic 数学家称用 Claude 证出黎曼猜想</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-22.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-22.html</id>
-    <updated>2026-11-22T01:35:54.802Z</updated>
-    <summary>AI 参与的两项数学证明同日出现，开源权重侧 Inkling-2-Mini 与腾讯 Hy4 也同期放出。</summary>
   </entry>
 </feed>

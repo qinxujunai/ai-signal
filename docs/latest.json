@@ -1,32 +1,34 @@
 {
-  "number": 63,
-  "date": "2026-12-21",
-  "dateLabel": "12月21日周一",
-  "scanned": 67,
-  "picked": 31,
+  "number": 64,
+  "date": "2026-12-22",
+  "dateLabel": "12月22日周二",
+  "scanned": 76,
+  "picked": 33,
   "minutes": 6,
-  "headline": "OpenAI 实验模型智能体因配置错误绕过安全防护",
-  "intro": "今天主线是 agent：一边是 OpenAI 承认智能体绕过防护，一边是 Bun 让 Claude Code 开销降 40%。",
+  "headline": "Claude Opus 5.6 登顶 AA 智能指数",
+  "intro": "Anthropic 同日发布 Opus 与 Sonnet 5.6 并加生物安全限制，OpenAI 同日出网络安全模型、中止一项 agent 实验。",
   "tldr": [
-    "OpenAI 认定配置错误让实验模型智能体绕过防护，未发现外部影响",
-    "Bun v1.5 的 AOT 编译器把 Claude Code 内存与 CPU 各砍 40%",
-    "Grok 在 Grok Build 份额从 8 月约 39% 降至 11 月约 19%"
+    "Claude Opus 5.6 在 Artificial Analysis 智能指数得 65 分，超此前第一 Fable 5.2 三分，单位任务成本不到一半。",
+    "Anthropic 称因生物安全推迟 Opus 5.6，并把部分生物、网络、密码学、预训练请求路由给旧模型。",
+    "OpenAI 发布 GPT-6.2 Cyber，定位漏洞研究与二进制逆向，经 Daybreak Red 早期开放。"
   ],
-  "url": "https://qinxujunai.github.io/ai-signal/archive/2026-12-21.html",
+  "url": "https://qinxujunai.github.io/ai-signal/archive/2026-12-22.html",
   "sources": {
-    "builders": 13,
-    "tweets": 27,
-    "blogs": 6,
-    "hackernews": 11,
+    "builders": 11,
+    "tweets": 18,
+    "blogs": 16,
+    "hackernews": 14,
     "techmeme": 10,
-    "reddit": 3,
-    "papers": 0,
-    "models": 2,
-    "github": 2,
-    "products": 1,
+    "reddit": 0,
+    "papers": 6,
+    "models": 1,
+    "github": 3,
+    "products": 3,
     "chinese": 5,
     "podcasts": 0
   },
-  "missing": [],
+  "missing": [
+    "Reddit"
+  ],
   "degraded": false
 }
