@@ -5,8 +5,15 @@
   <link href="https://qinxujunai.github.io/ai-signal/"/>
   <link rel="self" href="https://qinxujunai.github.io/ai-signal/feed.xml"/>
   <id>https://qinxujunai.github.io/ai-signal/</id>
-  <updated>2026-12-22T01:35:44.811Z</updated>
+  <updated>2026-12-23T01:35:36.221Z</updated>
   <author><name>秦徐俊</name><uri>https://qinxujunai.github.io/</uri></author>
+  <entry>
+    <title>Opus 5.6 上线，同时默认启用数据保留</title>
+    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-23.html"/>
+    <id>https://qinxujunai.github.io/ai-signal/archive/2026-12-23.html</id>
+    <updated>2026-12-23T01:35:36.221Z</updated>
+    <summary>同一天里，Opus 5.6 的交付能力、默认数据保留条款与多起代理失控报告一起出现；Mistral、OpenAI 也各有动作。</summary>
+  </entry>
   <entry>
     <title>Claude Opus 5.6 登顶 AA 智能指数</title>
     <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-22.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-24.html</id>
     <updated>2026-11-24T01:36:07.658Z</updated>
     <summary>黄仁勋回归改写算力供给预期，GLM-5.4 用 looped transformer 改写编码模型架构，一天两条主线。</summary>
-  </entry>
-  <entry>
-    <title>OpenAI 公开模型 perplexity，并主张据此设定发展节奏上限</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-23.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-23.html</id>
-    <updated>2026-11-23T01:35:55.092Z</updated>
-    <summary>OpenAI 把 perplexity 摆上评估桌面，Anthropic 在 IPO 前收紧信息口径，能力度量与治理同时变紧。</summary>
   </entry>
 </feed>

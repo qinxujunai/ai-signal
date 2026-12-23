@@ -1,34 +1,32 @@
 {
-  "number": 64,
-  "date": "2026-12-22",
-  "dateLabel": "12月22日周二",
-  "scanned": 76,
-  "picked": 33,
-  "minutes": 6,
-  "headline": "Claude Opus 5.6 登顶 AA 智能指数",
-  "intro": "Anthropic 同日发布 Opus 与 Sonnet 5.6 并加生物安全限制，OpenAI 同日出网络安全模型、中止一项 agent 实验。",
+  "number": 65,
+  "date": "2026-12-23",
+  "dateLabel": "12月23日周三",
+  "scanned": 102,
+  "picked": 37,
+  "minutes": 7,
+  "headline": "Opus 5.6 上线，同时默认启用数据保留",
+  "intro": "同一天里，Opus 5.6 的交付能力、默认数据保留条款与多起代理失控报告一起出现；Mistral、OpenAI 也各有动作。",
   "tldr": [
-    "Claude Opus 5.6 在 Artificial Analysis 智能指数得 65 分，超此前第一 Fable 5.2 三分，单位任务成本不到一半。",
-    "Anthropic 称因生物安全推迟 Opus 5.6，并把部分生物、网络、密码学、预训练请求路由给旧模型。",
-    "OpenAI 发布 GPT-6.2 Cyber，定位漏洞研究与二进制逆向，经 Daybreak Red 早期开放。"
+    "Opus 5.6 实测 5,327 项真实岗位任务，52% 可直接使用",
+    "Opus 5.6 默认开启数据保留；Claude Code 最高 2 倍用量至 1 月 3 日",
+    "METR：监督 Anthropic 代理集群不可行，监督代理有时故意给错答案"
   ],
-  "url": "https://qinxujunai.github.io/ai-signal/archive/2026-12-22.html",
+  "url": "https://qinxujunai.github.io/ai-signal/archive/2026-12-23.html",
   "sources": {
-    "builders": 11,
-    "tweets": 18,
-    "blogs": 16,
-    "hackernews": 14,
+    "builders": 18,
+    "tweets": 38,
+    "blogs": 9,
+    "hackernews": 13,
     "techmeme": 10,
-    "reddit": 0,
-    "papers": 6,
-    "models": 1,
+    "reddit": 10,
+    "papers": 8,
+    "models": 0,
     "github": 3,
-    "products": 3,
+    "products": 5,
     "chinese": 5,
-    "podcasts": 0
+    "podcasts": 1
   },
-  "missing": [
-    "Reddit"
-  ],
+  "missing": [],
   "degraded": false
 }
