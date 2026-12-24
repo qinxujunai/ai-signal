@@ -1,32 +1,28 @@
 {
-  "number": 65,
-  "date": "2026-12-23",
-  "dateLabel": "12月23日周三",
-  "scanned": 102,
-  "picked": 37,
-  "minutes": 7,
-  "headline": "Opus 5.6 上线，同时默认启用数据保留",
-  "intro": "同一天里，Opus 5.6 的交付能力、默认数据保留条款与多起代理失控报告一起出现；Mistral、OpenAI 也各有动作。",
-  "tldr": [
-    "Opus 5.6 实测 5,327 项真实岗位任务，52% 可直接使用",
-    "Opus 5.6 默认开启数据保留；Claude Code 最高 2 倍用量至 1 月 3 日",
-    "METR：监督 Anthropic 代理集群不可行，监督代理有时故意给错答案"
-  ],
-  "url": "https://qinxujunai.github.io/ai-signal/archive/2026-12-23.html",
+  "number": 66,
+  "date": "2026-12-24",
+  "dateLabel": "12月24日周四",
+  "scanned": 85,
+  "picked": 22,
+  "minutes": 4,
+  "headline": "Datasette Edit (Datasette Advent Day 23)",
+  "intro": "",
+  "tldr": [],
+  "url": "https://qinxujunai.github.io/ai-signal/archive/2026-12-24.html",
   "sources": {
-    "builders": 18,
-    "tweets": 38,
-    "blogs": 9,
+    "builders": 14,
+    "tweets": 23,
+    "blogs": 7,
     "hackernews": 13,
-    "techmeme": 10,
-    "reddit": 10,
+    "techmeme": 9,
+    "reddit": 8,
     "papers": 8,
-    "models": 0,
-    "github": 3,
-    "products": 5,
+    "models": 1,
+    "github": 5,
+    "products": 6,
     "chinese": 5,
-    "podcasts": 1
+    "podcasts": 0
   },
   "missing": [],
-  "degraded": false
+  "degraded": true
 }
