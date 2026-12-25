@@ -5,8 +5,15 @@
   <link href="https://qinxujunai.github.io/ai-signal/"/>
   <link rel="self" href="https://qinxujunai.github.io/ai-signal/feed.xml"/>
   <id>https://qinxujunai.github.io/ai-signal/</id>
-  <updated>2026-12-24T01:35:04.829Z</updated>
+  <updated>2026-12-25T01:35:04.310Z</updated>
   <author><name>秦徐俊</name><uri>https://qinxujunai.github.io/</uri></author>
+  <entry>
+    <title>Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)</title>
+    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-25.html"/>
+    <id>https://qinxujunai.github.io/ai-signal/archive/2026-12-25.html</id>
+    <updated>2026-12-25T01:35:04.310Z</updated>
+    <summary>Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)</summary>
+  </entry>
   <entry>
     <title>Datasette Edit (Datasette Advent Day 23)</title>
     <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-24.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-26.html</id>
     <updated>2026-11-26T01:35:59.991Z</updated>
     <summary>黄仁勋经五角大楼施压后复职，同日纽约的玩具禁令、42 州联名信与 Apple 下架一同落地：AI 的外部约束在收紧。</summary>
-  </entry>
-  <entry>
-    <title>Anthropic 上市后跌破 83 美元发行价</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-25.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-25.html</id>
-    <updated>2026-11-25T01:35:51.420Z</updated>
-    <summary>Anthropic 跌破 83 美元发行价；GLM-5.4 与 Claude Ship 同日推进 agent 落地。</summary>
   </entry>
 </feed>
