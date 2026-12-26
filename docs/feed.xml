@@ -5,8 +5,15 @@
   <link href="https://qinxujunai.github.io/ai-signal/"/>
   <link rel="self" href="https://qinxujunai.github.io/ai-signal/feed.xml"/>
   <id>https://qinxujunai.github.io/ai-signal/</id>
-  <updated>2026-12-25T01:35:04.310Z</updated>
+  <updated>2026-12-26T01:35:03.698Z</updated>
   <author><name>秦徐俊</name><uri>https://qinxujunai.github.io/</uri></author>
+  <entry>
+    <title>Pelican brass band Christmas carols</title>
+    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-26.html"/>
+    <id>https://qinxujunai.github.io/ai-signal/archive/2026-12-26.html</id>
+    <updated>2026-12-26T01:35:03.698Z</updated>
+    <summary>Pelican brass band Christmas carols</summary>
+  </entry>
   <entry>
     <title>Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)</title>
     <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-25.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-27.html</id>
     <updated>2026-11-27T01:35:55.402Z</updated>
     <summary>今天三条成本信号：OpenAI 用量更快耗尽、SAP 为 AI 裁 9% 员工、HN 追问 OpenAI 是否转控成本。</summary>
-  </entry>
-  <entry>
-    <title>五角大楼被曝以国防生产法施压 Nvidia 董事会，黄仁勋复职</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-26.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-26.html</id>
-    <updated>2026-11-26T01:35:59.991Z</updated>
-    <summary>黄仁勋经五角大楼施压后复职，同日纽约的玩具禁令、42 州联名信与 Apple 下架一同落地：AI 的外部约束在收紧。</summary>
   </entry>
 </feed>
