@@ -5,28 +5,28 @@
   <link href="https://qinxujunai.github.io/ai-signal/"/>
   <link rel="self" href="https://qinxujunai.github.io/ai-signal/feed.xml"/>
   <id>https://qinxujunai.github.io/ai-signal/</id>
-  <updated>2026-12-26T01:35:03.698Z</updated>
+  <updated>2026-12-26T03:04:34.475Z</updated>
   <author><name>秦徐俊</name><uri>https://qinxujunai.github.io/</uri></author>
   <entry>
-    <title>Pelican brass band Christmas carols</title>
+    <title>Garry Tan 把编程并发从 165 降到 24，合并量几乎没变</title>
     <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-26.html"/>
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-12-26.html</id>
-    <updated>2026-12-26T01:35:03.698Z</updated>
-    <summary>Pelican brass band Christmas carols</summary>
+    <updated>2026-12-26T03:04:34.475Z</updated>
+    <summary>今天最值得复用的做法，是先把已经写完的改动交付，再开下一批任务。</summary>
   </entry>
   <entry>
-    <title>Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)</title>
+    <title>网站能打开，为什么走不完一次操作？</title>
     <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-25.html"/>
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-12-25.html</id>
-    <updated>2026-12-25T01:35:04.310Z</updated>
-    <summary>Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)</summary>
+    <updated>2026-12-26T03:04:34.120Z</updated>
+    <summary>今天看三个容易高估的指标：页面响应、模型总分，以及演示里看似顺畅的协作。</summary>
   </entry>
   <entry>
-    <title>Datasette Edit (Datasette Advent Day 23)</title>
+    <title>OpenAI 展示可拆开修改的动画场景</title>
     <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-24.html"/>
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-12-24.html</id>
-    <updated>2026-12-24T01:35:04.829Z</updated>
-    <summary>Datasette Edit (Datasette Advent Day 23)</summary>
+    <updated>2026-12-26T03:04:33.749Z</updated>
+    <summary>导演临时要换机位，人物和灯光能不能原样留下？这次演示把答案放在了成片背后。</summary>
   </entry>
   <entry>
     <title>Opus 5.6 上线，同时默认启用数据保留</title>

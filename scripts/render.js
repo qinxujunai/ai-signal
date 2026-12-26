@@ -84,7 +84,7 @@ function ranked(num, title, url, insight, sub, first) {
     <tr>
       <td width="60" valign="top" style="width:60px;padding:${pad};${border}font-size:14px;line-height:22px;font-weight:600;color:${C.muted};white-space:nowrap;${NUM}">${num}</td>
       <td valign="top" style="padding:${pad};${border}">
-        <a href="${esc(url)}" target="_blank" style="font-size:16px;line-height:22px;font-weight:600;color:${C.ink};text-decoration:none;">${esc(title)}</a>
+        <a href="${esc(url)}" target="_blank" style="overflow-wrap:anywhere;font-size:16px;line-height:22px;font-weight:600;color:${C.ink};text-decoration:none;">${esc(title)}</a>
         ${insight ? `<div style="font-size:14px;line-height:1.65;color:${C.text};margin-top:4px;">${esc(insight)}</div>` : ''}
         ${sub ? `<div style="font-size:13px;line-height:1.5;color:${C.muted};margin-top:4px;">${sub}</div>` : ''}
       </td>
@@ -141,12 +141,13 @@ export function renderIssue(issue, meta, { mode = 'email', base = '' } = {}) {
   const degraded = issue.degraded ? `
 <tr><td style="padding:20px 0 0 0;font-size:14px;line-height:1.6;color:${C.text};">本期模型编辑不可用，内容由现有来源生成，标题保留原文。</td></tr>` : '';
 
+  const top = [issue.lead, ...(issue.stories || [])];
   const tldr = issue.tldr?.length ? `
 <tr><td style="padding:28px 0 0 0;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.tile};border-radius:18px;" bgcolor="${C.tile}">
     <tr><td style="padding:20px 24px 16px 24px;">
       <div style="font-size:13px;font-weight:600;color:${C.muted};margin-bottom:6px;">30 秒读完</div>
-      ${issue.tldr.map((t, i) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="24" valign="top" style="width:24px;padding:6px 0;font-size:16px;line-height:1.6;font-weight:600;color:${C.ink};${NUM}">${i + 1}</td><td valign="top" style="padding:6px 0;font-size:16px;line-height:1.6;color:${C.ink};">${esc(t)}</td></tr></table>`).join('')}
+      ${issue.tldr.map((t, i) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="24" valign="top" style="width:24px;padding:6px 0;font-size:16px;line-height:1.6;font-weight:600;color:${C.ink};${NUM}">${i + 1}</td><td valign="top" style="padding:6px 0;font-size:16px;line-height:1.6;color:${C.ink};">${top[i]?.source ? a(top[i].source.url, esc(t) + ' ›', 'color:' + C.ink + ';text-decoration:none;') : esc(t)}</td></tr></table>`).join('')}
     </td></tr>
   </table>
 </td></tr>` : '';
@@ -157,7 +158,7 @@ export function renderIssue(issue, meta, { mode = 'email', base = '' } = {}) {
   <div style="font-size:13px;font-weight:600;color:${C.muted};">${H(2, '头条')}</div>
   <a href="${esc(L.source.url)}" target="_blank" style="display:block;font-family:${DISPLAY};font-size:26px;line-height:1.3;font-weight:700;letter-spacing:-0.4px;color:${C.ink};text-decoration:none;margin-top:8px;">${esc(L.title)}</a>
   ${L.what || L.body ? `<div style="font-size:17px;line-height:1.7;color:${C.text};margin-top:12px;">${esc(L.what || L.body)}</div>` : ''}
-  ${L.why ? `<div style="font-size:17px;line-height:1.7;color:${C.text};margin-top:12px;"><span style="font-weight:600;color:${C.ink};">为什么重要。</span>${esc(L.why)}</div>` : ''}
+  ${L.why ? `<div style="font-size:17px;line-height:1.7;color:${C.text};margin-top:12px;"><span style="font-weight:600;color:${C.ink};">为什么重要　</span>${esc(L.why)}</div>` : ''}
   ${metaLine({ ...L, tag: '' })}
 </td></tr>` : '';
 
@@ -173,7 +174,7 @@ export function renderIssue(issue, meta, { mode = 'email', base = '' } = {}) {
   // Voices read as pull quotes: larger type, the speaker underneath.
   const voices = issue.voices?.length ? section('观点', '来自 X', issue.voices.map((v, i) => `
     <tr><td colspan="2" style="padding:${i ? 20 : 14}px 0 20px 0;${i ? `border-top:1px solid ${C.line};` : ''}">
-      <div style="font-family:${DISPLAY};font-size:19px;line-height:1.55;font-weight:500;color:${C.ink};letter-spacing:-0.1px;">「${esc(v.point)}」</div>
+      <div style="font-family:${DISPLAY};font-size:19px;line-height:1.55;font-weight:500;color:${C.ink};letter-spacing:-0.1px;">${esc(v.point)}</div>
       <div style="font-size:13px;color:${C.muted};margin-top:8px;">${esc(v.who)}&nbsp;&nbsp; ${a(v.url, '原帖 ›', 'text-decoration:underline;text-underline-offset:2px;')}</div>
     </td></tr>`).join('')) : '';
 
@@ -210,23 +211,24 @@ export function renderIssue(issue, meta, { mode = 'email', base = '' } = {}) {
 <tr><td align="center" style="padding:0 24px;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;">
     ${masthead}
+    ${meta.corrected ? `<tr><td style="padding-top:14px;font-size:13px;line-height:1.6;color:${C.muted};">修订说明　已按当天留存的信源补齐中文编辑与出处，保留原期号。</td></tr>` : ''}
     ${degraded}
     ${tldr}
     ${lead}
     ${stories}
-    ${community}
-    ${voices}
+    ${repos}
     ${models}
     ${products}
     ${papers}
-    ${repos}
+    ${voices}
+    ${community}
     ${quick}
     ${podcast}
     <tr><td style="padding:56px 0 48px 0;">
       <div style="height:1px;line-height:1px;font-size:0;background:${C.line};">&nbsp;</div>
       <div style="font-size:12px;line-height:1.8;color:${C.muted};margin-top:16px;">
         信号强度 ${dots(3)}：根据来源关联和社区热度估算，不代表事实已核实。<br>
-        AI Signal 计划每天北京时间 10:00 发布，可能延迟。今天的来源：${esc(sourceLine)}。${issue.degraded ? '本期依据现有来源生成' : '由 DeepSeek 按编辑标准挑选'}，摘要可能遗漏细节，请结合来源阅读。${missing}
+        AI Signal 计划每天北京时间 10:00 发布，可能延迟。今天的来源：${esc(sourceLine)}。${issue.degraded ? '本期依据现有来源生成' : meta.corrected ? '本期为重新核对的修订版' : '由 DeepSeek 按编辑标准挑选'}，摘要可能遗漏细节，请结合来源阅读。${missing}
       </div>
       <div style="font-size:12px;margin-top:12px;">${web ? a(`${base}archive/`, '往期 ›') : a(`${WEB}archive/${meta.ymd}.html`, '网页版 ›')}&nbsp;&nbsp; ${a(`${WEB}archive/`, '全部往期 ›')}&nbsp;&nbsp; ${a(`${WEB}#subscribe`, '订阅 ›')}&nbsp;&nbsp; ${a(REPO, '源码 ›')}</div>
     </td></tr>
@@ -251,7 +253,7 @@ ${web ? `<meta name="description" content="${preheader}">\n${meta.updatedAt ? `<
 ${web ? `${glassBar(a(`${base}archive/`, '往期 ›'), base || './')}\n<main>${body}</main>` : body}
 </body>
 </html>
-`;
+`.replace(/[ \t]+$/gm, '');
 }
 
 export function renderArchive(dates) {

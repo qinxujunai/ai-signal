@@ -33,16 +33,16 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'now: send at once (a manual run). relay: behave like the schedule (the alarm run)'
+        description: 'now: unpublished issue only. relay: schedule. correction: one approved revision email.'
         type: choice
-        options: [now, relay]
+        options: [now, relay, correction]
         default: now
       wake:
         description: 'relay only: the environment whose wait timer delays the start to the next morning'
         type: string
         default: ''
       for_day:
-        description: 'relay only: the Beijing date this run is for, YYYY-MM-DD'
+        description: 'relay or correction: the Beijing date this run is for, YYYY-MM-DD'
         type: string
         default: ''
       dry_run:
@@ -92,12 +92,20 @@ jobs:
       - name: Claim today
         id: today
         env:
+          GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
           MODE: ${{ inputs.mode }}
           FOR_DAY: ${{ inputs.for_day }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
           DAY=$(node scripts/clock.js today)
+          if [ "$MODE" = correction ]; then
+            [[ "$FOR_DAY" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || exit 1
+            DAY=$FOR_DAY
+          fi
+          KEY="daily-$DAY"
+          if [ "$MODE" = correction ]; then KEY="correction-$DAY"; fi
+          echo "key=$KEY" >> "$GITHUB_OUTPUT"
           echo "day=$DAY" >> "$GITHUB_OUTPUT"
           TIMED=false
           if [ "$EVENT" = "schedule" ] || [ "$MODE" = "relay" ]; then TIMED=true; fi
@@ -107,10 +115,18 @@ jobs:
             echo "skip=true" >> "$GITHUB_OUTPUT"
           elif [ "$DRY_RUN" = "true" ]; then
             echo "Rehearsal: collect and edit only."
-          elif [ "$TIMED" = "true" ]; then
-            if [ -f "docs/archive/$DAY.html" ]; then
-              echo "Today's issue ($DAY) is already out."; echo "skip=true" >> "$GITHUB_OUTPUT"
-            elif ! node scripts/clock.js reachable 09:35 300; then
+          elif [ "$MODE" != correction ] && [ -f "docs/archive/$DAY.html" ]; then
+            echo "Already published."; echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            # The concurrency lock serializes the lookup and reservation. A marker survives a
+            # crash after SMTP acceptance, so a missing Pages commit cannot cause a second send.
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=reserved-$KEY" --jq .total_count)
+            paused=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=paused-$KEY" --jq .total_count)
+            if [ "$count" -gt 0 ] || { [ "$TIMED" = true ] && [ "$paused" -gt 0 ]; }; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "hold=true" >> "$GITHUB_OUTPUT"
+              echo "Held for review, not sending a duplicate."
+            elif [ "$TIMED" = true ] && ! node scripts/clock.js reachable 09:35 300; then
               echo "Too early to wait until 09:35; a later run will take today."; echo "skip=true" >> "$GITHUB_OUTPUT"
             else
               echo "This run takes $DAY."
@@ -125,35 +141,67 @@ jobs:
         if: steps.today.outputs.skip != 'true'
         run: cd scripts && npm ci --no-audit --no-fund
 
-      - name: Configure
+      - name: Prepare private working directory
         if: steps.today.outputs.skip != 'true'
+        run: mkdir -p ~/.ai-signal/drafts
+
+      - name: Compose a single correction from the public archive
+        if: steps.today.outputs.skip != 'true' && inputs.mode == 'correction'
         env:
-          DRY_RUN: ${{ inputs.dry_run }}
-        run: |
-          mkdir -p ~/.ai-signal/drafts
-          if [ "$DRY_RUN" = "true" ]; then
-            # A rehearsal has no model key and no mail login: it can neither spend nor send.
-            : > ~/.ai-signal/.env
-            echo '{"language":"zh","delivery":{"method":"email"}}' > ~/.ai-signal/config.json
-          else
-            {
-              echo "DEEPSEEK_API_KEY=${{ secrets.DEEPSEEK_API_KEY }}"
-              echo "DEEPSEEK_MODEL=deepseek-flash"
-              echo "QQ_EMAIL=${{ secrets.QQ_EMAIL }}"
-              echo "QQ_SMTP_AUTH=${{ secrets.QQ_SMTP_AUTH }}"
-            } > ~/.ai-signal/.env
-            echo '${{ secrets.AI_SIGNAL_CONFIG }}' > ~/.ai-signal/config.json
-          fi
+          DAY: ${{ steps.today.outputs.day }}
+        run: node scripts/revision.js "$DAY" ~/.ai-signal/email.html
 
       - name: Collect sources
-        if: steps.today.outputs.skip != 'true'
+        if: steps.today.outputs.skip != 'true' && inputs.mode != 'correction'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: cd scripts && node prepare-digest.js --seen ../data/seen.json --out ~/.ai-signal/drafts/feed.json
+        timeout-minutes: 3
+        run: cd scripts && node --max-old-space-size=512 prepare-digest.js --seen ../data/seen.json --out ~/.ai-signal/drafts/feed.json
 
       - name: Edit the issue
-        if: steps.today.outputs.skip != 'true'
-        run: cd scripts && node remix-digest.js --file ~/.ai-signal/drafts/feed.json --out ~/.ai-signal/drafts/email.html --json-out ~/.ai-signal/drafts/issue.json --web-dir ../docs --seen ../data/seen.json
+        id: edit
+        if: steps.today.outputs.skip != 'true' && inputs.mode != 'correction'
+        env:
+          DEEPSEEK_API_KEY: ${{ inputs.dry_run != true && secrets.DEEPSEEK_API_KEY || '' }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        timeout-minutes: 21
+        run: |
+          args=()
+          if [ "$DRY_RUN" = true ]; then args+=(--preview); fi
+          cd scripts
+          node remix-digest.js --file ~/.ai-signal/drafts/feed.json --out ~/.ai-signal/email.html --json-out ~/.ai-signal/drafts/issue.json --web-dir ../docs --seen ../data/seen.json "${args[@]}"
+
+      - name: Hold a rejected edition for review
+        if: failure() && steps.edit.outcome == 'failure' && inputs.dry_run != true
+        uses: actions/upload-artifact@v4
+        with:
+          name: paused-${{ steps.today.outputs.key }}
+          path: scripts/package.json
+          retention-days: 2
+
+      - name: Keep the sanitized source and edited data
+        if: always() && steps.today.outputs.skip != 'true' && inputs.mode != 'correction'
+        uses: actions/upload-artifact@v4
+        with:
+          name: issue-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ~/.ai-signal/drafts/feed.json
+            ~/.ai-signal/drafts/issue.json
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Wait until the last minute
+        if: steps.today.outputs.skip != 'true' && steps.today.outputs.timed == 'true' && inputs.dry_run != true
+        run: node scripts/clock.js wait 09:59
+
+      - name: Reserve one delivery before contacting SMTP
+        if: steps.today.outputs.skip != 'true' && inputs.dry_run != true
+        uses: actions/upload-artifact@v4
+        with:
+          name: reserved-${{ steps.today.outputs.key }}
+          path: scripts/package.json
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Wait until 10:00 Beijing
         if: steps.today.outputs.skip != 'true' && steps.today.outputs.timed == 'true' && inputs.dry_run != true
@@ -164,6 +212,10 @@ jobs:
         id: send
         if: steps.today.outputs.skip != 'true' && inputs.dry_run != true
         env:
+          AI_SIGNAL_CONFIG: ${{ secrets.AI_SIGNAL_CONFIG }}
+          QQ_EMAIL: ${{ secrets.QQ_EMAIL }}
+          QQ_SMTP_AUTH: ${{ secrets.QQ_SMTP_AUTH }}
+          CORRECTION_DAY: ${{ inputs.mode == 'correction' && steps.today.outputs.day || '' }}
           TIMED: ${{ steps.today.outputs.timed }}
           BRANCH: ${{ github.event.repository.default_branch }}
           DAY: ${{ steps.today.outputs.day }}
@@ -174,12 +226,12 @@ jobs:
               echo "Sent by another run while this one waited; stopping."; exit 0
             fi
           fi
-          cd scripts && node deliver.js --file ~/.ai-signal/drafts/email.html --force
+          cd scripts && node deliver.js --file ~/.ai-signal/email.html --force
           echo "sent=true" >> "$GITHUB_OUTPUT"
 
       # Only the run that sent today's issue publishes it.
       - name: Publish the web edition
-        if: steps.send.outputs.sent == 'true'
+        if: steps.send.outputs.sent == 'true' && inputs.mode != 'correction'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BRANCH: ${{ github.event.repository.default_branch }}
@@ -205,7 +257,7 @@ jobs:
       # Keep tomorrow's alarm set (see the top of this file): every scheduled or alarm run, and any run that sent today's
       # issue (a manual one too). If this fails the cron backup still covers the day.
       - name: Set tomorrow's alarm
-        if: always() && (steps.today.outputs.timed == 'true' || steps.send.outputs.sent == 'true')
+        if: always() && inputs.mode != 'correction' && (steps.today.outputs.timed == 'true' || steps.send.outputs.sent == 'true')
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -214,18 +266,11 @@ jobs:
           FOR_DAY: ${{ inputs.for_day }}
           DRY_RUN: ${{ inputs.dry_run }}
           SENT: ${{ steps.send.outputs.sent }}
+          HELD: ${{ steps.today.outputs.hold }}
           DAY: ${{ steps.today.outputs.day }}
         run: |
           # A run that sent knows; the others look at master. A failed fetch must not end the step (bash runs with -e).
           OUT=false
-          if [ "$SENT" = "true" ]; then OUT=true
+          if [ "$SENT" = "true" ] || [ "$HELD" = true ]; then OUT=true
           elif git fetch --quiet origin "$BRANCH" && git cat-file -e "origin/$BRANCH:docs/archive/$DAY.html" 2>/dev/null; then OUT=true; fi
           node scripts/relay.js arm --issue-out "$OUT" --mode "$MODE" --for-day "$FOR_DAY" --dry-run "$DRY_RUN"
-
-      - name: Keep the drafts for debugging
-        if: always() && steps.today.outputs.skip != 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: issue-${{ github.run_id }}
-          path: ~/.ai-signal/drafts/
-          retention-days: 14

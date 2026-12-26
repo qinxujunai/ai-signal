@@ -2,7 +2,7 @@
 // Every fetcher may throw; prepare-digest.js wraps each one so a dead source never stops an issue.
 
 import { XMLParser } from 'fast-xml-parser';
-import * as cheerio from 'cheerio';
+import { fragment, attr, elements, textContent } from './html.js';
 
 export const HOURS = 3600 * 1000;
 const UA = 'Mozilla/5.0 (compatible; AI-Signal/4.0; +https://github.com/qinxujunai/ai-signal)';
@@ -12,19 +12,37 @@ export const AI_RE = /\b(ai|a\.i\.|llms?|gpt[-\w.]*|claude|gemini|llama|mistral|
 // Chinese headlines: the same idea for 36氪 and similar general tech feeds.
 export const AI_RE_ZH = /(AI|人工智能|大模型|模型|智能体|Agent|算力|芯片|机器人|具身|生成式|多模态|DeepSeek|Qwen|通义|豆包|Kimi|智谱|月之暗面|MiniMax|OpenAI|英伟达)/i;
 
-export async function get(url, { timeout = 15000, json = false, headers = {} } = {}) {
+export async function get(url, options = {}) {
+  try { return await readSource(url, options); }
+  catch (e) {
+    if (!['HTTP 502','HTTP 503','HTTP 504','fetch failed'].includes(e.message)) throw e;
+    await new Promise(resolve => setTimeout(resolve, 1200));
+    return readSource(url, options);
+  }
+}
+
+async function readSource(url, { timeout = 15000, json = false, headers = {} } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeout);
   try {
     const res = await fetch(url, { signal: controller.signal, redirect: 'follow', headers: { 'User-Agent': UA, ...headers } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return json ? await res.json() : await res.text();
+    // Cap decompressed bytes too. A Content-Length check alone misses compressed feeds.
+    const chunks = [];
+    let size = 0;
+    for await (const chunk of res.body) {
+      size += chunk.length;
+      if (size > 8 * 1024 * 1024) throw new Error('feed exceeds 8 MiB');
+      chunks.push(chunk);
+    }
+    const data = Buffer.concat(chunks).toString('utf8');
+    return json ? JSON.parse(data) : data;
   } finally {
     clearTimeout(timer);
   }
 }
 
-// Parsing is delegated to mature libraries: fast-xml-parser for RSS/Atom, cheerio for HTML.
+// Parsing is delegated to mature libraries: fast-xml-parser for RSS/Atom, parse5 for HTML.
 const xml = new XMLParser({
   ignoreAttributes: false,
   attributeNamePrefix: '',
@@ -40,7 +58,7 @@ const textOf = (v) => (v == null ? '' : typeof v === 'object' ? String(v.text ??
 export const decode = (s = '') => {
   let text = String(s);
   for (let i = 0; i < 3 && (i === 0 || /<[a-z/!][^>]*>|&[a-z#0-9]+;/i.test(text)); i += 1) {
-    text = cheerio.load(`<body>${text}</body>`)('body').text();
+    text = textContent(fragment(text));
   }
   return text.replace(/\s+/g, ' ').trim();
 };
@@ -66,7 +84,7 @@ export function parseFeed(source) {
   }).filter((x) => x.title && x.url);
 }
 
-export const fresh = (iso, window, now = Date.now()) => Boolean(iso) && now - new Date(iso).getTime() < window;
+export const fresh = (iso, window, now = Date.now()) => Boolean(iso) && Date.parse(iso) <= now && now - Date.parse(iso) < window;
 
 // Techmeme: the headline ends with "(Author/Publication)"; the original article is the first bold link.
 export function parseTechmeme(xml, { now = Date.now(), window = 36 * HOURS } = {}) {
@@ -76,7 +94,7 @@ export function parseTechmeme(xml, { now = Date.now(), window = 36 * HOURS } = {
       const by = i.title.match(/\(([^()]+)\)\s*$/)?.[1] || '';
       const title = i.title.replace(/\s*\([^()]+\)\s*$/, '');
       // The original article is the first bold link in the item's HTML.
-      const original = cheerio.load(i.html)('b a[href]').first().attr('href') || i.url;
+      const original = elements(fragment(i.html), 'b').flatMap(b => elements(b, 'a')).map(a => attr(a, 'href')).find(Boolean) || i.url;
       return { title, url: original, discussion: i.url, by, publishedAt: i.publishedAt };
     })
     .filter((i) => AI_RE.test(i.title));
@@ -85,25 +103,25 @@ export function parseTechmeme(xml, { now = Date.now(), window = 36 * HOURS } = {
 // AINews (Latent Space) publishes a daily recap of X, Reddit and Discord. Its Reddit section is a list of
 // threads: <li><p><strong><a href="reddit url">title</a></strong> (Activity: 441): <strong>summary</strong> …
 export function parseAINewsReddit(html) {
-  const $ = cheerio.load(String(html));
+  const root = fragment(html);
   const out = [];
-  $('li > p').each((_, p) => {
+  elements(root, 'p').filter(p => p.parentNode?.tagName === 'li').forEach(p => {
     // A thread paragraph starts with its title link: `<strong><a>…</a></strong>` until late October 2026,
     // `<a><b>…</b></a>` since. Take the paragraph's first link wherever it sits, and read what follows it.
-    const a = $(p).find('a[href*="reddit.com/r/"]').first();
-    if (!a.length) return;
-    const url = a.attr('href');
-    const text = $(p).text();
-    const title = a.text();
+    const a = elements(p, 'a').find(link => /^https?:\/\/(?:[\w-]+\.)*reddit\.com\/r\/[^/]+\//i.test(attr(link, 'href')));
+    if (!a) return;
+    const url = attr(a, 'href');
+    const text = textContent(p);
+    const title = textContent(a);
     const start = text.indexOf(title);
     if (start < 0 || start > 12) return; // not the first thing in the paragraph: a passing mention
     const rest = text.slice(start + title.length);
     const activity = rest.match(/^\s*\(Activity:\s*([\d,]+)\)/)?.[1];
     if (!activity) return;
     out.push({
-      title: decode(a.text()).replace(/\s*[-–]\s*$/, ''),
+      title: decode(title).replace(/\s*[-–]\s*$/, ''),
       url,
-      subreddit: `r/${url.match(/reddit\.com\/r\/([^/]+)/)[1]}`,
+      subreddit: `r/${url.match(/reddit\.com\/r\/([^/]+)/i)[1]}`,
       activity: Number(activity.replace(/,/g, '')) || 0,
       summary: decode(rest.replace(/^\s*\(Activity:[^)]*\):\s*/, '')).slice(0, 500),
     });
@@ -143,21 +161,20 @@ export function mapHFModels(list, { now = Date.now(), maxAgeDays = 45 } = {}) {
 
 // GitHub Trending has no API: read the server-rendered page.
 export function parseTrending(html) {
-  const $ = cheerio.load(String(html));
+  const root = fragment(html);
   const num = (t) => Number(String(t || '').replace(/[^\d]/g, '')) || 0;
-  return $('article.Box-row').map((_, el) => {
-    const row = $(el);
-    const name = (row.find('h2 a').attr('href') || '').replace(/^\//, '').trim();
+  return elements(root, 'article').filter(row => attr(row, 'class')?.split(/\s+/).includes('Box-row')).map(row => {
+    const name = (attr(elements(elements(row, 'h2')[0], 'a')[0], 'href') || '').replace(/^\//, '').trim();
     if (!name) return null;
     return {
       name,
-      description: decode(row.find('p').first().text()),
+      description: decode(textContent(elements(row, 'p')[0])),
       url: `https://github.com/${name}`,
-      starsToday: num(row.text().match(/([\d,]+) stars? today/)?.[1]),
-      stars: num(row.find(`a[href="/${name}/stargazers"]`).text()),
-      language: decode(row.find('[itemprop="programmingLanguage"]').text()),
+      starsToday: num(textContent(row).match(/([\d,]+) stars? today/)?.[1]),
+      stars: num(textContent(elements(row, 'a').find(n => attr(n, 'href') === '/' + name + '/stargazers'))),
+      language: decode(textContent(elements(row).find(n => attr(n, 'itemprop') === 'programmingLanguage'))),
     };
-  }).get().filter(Boolean);
+  }).filter(Boolean);
 }
 
 // Signal strength, 1–3: how many independent sources carried the story, and how hot the main one is.

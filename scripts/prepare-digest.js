@@ -19,8 +19,7 @@
 
 import { readFile, writeFile } from 'fs/promises';
 import { existsSync } from 'fs';
-import { join } from 'path';
-import { homedir } from 'os';
+import { canonical } from './editor.js';
 import {
   HOURS, AI_RE, AI_RE_ZH, get, decode, parseFeed, fresh,
   parseTechmeme, redditFromAINews, mapHFModels, parseTrending,
@@ -28,7 +27,6 @@ import {
 
 const args = process.argv.slice(2);
 const arg = (name) => { const i = args.indexOf(name); return i !== -1 ? args[i + 1] : null; };
-const CONFIG_PATH = join(homedir(), '.ai-signal', 'config.json');
 const SEEN_PATH = arg('--seen');
 
 const NOW = Date.now();
@@ -45,7 +43,7 @@ const LAB_RSS = [
   ['Google AI', 'https://blog.google/innovation-and-ai/technology/ai/rss/'],
   ['Hugging Face', 'https://huggingface.co/blog/feed.xml'],
   ['Qwen', 'https://qwenlm.github.io/blog/index.xml'],
-  ['Simon Willison', 'https://simonwillison.net/atom/everything/'],
+  ['Simon Willison', 'https://simonwillison.net/atom/everything/', AI_RE],
 ];
 const CN_RSS = [
   ['量子位', 'https://www.qbitai.com/feed', null],
@@ -66,7 +64,7 @@ async function followBuilders() {
   return {
     x: builders,
     podcasts: (podcasts?.podcasts || []).filter((p) => !p.publishedAt || fresh(p.publishedAt, 10 * 24 * HOURS, NOW)),
-    blogs: (blogs?.blogs || []).map((b) => ({ source: b.name, title: decode(b.title), url: b.url, publishedAt: b.publishedAt || null, summary: decode(b.content || b.summary || '').slice(0, 600) })),
+    blogs: (blogs?.blogs || []).filter(b => fresh(b.publishedAt, BLOG_FRESH, NOW)).map((b) => ({ source: b.name, title: decode(b.title), url: b.url, publishedAt: b.publishedAt || null, summary: decode(b.content || b.summary || '').slice(0, 600) })),
     ok: { x: Boolean(x), podcasts: Boolean(podcasts) },
   };
 }
@@ -75,7 +73,9 @@ async function feeds(list, window, failed) {
   const out = [];
   await Promise.all(list.map(async ([source, url, filter]) => {
     try {
-      const items = parseFeed(await get(url))
+      const parsed = parseFeed(await get(url));
+      if (!parsed.length) throw new Error("empty feed");
+      const items = parsed
         .filter((i) => fresh(i.publishedAt, window, NOW) && (!filter || filter.test(i.title)))
         .slice(0, 5);
       for (const { html, ...i } of items) out.push({ source, ...i });
@@ -84,6 +84,23 @@ async function feeds(list, window, failed) {
     }
   }));
   return out.sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)));
+}
+
+// Track a short public list, never private repository names or the subscriber's account.
+const RELEASES = ['QwenLM/Qwen3-ASR','k2-fsa/sherpa-onnx','ggml-org/whisper.cpp',
+  'openai/codex','anthropics/claude-code','yt-dlp/yt-dlp'];
+async function releases(failed) {
+  const rows = await Promise.all(RELEASES.map(async name => {
+    try {
+      const items = await get('https://api.github.com/repos/' + name + '/releases?per_page=10', {json:true});
+      const entry = items.find(r => !r.draft && !r.prerelease && !/nightly|alpha|beta|rc[.-]?\d/i.test(r.tag_name) &&
+        fresh(r.published_at, BLOG_FRESH, NOW));
+      if (!entry) return null;
+      return { source:name, title:name + ' ' + entry.tag_name, publishedAt:entry.published_at,
+        summary:decode(entry.body || '').replace(/https?:\/\/\S+/g, '').slice(0,550), url:entry.html_url };
+    } catch { failed.push('GitHub Releases ' + name); return null; }
+  }));
+  return rows.filter(Boolean);
 }
 
 async function hackerNews() {
@@ -110,14 +127,14 @@ const reddit = async () => redditFromAINews(await get('https://www.latent.space/
 async function papers() {
   const data = await get('https://huggingface.co/api/daily_papers?limit=50', { json: true });
   return data
-    .map((d) => d.paper || d)
+    .map(d => d.paper || d).filter(p => /^\d{4}\.\d{4,5}$/.test(p.id))
     .sort((a, b) => (b.upvotes || 0) - (a.upvotes || 0))
     .slice(0, 8)
     .map((p) => ({
       title: p.title,
       url: `https://huggingface.co/papers/${p.id}`,
       upvotes: p.upvotes || 0,
-      summary: (p.ai_summary || p.summary || '').slice(0, 500),
+      summary: (p.summary || p.ai_summary || '').slice(0, 2300),
       github: p.githubRepo || null,
     }));
 }
@@ -127,7 +144,9 @@ const models = async () => mapHFModels(await get('https://huggingface.co/api/mod
 // Trending page first; the search API when the page cannot be read.
 async function trending() {
   try {
-    return parseTrending(await get('https://github.com/trending?since=daily'))
+    const rows = parseTrending(await get('https://github.com/trending?since=daily'));
+    if (!rows.length) throw new Error('empty Trending page');
+    return rows
       .filter((r) => AI_RE.test(`${r.name} ${r.description}`)).slice(0, 8);
   } catch {
     const week = new Date(NOW - 7 * 24 * HOURS).toISOString().slice(0, 10);
@@ -151,16 +170,18 @@ const settle = async (name, p, errors) => {
 
 async function main() {
   const errors = [];
-  let config = { language: 'zh', delivery: { method: 'email' } };
-  if (existsSync(CONFIG_PATH)) {
-    try { config = JSON.parse(await readFile(CONFIG_PATH, 'utf-8')); } catch (e) { errors.push(`config: ${e.message}`); }
-  }
-  const seen = new Set(SEEN_PATH && existsSync(SEEN_PATH) ? Object.keys(JSON.parse(await readFile(SEEN_PATH, 'utf-8'))) : []);
-  const unseen = (items) => items.filter((i) => !seen.has(i.url));
+  const seen = new Set(SEEN_PATH && existsSync(SEEN_PATH) ? Object.keys(JSON.parse(await readFile(SEEN_PATH, 'utf-8'))).map(canonical) : []);
+  const today = new Set();
+  const unseen = (items) => items.filter(i => {
+    const url = canonical(i.url);
+    if (!url || seen.has(url) || today.has(url)) return false;
+    today.add(url);
+    return true;
+  });
 
   console.error('[ai-signal] fetching sources…');
   const failed = [];
-  const [fb, blogs, cn, hn, tm, rd, pp, md, gh, ph] = await Promise.all([
+  const [fb, blogs, cn, hn, tm, rd, pp, md, gh, ph, updates] = await Promise.all([
     followBuilders(),
     feeds(LAB_RSS, BLOG_FRESH, failed),
     feeds(CN_RSS, 48 * HOURS, failed),
@@ -171,6 +192,7 @@ async function main() {
     settle('HF 热门模型', models(), errors),
     settle('GitHub Trending', trending(), errors),
     settle('Product Hunt', products(), errors),
+    releases(failed),
   ]);
   if (!fb.ok.x) errors.push('follow-builders X feed unavailable');
   if (!fb.ok.podcasts) errors.push('follow-builders podcast feed unavailable');
@@ -180,14 +202,11 @@ async function main() {
   const out = {
     status: 'ok',
     generatedAt: new Date().toISOString(),
-    config: {
-      language: config.language || 'zh',
-      delivery: config.delivery || { method: 'email' },
-      interests: config.interests || [],
-    },
+    // No local config, email or subscriber preferences belong in a public artifact.
+    config: { language: 'zh' },
     x,
     podcasts: unseen(fb.podcasts),
-    blogs: unseen([...fb.blogs, ...blogs].filter((b, i, all) => all.findIndex((o) => o.url === b.url) === i)),
+    blogs: unseen([...updates, ...blogs, ...fb.blogs].filter((b, i, all) => all.findIndex((o) => o.url === b.url) === i)),
     hackernews: unseen(hn),
     techmeme: unseen(tm),
     reddit: unseen(rd),
@@ -196,7 +215,7 @@ async function main() {
     github: unseen(gh),
     products: unseen(ph),
     chinese: unseen(cn),
-    errors: errors.length ? errors : undefined,
+    errors: errors.length ? errors.map(msg => msg.split(':')[0]) : undefined,
   };
   const KEYS = ['blogs', 'hackernews', 'techmeme', 'reddit', 'papers', 'models', 'github', 'products', 'chinese', 'podcasts'];
   out.stats = { tweets: x.reduce((s, b) => s + b.tweets.length, 0), builders: x.length, skippedSeen: seen.size };
@@ -204,6 +223,7 @@ async function main() {
   out.stats.total = out.stats.tweets + KEYS.reduce((s, k) => s + out.stats[k], 0);
 
   const json = JSON.stringify(out, null, 2);
+  if (/\bsk-[a-z0-9_-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----/i.test(json)) throw new Error('sensitive source, stopped before upload');
   const file = arg('--out');
   if (file) await writeFile(file, json, 'utf-8');
   else process.stdout.write(json);
@@ -211,6 +231,6 @@ async function main() {
 }
 
 main().catch((e) => {
-  console.error(JSON.stringify({ status: 'error', message: e.message }));
+  console.error('Source collection failed', e.name);
   process.exit(1);
 });

@@ -3,11 +3,15 @@
   "date": "2026-12-26",
   "dateLabel": "12月26日周六",
   "scanned": 79,
-  "picked": 24,
-  "minutes": 4,
-  "headline": "Pelican brass band Christmas carols",
-  "intro": "",
-  "tldr": [],
+  "picked": 11,
+  "minutes": 2,
+  "headline": "Garry Tan 把编程并发从 165 降到 24，合并量几乎没变",
+  "intro": "今天最值得复用的做法，是先把已经写完的改动交付，再开下一批任务。",
+  "tldr": [
+    "GBrain 在两个 17 小时窗口各合并约 86 项改动，测试从 775 次减到 237 次。",
+    "53 个通过最后一轮测试的游戏版本中，25 个破坏了仍有效的旧需求。",
+    "七个模型接受自我改进测试，换成没见过的任务，收益差距明显。"
+  ],
   "url": "https://qinxujunai.github.io/ai-signal/archive/2026-12-26.html",
   "sources": {
     "builders": 13,
@@ -24,5 +28,6 @@
     "podcasts": 0
   },
   "missing": [],
-  "degraded": true
+  "degraded": false,
+  "corrected": true
 }

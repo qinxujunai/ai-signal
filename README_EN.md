@@ -14,17 +14,17 @@ AI builders on X, Hacker News, Techmeme, Reddit (via [AINews](https://www.latent
 
 ## What an issue contains
 - **Masthead:** issue number, the day's headline (also the email subject), and one editor's line on where the day points.
-- **30 seconds:** three takeaways with numbers.
+- **30 seconds:** three linked takeaways in the same order as the lead and the first two stories.
 - **Lead story:** what happened and why it matters.
-- **Stories:** 6–9 items, each with a tag, a signal-strength mark (●●○), the source and the discussion.
+- **Stories:** 2–4 items, each with a tag, a signal-strength mark (●●○), the source and the discussion.
 - **Community:** the hottest Reddit threads. **Voices:** sharp takes from X.
 - **New models / new products:** Hugging Face trending weights and Product Hunt launches.
 - **Papers / open source / quick hits.**
 
 ## Why you can trust it
-- **The model never writes links or numbers.** Every item has an ID; the model may only cite IDs, and code fills in links, scores and star counts from the raw data. An unknown ID drops the item.
+- **Source links and engagement counts are resolved in code.** Every item has an ID; the model may only cite IDs, and code fills in links, scores and star counts from the raw data. Invalid references, unsupported figures and incomplete Chinese copy block publication.
 - **No repeats:** sent links are remembered for 60 days.
-- **Graceful fallback:** without the model, the issue is built from ranked sources and says so; a failed source is named in the footer. Scheduling, delivery or publication can still fail, so a daily issue is not guaranteed.
+- **Delivery checks.** An unavailable editor leaves the last complete edition in place. Add `--preview` for an offline layout check. Only public source material and the edited issue belong in the draft archive. A failed source is named in the footer. Scheduling, delivery or publication can still fail, so a daily issue is not guaranteed.
 
 ## How it arrives on time
 GitHub's scheduler can start a job hours late (a 09:41 run started at 14:32 on 2026-10-22) and drops most runs (3–5 of 22 a day start; none on the morning of 2026-11-03). So the run that sends an issue sets an alarm for the next day: it dispatches the next run (`scripts/relay.js`), whose first job waits 22 h 10 min in the environment `daily-wake` (a wait timer, no runner held) and starts around 08:10 Beijing time. The cron stays as a backup, every 20 minutes from 04:07 to 09:47. Whichever run starts first claims the day, collects and edits at 09:35, and sends at exactly 10:00:00. Later runs see the issue and stop; a run that only starts after 10:00 sends at once. To stop the alarms, cancel the waiting "relay for <date>" run.

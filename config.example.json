@@ -1,12 +1,3 @@
 {
-  "language": "bilingual",
-  "timezone": "Asia/Shanghai",
-  "frequency": "daily",
-  "deliveryTime": "10:00",
-  "delivery": {
-    "method": "email",
-    "email": "your-email@qq.com"
-  },
-  "interests": ["LLM", "Agent", "RAG", "Fine-tuning", "Open Source"],
-  "onboardingComplete": true
+  "delivery": { "method": "email", "email": "your-email@example.com" }
 }

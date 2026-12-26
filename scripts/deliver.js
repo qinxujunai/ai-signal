@@ -42,7 +42,7 @@ async function logDelivery(status, message) {
 
 // -- Email (QQ SMTP) ----------------------------------------------------------
 
-async function sendEmail(text, toEmail) {
+async function sendEmail(text, toEmail, correction) {
   const isHtml = text.trim().match(/^<(!DOCTYPE|html)/i);
   const fromEmail = process.env.QQ_EMAIL;
   if (!fromEmail) throw new Error('QQ_EMAIL not found in .env');
@@ -50,7 +50,8 @@ async function sendEmail(text, toEmail) {
   if (!authCode) throw new Error('QQ_SMTP_AUTH not found in .env');
 
   const transporter = createTransport({
-    host: 'smtp.qq.com', port: 465, secure: true,
+    host: 'smtp.qq.com', port: 465, secure: true, connectionTimeout: 15000, socketTimeout: 60000,
+    disableFileAccess: true, disableUrlAccess: true,
     auth: { user: fromEmail, pass: authCode }
   });
 
@@ -58,7 +59,7 @@ async function sendEmail(text, toEmail) {
     from: `"AI Signal · 信号" <${fromEmail}>`,
     to: toEmail,
     // The subject carries the day's headline, so the inbox list alone is worth reading.
-    subject: subjectFor(text)
+    subject: correction ? '【修订】' + subjectFor(text, new Date(correction+'T02:00:00Z')) : subjectFor(text)
   };
 
   if (isHtml) {
@@ -69,7 +70,8 @@ async function sendEmail(text, toEmail) {
   }
 
   const info = await transporter.sendMail(mailOptions);
-  await logDelivery('OK', `Email sent (id: ${info.messageId})`);
+  if (!info.accepted?.length || info.rejected?.length) throw new Error('SMTP acceptance uncertain');
+  await logDelivery('OK', 'SMTP accepted the configured recipient');
 }
 
 // -- Cooldown -----------------------------------------------------------------
@@ -104,14 +106,17 @@ async function main() {
   loadEnv({ path: ENV_PATH });
 
   let config = {};
-  if (existsSync(CONFIG_PATH)) config = JSON.parse(await readFile(CONFIG_PATH, 'utf-8'));
+  if (process.env.AI_SIGNAL_CONFIG) config = JSON.parse(process.env.AI_SIGNAL_CONFIG);
+  else if (existsSync(CONFIG_PATH)) config = JSON.parse(await readFile(CONFIG_PATH, 'utf-8'));
 
   const delivery = config.delivery || { method: 'stdout' };
   const digestText = await getDigestText();
+  const correction = process.env.CORRECTION_DAY;
+  if (correction && (!/^\d{4}-\d\d-\d\d$/.test(correction) || !digestText.includes(' · AI Signal '+correction+'</title>'))) throw new Error('correction day mismatch');
+  if (!dryRun && (digestText.includes('本期模型编辑不可用') || (process.env.GITHUB_ACTIONS && (delivery.method !== 'email' || !digestText.includes('30 秒读完'))))) throw new Error('refusing incomplete delivery');
 
   if (!digestText || digestText.trim().length === 0) {
-    console.log(JSON.stringify({ status: 'skipped', reason: 'Empty digest text' }));
-    return;
+    throw new Error('empty digest');
   }
 
   if (delivery.method === 'email' && !dryRun) {
@@ -125,7 +130,7 @@ async function main() {
       if (dryRun) {
         console.log(JSON.stringify({ status: 'dry-run', message: 'Would send to the configured address' }));
       } else {
-        await sendEmail(digestText, toEmail);
+        await sendEmail(digestText, toEmail, correction);
         await recordSent();
         console.log(JSON.stringify({ status: 'ok', message: 'Digest sent' }));
       }
@@ -141,9 +146,9 @@ async function main() {
       }
     }
   } catch (err) {
-    console.log(JSON.stringify({ status: 'error', message: err.message }));
+    console.error('SMTP not confirmed, check before resending');
     process.exit(1);
   }
 }
 
-main();
+main().catch(() => { console.error('Invalid delivery config or issue'); process.exitCode = 1; });

@@ -1,6 +1,6 @@
 import { test, mock } from 'node:test';
 import assert from 'node:assert/strict';
-import * as cheerio from 'cheerio';
+import { document, attr as property, elements, textContent } from '../html.js';
 import { msUntil, beijingDate } from '../clock.js';
 import { parseFeed, parseTechmeme, parseAINewsReddit, latestAINews, mapHFModels, parseTrending, heat, decode, AI_RE_ZH } from '../sources.js';
 import { renderIssue, renderArchive } from '../render.js';
@@ -95,18 +95,19 @@ test('signal strength and Chinese AI filter', () => {
 // A page is self-contained when nothing in it makes the browser fetch from another origin or run a script.
 // (The first version of this check was a regex for .css/.js links and let fonts, @import, url(), images and frames through.)
 function assertSelfContained(html, what = 'page') {
-  const $ = cheerio.load(html);
+  const $ = tag => elements(root, tag);
+  const root = document(html);
   const remote = (v) => /^\s*(https?:)?\/\//i.test(v || '');
   assert.equal($('script').length, 0, `${what}: no scripts`);
   for (const [sel, attr] of [['script', 'src'], ['img', 'src'], ['iframe', 'src'], ['source', 'src'], ['video', 'src'], ['audio', 'src'], ['embed', 'src'], ['object', 'data'], ['input', 'src']]) {
-    $(sel).each((_, el) => assert.ok(!remote($(el).attr(attr)), `${what}: <${sel}> loads ${$(el).attr(attr)}`));
+    $(sel).forEach(el => assert.ok(!remote(property(el, attr)), `${what}: <${sel}> loads ${property(el, attr)}`));
   }
-  $('link[href]').each((_, el) => {
-    const rel = ($(el).attr('rel') || '').toLowerCase();
+  $('link').forEach(el => {
+    const rel = (property(el, 'rel') || '').toLowerCase();
     if (/canonical|alternate|author|license/.test(rel)) return; // pointers, not requests
-    assert.ok(!remote($(el).attr('href')), `${what}: <link rel=${rel}> loads ${$(el).attr('href')}`);
+    assert.ok(!remote(property(el, 'href')), `${what}: <link rel=${rel}> loads ${property(el, 'href')}`);
   });
-  const css = $('style').map((_, el) => $(el).text()).get().join('\n') + '\n' + $('[style]').map((_, el) => $(el).attr('style')).get().join('\n');
+  const css = $('style').map(textContent).concat($().map(el => property(el, 'style'))).join('\n');
   assert.ok(!/@import/i.test(css), `${what}: CSS has no @import`);
   assert.ok(!/url\(\s*['"]?(https?:)?\/\//i.test(css), `${what}: CSS loads no remote url()`);
 }

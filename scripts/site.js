@@ -11,7 +11,7 @@
 // is wrong. Every number is either read from latest.json and the archive (so it moves with the
 // issues) or written next to its date; the evidence is in plans/2026-11-03-homepage.md.
 
-import * as cheerio from 'cheerio';
+import { document, attr, elements, textContent } from './html.js';
 import { BACK_SCRIPT } from './back.js';
 import { sourceSummary } from './render.js';
 
@@ -29,7 +29,7 @@ const ICON = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www
 // The 11 kinds of source, with the thresholds coded in prepare-digest.js and sources.js.
 const GROUPS = [
   { id: 'first', name: '一手发布', hint: '公司和从业者自己发的', items: [
-    ['官方博客', 'OpenAI、Anthropic、Google DeepMind、Google AI、Qwen、Hugging Face 等', '72 小时内的新文章，外加 follow-builders 的两个博客'],
+    ['官方博客与版本', 'OpenAI、Anthropic、Google DeepMind、Google AI、Qwen、Hugging Face 等', '72 小时内的博客和选定开源项目的稳定版更新'],
     ['X 上的 builder', 'follow-builders 追踪的账号，多是一线 AI 从业者，如 Andrej Karpathy、Sam Altman', '36 小时内，每个账号取最热 3 条'],
     ['播客', 'follow-builders 收录的 Latent Space、No Priors 等', '10 天内的新一期，每天取 1 档'],
   ] },
@@ -404,7 +404,7 @@ function hero(d, run) {
     <p class="label">中文 AI 日报</p>
     <h1 id="top">AI Signal</h1>
     <p class="hero-sub">每天一页，看懂 AI 的变化。</p>
-    <p class="hero-desc">每天从全球 ${KINDS} 类 AI 信源里挑出约 30 条重要消息，用中文写清楚，每一条都能点回原文。</p>
+    <p class="hero-desc">每天从全球 ${KINDS} 类 AI 信源里挑出会影响判断的消息，用中文写清楚，每一条都能点回原文。</p>
     <div class="actions"><a class="btn" href="latest/">阅读最新一期</a><a class="go" href="#approach">看看它怎么做 ↓</a></div>
     <p class="hero-meta">计划每天 10:00 更新 · 免费 · 无广告 · 代码开源</p>
   </div>
@@ -423,7 +423,7 @@ function hero(d, run) {
         <p class="funnel-s">${KINDS} 类信源，各取最近的新内容</p>
         <ol class="steps">
           <li class="step"><b>${esc(scanned)}</b><span>条新内容</span><small>已去掉 60 天内发过的链接</small><span class="meter" aria-hidden="true"><i style="--w:100%"></i></span></li>
-          <li class="step"><b>${esc(picked)}</b><span>条入选</span><small>${d.degraded ? '模型当天不可用，用原标题排出' : 'DeepSeek 按「选稿三问」挑选、写成中文'}</small><span class="meter" aria-hidden="true"><i style="--w:${pct(picked)}"></i></span></li>
+          <li class="step"><b>${esc(picked)}</b><span>条入选</span><small>${d.degraded ? '模型当天不可用，用原标题排出' : d.corrected ? '按原始素材核对并修订' : 'DeepSeek 按「选稿三问」挑选、写成中文'}</small><span class="meter" aria-hidden="true"><i style="--w:${pct(picked)}"></i></span></li>
           ${tldr.length ? `<li class="step"><b>${tldr.length}</b><span>条 30 秒读完</span><small>放在每期最前面</small><span class="meter" aria-hidden="true"><i style="--w:${pct(tldr.length)}"></i></span></li>` : ''}
         </ol>
         ${summary ? `<p class="funnel-src">当期来源：${esc(summary)}。${missing}</p>` : ''}
@@ -459,13 +459,13 @@ function why(stats, run) {
 }
 
 function approach(d) {
-  const order = ['30 秒读完', '头条', '要闻', '社区在聊', '观点', '新模型', '新产品', '论文', '开源', '快讯', '播客'];
+  const order = ['30 秒读完', '头条', '要闻', '开源', '新模型', '新产品', '论文', '观点', '社区在聊', '快讯', '播客'];
   return `<section class="band" id="approach" aria-labelledby="approach-h"><div class="wrap">
   <p class="label">怎么解决</p>
   <h2 class="h2" id="approach-h"><span>${KINDS} 类信源进来，</span><span class="dim">一页中文出去。</span></h2>
   <p class="lede">用固定的流程代替每天手动刷网站：程序收集素材，模型按规则挑选、改写成中文，程序再把链接和数字填回去。</p>
   <div class="cols3">
-    <div class="col"><h3>一页读完</h3><p>先读「30 秒读完」三条，再看头条和要闻，后面是社区、观点、模型、产品、论文、开源和快讯。最新一期约 ${esc(d.minutes)} 分钟读完。</p></div>
+    <div class="col"><h3>一页读完</h3><p>先读「30 秒读完」三条，再看头条和要闻，再按当天内容选编开源、模型、产品、论文、观点、社区和快讯。最新一期约 ${esc(d.minutes)} 分钟读完。</p></div>
     <div class="col"><h3>每条都能回到原文</h3><p>每条都附原文链接。链接，以及来源标签里的分数、星标、点赞，都由程序按素材编号从原始数据填入，不经过模型。</p></div>
     <div class="col"><h3>把边界讲清楚</h3><p>原文写了限制，就照写；热度只说明有多少人关注，不等于已核实；写错了，就在原期公开更正。</p></div>
   </div>
@@ -522,7 +522,7 @@ function editor() {
       <dl class="specs">
         <div><dt>模型</dt><dd>DeepSeek-V4.1-Flash<small>接口名 deepseek-flash</small></dd></div>
         <div><dt>模式</dt><dd>深度思考，JSON 输出</dd></div>
-        <div><dt>输入</dt><dd>标题、热度和摘要<small>摘要最多 160–420 字，因信源而异；Hacker News 和 Techmeme 只有标题；播客读逐字稿前 9000 字</small></dd></div>
+        <div><dt>输入</dt><dd>标题、热度和摘要<small>摘要最多 160–850 字，因信源而异；含开源项目更新日志。Hacker News 和 Techmeme 只有标题；播客读逐字稿前 3500 字</small></dd></div>
         <div><dt>输出</dt><dd>素材编号和中文文字<small>链接由程序按编号填入</small></dd></div>
         <div><dt>调用</dt><dd>每天 09:35，1 次<small>JSON 无法解析时重试 1 次</small></dd></div>
         <div><dt>用时</dt><dd class="num">${EDIT.min}–${EDIT.max} 秒<small>deepseek-flash，${EDIT.since}至${PUNCT.asOf}的 ${EDIT.runs} 次运行</small></dd></div>
@@ -542,14 +542,14 @@ function editor() {
       <li><p class="trace-t">程序按编号填回链接和分数</p><div class="out"><p class="out-h">标题和正文：模型写的中文</p><p class="out-src"><span class="heat">●●●</span>&nbsp;&nbsp;|&nbsp;&nbsp;${links}</p></div></li>
     </ol>
   </div>
-  <p class="fine">示意：素材和链接取自 11 月 3 日头条那次真实运行，模型返回的 JSON 做了简化。引用了不存在的编号，这一条直接丢掉；模型不可用时，用原标题排出降级版，并在页脚注明。</p>
+  <p class="fine">示意：素材和链接取自 11 月 3 日头条那次真实运行，模型返回的 JSON 做了简化。来源、中文速览或关键数字校验未过时，排除问题后再发布。模型不可用时保留上一份完整日报。</p>
 </div></section>`;
 }
 
 function architecture() {
   const steps = [
     ['08:10', '闹钟', '前一天发完就给今天定好闹钟，到点启动并认领当天；04:07 起每 20 分钟一次的定时任务作后备。', 'relay.js'],
-    ['09:35', '收集', `并行读取 ${KINDS} 类信源，各取最近的新内容，去掉 60 天内发过的，用时 1–3 秒。`, 'prepare-digest.js'],
+    ['09:35', '收集', `并行读取 ${KINDS} 类信源，各取最近的新内容，去掉 60 天内发过的，合并重复链接。`, 'prepare-digest.js'],
     ['09:35', '编辑', '素材编号后交给 DeepSeek，拿回 JSON，再由程序回填链接和数字。', 'remix-digest.js'],
     ['10:00', '发送', '邮件经 QQ 邮箱 SMTP 发出。', 'deliver.js'],
     ['10:00', '发布', '更新首页、当期、往期、RSS 和 latest.json，由 GitHub Pages 托管。', 'publish.js'],
@@ -563,7 +563,7 @@ function architecture() {
   </ol>
   <dl class="facts">
     <div><dt>准点</dt><dd>计划每天 10:00 发出，可能延迟。截至 ${PUNCT.asOf}，${PUNCT.since}起的 ${PUNCT.days} 天里，${PUNCT.onTime} 天在 10:00:00 发出；${PUNCT.late}。<a href="${REPO}/actions/workflows/daily.yml">每次运行记录</a>公开可查。</dd></div>
-    <div><dt>费用</dt><dd>GitHub Actions 和 Pages 对公开仓库免费；模型按 DeepSeek 的用量计费，每天 1 次调用，解析失败时多 1 次。</dd></div>
+    <div><dt>费用</dt><dd>GitHub Actions 和 Pages 对公开仓库免费；模型按 DeepSeek 的用量计费，正常每天编辑 1 次，临时错误或稿件未通过检查时最多再试 1 次。</dd></div>
     <div><dt>数据接口</dt><dd><a href="latest.json">latest.json</a>：当期的期号、标题、三条要点、信源统计和链接。作者的个人主页每天读取它。</dd></div>
     <div><dt>源代码</dt><dd><a href="${REPO}">GitHub</a>，MIT 许可，可以自己部署一份。网站不加载外部字体、脚本和统计代码，也不收集邮箱。</dd></div>
   </dl>
@@ -617,7 +617,7 @@ function begin(run) {
 // is a pure function of these, so it can be rebuilt any time.
 export function renderLanding(d, { dates = [], stats = null } = {}) {
   const run = runOf(dates);
-  const description = `AI Signal 是一份中文 AI 日报：每天从 ${KINDS} 类全球信源中挑出约 30 条重要消息，用中文写清楚，每条附原文链接。免费、无广告、代码开源。`;
+  const description = `AI Signal 是一份中文 AI 日报：每天从 ${KINDS} 类全球信源中挑出会影响判断的消息，用中文写清楚，每条附原文链接。免费、无广告、代码开源。`;
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -680,12 +680,13 @@ ${items}
 
 // Title and summary of an archived issue, read from its HTML.
 export function entryFromArchive(html, ymd) {
-  const $ = cheerio.load(String(html));
-  const title = ($('h1').first().text() || $('title').text().split(' · ')[0] || ymd).replace(/\s+/g, ' ').trim();
-  const summary = ($('meta[name="description"]').attr('content') || '').trim();
+  const root = document(html);
+  const meta = name => attr(elements(root, 'meta').find(m => attr(m, 'name') === name), 'content');
+  const title = (textContent(elements(root, 'h1')[0]) || textContent(elements(root, 'title')[0]).split(' · ')[0] || ymd).replace(/\s+/g, ' ').trim();
+  const summary = (meta('description') || '').trim();
   // Atom requires a timestamp. For old archives with no recorded update time,
   // midnight UTC is a date-only placeholder, not a claim of publication time.
-  const recorded = $('meta[name="ai-signal-updated-at"]').attr('content') || '';
+  const recorded = meta('ai-signal-updated-at') || '';
   const updated = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(recorded) && !Number.isNaN(Date.parse(recorded)) ? recorded : `${ymd}T00:00:00Z`;
   return { title, summary, url: `${SITE}archive/${ymd}.html`, updated };
 }

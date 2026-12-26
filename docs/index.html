@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Signal · 每天一页，看懂 AI 的变化</title>
-<meta name="description" content="AI Signal 是一份中文 AI 日报：每天从 11 类全球信源中挑出约 30 条重要消息，用中文写清楚，每条附原文链接。免费、无广告、代码开源。">
+<meta name="description" content="AI Signal 是一份中文 AI 日报：每天从 11 类全球信源中挑出会影响判断的消息，用中文写清楚，每条附原文链接。免费、无广告、代码开源。">
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="AI Signal · 每天一页，看懂 AI 的变化">
-<meta property="og:description" content="AI Signal 是一份中文 AI 日报：每天从 11 类全球信源中挑出约 30 条重要消息，用中文写清楚，每条附原文链接。免费、无广告、代码开源。">
+<meta property="og:description" content="AI Signal 是一份中文 AI 日报：每天从 11 类全球信源中挑出会影响判断的消息，用中文写清楚，每条附原文链接。免费、无广告、代码开源。">
 <meta property="og:url" content="https://qinxujunai.github.io/ai-signal/">
 <link rel="canonical" href="https://qinxujunai.github.io/ai-signal/">
 <link rel="alternate" type="application/atom+xml" title="AI Signal" href="feed.xml">
@@ -304,7 +304,7 @@ a:hover{text-decoration:underline;text-underline-offset:.18em}
     <p class="label">中文 AI 日报</p>
     <h1 id="top">AI Signal</h1>
     <p class="hero-sub">每天一页，看懂 AI 的变化。</p>
-    <p class="hero-desc">每天从全球 11 类 AI 信源里挑出约 30 条重要消息，用中文写清楚，每一条都能点回原文。</p>
+    <p class="hero-desc">每天从全球 11 类 AI 信源里挑出会影响判断的消息，用中文写清楚，每一条都能点回原文。</p>
     <div class="actions"><a class="btn" href="latest/">阅读最新一期</a><a class="go" href="#approach">看看它怎么做 ↓</a></div>
     <p class="hero-meta">计划每天 10:00 更新 · 免费 · 无广告 · 代码开源</p>
   </div>
@@ -312,10 +312,10 @@ a:hover{text-decoration:underline;text-underline-offset:.18em}
     <div class="glass">
       <article class="paper" aria-labelledby="paper-h">
         <p class="paper-top"><span class="paper-brand">AI Signal <span>信号</span></span><span class="num">第 68 期 · 12月26日周六</span></p>
-        <h2 class="paper-h" id="paper-h"><span class="visually-hidden">最新一期：</span><a href="latest/">Pelican brass band Christmas carols</a></h2>
-        
-        <p class="paper-meta num">从 79 条新内容里选了 24 条 · 约 4 分钟读完</p>
-        
+        <h2 class="paper-h" id="paper-h"><span class="visually-hidden">最新一期：</span><a href="latest/">Garry Tan 把编程并发从 165 降到 24，合并量几乎没变</a></h2>
+        <p class="paper-intro">今天最值得复用的做法，是先把已经写完的改动交付，再开下一批任务。</p>
+        <p class="paper-meta num">从 79 条新内容里选了 11 条 · 约 2 分钟读完</p>
+        <div class="paper-tldr"><p>30 秒读完</p><ol><li>GBrain 在两个 17 小时窗口各合并约 86 项改动，测试从 775 次减到 237 次。</li><li>53 个通过最后一轮测试的游戏版本中，25 个破坏了仍有效的旧需求。</li><li>七个模型接受自我改进测试，换成没见过的任务，收益差距明显。</li></ol></div>
         <p class="paper-more"><a href="latest/">阅读全文 ›</a></p>
       </article>
       <div class="funnel">
@@ -323,8 +323,8 @@ a:hover{text-decoration:underline;text-underline-offset:.18em}
         <p class="funnel-s">11 类信源，各取最近的新内容</p>
         <ol class="steps">
           <li class="step"><b>79</b><span>条新内容</span><small>已去掉 60 天内发过的链接</small><span class="meter" aria-hidden="true"><i style="--w:100%"></i></span></li>
-          <li class="step"><b>24</b><span>条入选</span><small>模型当天不可用，用原标题排出</small><span class="meter" aria-hidden="true"><i style="--w:30%"></i></span></li>
-          
+          <li class="step"><b>11</b><span>条入选</span><small>按原始素材核对并修订</small><span class="meter" aria-hidden="true"><i style="--w:14%"></i></span></li>
+          <li class="step"><b>3</b><span>条 30 秒读完</span><small>放在每期最前面</small><span class="meter" aria-hidden="true"><i style="--w:4%"></i></span></li>
         </ol>
         <p class="funnel-src">当期来源：X 上 13 位 builder · Hacker News 10 · Techmeme 8 · Reddit 8 · 论文 8 · 热门模型 3 · GitHub 6 · Product Hunt 4 · 官方博客 5 · 中文媒体 5。</p>
       </div>
@@ -338,7 +338,7 @@ a:hover{text-decoration:underline;text-underline-offset:.18em}
   <p class="lede">一项发布，原文在官方博客，讨论在 Hacker News 和 Reddit，代码在 GitHub，论文在 Hugging Face。想每天跟上，就得每天把这些地方都翻一遍。</p>
   <div class="grid3">
     <article class="tile"><div class="viz" aria-hidden="true"><div class="cloud"><span>OpenAI</span><span>Anthropic</span><span>Google DeepMind</span><span>Hacker News</span><span>Reddit</span><span>GitHub</span><span>Hugging Face</span><span>X</span><span>Techmeme</span><span>Product Hunt</span><span>Qwen</span><span>量子位</span><span>36氪</span></div></div>
-      <h3>每天约 80 条候选内容</h3><p>已存档的 68 期（10 月 20 日至12 月 26 日）里，平均每天有 80 条候选内容进入筛选，入选 33 条。</p></article>
+      <h3>每天约 80 条候选内容</h3><p>已存档的 68 期（10 月 20 日至12 月 26 日）里，平均每天有 80 条候选内容进入筛选，入选 32 条。</p></article>
     <article class="tile"><div class="viz" aria-hidden="true"><div class="langs"><i>EN</i><i>EN</i><i>EN</i><i>EN</i><i>EN</i><i>EN</i><i>EN</i><i>EN</i><i>EN</i><i>EN</i><i class="zh">中</i></div></div>
       <h3>一手信息多是英文</h3><p>这 11 类信源里，10 类是英文。读原文费时间，读转述又容易走样。</p></article>
     <article class="tile"><div class="viz" aria-hidden="true"><div class="hn"><p class="hn-meta">▲ 1971 分 · 624 条评论 · Hacker News</p><p class="hn-title">Astra can read and write weights to improve Qwen</p><span class="hn-claim">转述：数学能力变强了</span></div></div>
@@ -351,11 +351,11 @@ a:hover{text-decoration:underline;text-underline-offset:.18em}
   <h2 class="h2" id="approach-h"><span>11 类信源进来，</span><span class="dim">一页中文出去。</span></h2>
   <p class="lede">用固定的流程代替每天手动刷网站：程序收集素材，模型按规则挑选、改写成中文，程序再把链接和数字填回去。</p>
   <div class="cols3">
-    <div class="col"><h3>一页读完</h3><p>先读「30 秒读完」三条，再看头条和要闻，后面是社区、观点、模型、产品、论文、开源和快讯。最新一期约 4 分钟读完。</p></div>
+    <div class="col"><h3>一页读完</h3><p>先读「30 秒读完」三条，再看头条和要闻，再按当天内容选编开源、模型、产品、论文、观点、社区和快讯。最新一期约 2 分钟读完。</p></div>
     <div class="col"><h3>每条都能回到原文</h3><p>每条都附原文链接。链接，以及来源标签里的分数、星标、点赞，都由程序按素材编号从原始数据填入，不经过模型。</p></div>
     <div class="col"><h3>把边界讲清楚</h3><p>原文写了限制，就照写；热度只说明有多少人关注，不等于已核实；写错了，就在原期公开更正。</p></div>
   </div>
-  <div class="seq-box"><p class="seq-t">一期的顺序</p><ol class="seq"><li><span>30 秒读完</span></li><li><span>头条</span></li><li><span>要闻</span></li><li><span>社区在聊</span></li><li><span>观点</span></li><li><span>新模型</span></li><li><span>新产品</span></li><li><span>论文</span></li><li><span>开源</span></li><li><span>快讯</span></li><li><span>播客</span></li></ol></div>
+  <div class="seq-box"><p class="seq-t">一期的顺序</p><ol class="seq"><li><span>30 秒读完</span></li><li><span>头条</span></li><li><span>要闻</span></li><li><span>开源</span></li><li><span>新模型</span></li><li><span>新产品</span></li><li><span>论文</span></li><li><span>观点</span></li><li><span>社区在聊</span></li><li><span>快讯</span></li><li><span>播客</span></li></ol></div>
 </div></section>
 <section class="band alt" id="references" aria-labelledby="references-h"><div class="wrap">
   <p class="label">参考了谁</p>
@@ -393,7 +393,7 @@ a:hover{text-decoration:underline;text-underline-offset:.18em}
   <div class="srcgrid">
     <article class="srccard" style="--g:var(--g-first)">
       <p class="src-g"><span class="dot"></span>一手发布</p><p class="src-hint">公司和从业者自己发的</p>
-      <ul><li><b>官方博客</b><span>OpenAI、Anthropic、Google DeepMind、Google AI、Qwen、Hugging Face 等</span><em>72 小时内的新文章，外加 follow-builders 的两个博客</em></li><li><b>X 上的 builder</b><span>follow-builders 追踪的账号，多是一线 AI 从业者，如 Andrej Karpathy、Sam Altman</span><em>36 小时内，每个账号取最热 3 条</em></li><li><b>播客</b><span>follow-builders 收录的 Latent Space、No Priors 等</span><em>10 天内的新一期，每天取 1 档</em></li></ul>
+      <ul><li><b>官方博客与版本</b><span>OpenAI、Anthropic、Google DeepMind、Google AI、Qwen、Hugging Face 等</span><em>72 小时内的博客和选定开源项目的稳定版更新</em></li><li><b>X 上的 builder</b><span>follow-builders 追踪的账号，多是一线 AI 从业者，如 Andrej Karpathy、Sam Altman</span><em>36 小时内，每个账号取最热 3 条</em></li><li><b>播客</b><span>follow-builders 收录的 Latent Space、No Priors 等</span><em>10 天内的新一期，每天取 1 档</em></li></ul>
     </article>
     <article class="srccard wide" style="--g:var(--g-community)">
       <p class="src-g"><span class="dot"></span>社区信号</p><p class="src-hint">工程师在投票、在讨论的</p>
@@ -415,7 +415,7 @@ a:hover{text-decoration:underline;text-underline-offset:.18em}
       <dl class="specs">
         <div><dt>模型</dt><dd>DeepSeek-V4.1-Flash<small>接口名 deepseek-flash</small></dd></div>
         <div><dt>模式</dt><dd>深度思考，JSON 输出</dd></div>
-        <div><dt>输入</dt><dd>标题、热度和摘要<small>摘要最多 160–420 字，因信源而异；Hacker News 和 Techmeme 只有标题；播客读逐字稿前 9000 字</small></dd></div>
+        <div><dt>输入</dt><dd>标题、热度和摘要<small>摘要最多 160–850 字，因信源而异；含开源项目更新日志。Hacker News 和 Techmeme 只有标题；播客读逐字稿前 3500 字</small></dd></div>
         <div><dt>输出</dt><dd>素材编号和中文文字<small>链接由程序按编号填入</small></dd></div>
         <div><dt>调用</dt><dd>每天 09:35，1 次<small>JSON 无法解析时重试 1 次</small></dd></div>
         <div><dt>用时</dt><dd class="num">32–59 秒<small>deepseek-flash，10 月 26 日至11 月 7 日的 13 次运行</small></dd></div>
@@ -437,7 +437,7 @@ a:hover{text-decoration:underline;text-underline-offset:.18em}
       <li><p class="trace-t">程序按编号填回链接和分数</p><div class="out"><p class="out-h">标题和正文：模型写的中文</p><p class="out-src"><span class="heat">●●●</span>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="https://www.cnbc.com/2026/11/02/anthropic-ant-s-1-quarter-financials.html">Hacker News · 226 分 ›</a>&nbsp;&nbsp; <a href="https://news.ycombinator.com/item?id=50337439">讨论 ›</a>&nbsp;&nbsp; <a href="https://www.wsj.com/finance/stocks/anthropic-investors-push-for-cautious-valuation-closer-to-1-5-trillion-2f2df9cf">Wall Street Journal · Techmeme ›</a>&nbsp;&nbsp; <a href="https://techcrunch.com/2026/11/02/anthropic-warns-that-its-very-close-to-rsi-capability-aka-self-building-ai/">TechCrunch · Techmeme ›</a></p></div></li>
     </ol>
   </div>
-  <p class="fine">示意：素材和链接取自 11 月 3 日头条那次真实运行，模型返回的 JSON 做了简化。引用了不存在的编号，这一条直接丢掉；模型不可用时，用原标题排出降级版，并在页脚注明。</p>
+  <p class="fine">示意：素材和链接取自 11 月 3 日头条那次真实运行，模型返回的 JSON 做了简化。来源、中文速览或关键数字校验未过时，排除问题后再发布。模型不可用时保留上一份完整日报。</p>
 </div></section>
 <section class="band dark" id="how" aria-labelledby="how-h"><div class="wrap">
   <p class="label">技术架构</p>
@@ -445,14 +445,14 @@ a:hover{text-decoration:underline;text-underline-offset:.18em}
   <p class="lede">不用自己的服务器。收集、编辑、发送、发布都在 GitHub Actions 里完成，代码全部公开。</p>
   <ol class="timeline">
     <li><time class="num">08:10</time><span class="node" aria-hidden="true"></span><div class="body"><h3>闹钟</h3><p>前一天发完就给今天定好闹钟，到点启动并认领当天；04:07 起每 20 分钟一次的定时任务作后备。</p><code>relay.js</code></div></li>
-    <li><time class="num">09:35</time><span class="node" aria-hidden="true"></span><div class="body"><h3>收集</h3><p>并行读取 11 类信源，各取最近的新内容，去掉 60 天内发过的，用时 1–3 秒。</p><code>prepare-digest.js</code></div></li>
+    <li><time class="num">09:35</time><span class="node" aria-hidden="true"></span><div class="body"><h3>收集</h3><p>并行读取 11 类信源，各取最近的新内容，去掉 60 天内发过的，合并重复链接。</p><code>prepare-digest.js</code></div></li>
     <li><time class="num">09:35</time><span class="node" aria-hidden="true"></span><div class="body"><h3>编辑</h3><p>素材编号后交给 DeepSeek，拿回 JSON，再由程序回填链接和数字。</p><code>remix-digest.js</code></div></li>
     <li><time class="num">10:00</time><span class="node" aria-hidden="true"></span><div class="body"><h3>发送</h3><p>邮件经 QQ 邮箱 SMTP 发出。</p><code>deliver.js</code></div></li>
     <li><time class="num">10:00</time><span class="node" aria-hidden="true"></span><div class="body"><h3>发布</h3><p>更新首页、当期、往期、RSS 和 latest.json，由 GitHub Pages 托管。</p><code>publish.js</code></div></li>
   </ol>
   <dl class="facts">
     <div><dt>准点</dt><dd>计划每天 10:00 发出，可能延迟。截至 11 月 7 日，10 月 23 日起的 16 天里，15 天在 10:00:00 发出；11 月 3 日 GitHub 的定时任务到 10:12 才启动，10:13 才发出。<a href="https://github.com/qinxujunai/ai-signal/actions/workflows/daily.yml">每次运行记录</a>公开可查。</dd></div>
-    <div><dt>费用</dt><dd>GitHub Actions 和 Pages 对公开仓库免费；模型按 DeepSeek 的用量计费，每天 1 次调用，解析失败时多 1 次。</dd></div>
+    <div><dt>费用</dt><dd>GitHub Actions 和 Pages 对公开仓库免费；模型按 DeepSeek 的用量计费，正常每天编辑 1 次，临时错误或稿件未通过检查时最多再试 1 次。</dd></div>
     <div><dt>数据接口</dt><dd><a href="latest.json">latest.json</a>：当期的期号、标题、三条要点、信源统计和链接。作者的个人主页每天读取它。</dd></div>
     <div><dt>源代码</dt><dd><a href="https://github.com/qinxujunai/ai-signal">GitHub</a>，MIT 许可，可以自己部署一份。网站不加载外部字体、脚本和统计代码，也不收集邮箱。</dd></div>
   </dl>

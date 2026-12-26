@@ -12,14 +12,19 @@ import { renderIssue, renderArchive } from './render.js';
 import { renderLanding, renderFeed, entryFromArchive } from './site.js';
 
 // `landing` is injectable for tests only.
-export async function publishWeb(webDir, issue, meta, { landing = renderLanding } = {}) {
+export async function publishWeb(webDir, issue, meta, { landing = renderLanding, historical = false } = {}) {
   await mkdir(join(webDir, 'archive'), { recursive: true });
   await mkdir(join(webDir, 'latest'), { recursive: true });
   const page = renderIssue(issue, meta, { mode: 'web', base: '../' });
-  await writeFile(join(webDir, 'latest', 'index.html'), page, 'utf-8');
-  await writeFile(join(webDir, 'archive', `${meta.ymd}.html`), page, 'utf-8');
-  const data = latestJson(issue, meta);
-  await writeFile(join(webDir, 'latest.json'), JSON.stringify(data, null, 2) + '\n', 'utf-8');
+  await writeFile(join(webDir, 'archive', meta.ymd + '.html'), page, 'utf-8');
+  let data;
+  if (historical) {
+    data = JSON.parse(await readFile(join(webDir, 'latest.json'), 'utf-8'));
+  } else {
+    data = latestJson(issue, meta);
+    await writeFile(join(webDir, 'latest', 'index.html'), page, 'utf-8');
+    await writeFile(join(webDir, 'latest.json'), JSON.stringify(data, null, 2) + '\n', 'utf-8');
+  }
 
   const dates = await archiveDates(webDir);
   await writeFile(join(webDir, 'archive', 'index.html'), renderArchive(dates), 'utf-8');
@@ -105,5 +110,6 @@ export function latestJson(issue, meta) {
     sources: Object.fromEntries(SOURCE_KEYS.filter((k) => Number.isFinite(stats[k])).map((k) => [k, stats[k]])),
     missing: missingNames(meta.missing),
     degraded: Boolean(issue.degraded),
+    ...(meta.corrected ? { corrected: true } : {}),
   };
 }
