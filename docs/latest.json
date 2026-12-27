@@ -1,33 +1,35 @@
 {
-  "number": 68,
-  "date": "2026-12-26",
-  "dateLabel": "12月26日周六",
-  "scanned": 79,
-  "picked": 11,
+  "number": 69,
+  "date": "2026-12-27",
+  "dateLabel": "12月27日周日",
+  "scanned": 57,
+  "picked": 9,
   "minutes": 2,
-  "headline": "Garry Tan 把编程并发从 165 降到 24，合并量几乎没变",
-  "intro": "今天最值得复用的做法，是先把已经写完的改动交付，再开下一批任务。",
+  "headline": "Omni-Agent 先查文件怎么读，难题感知得分提高 10.1 个点",
+  "intro": "文件能打开，内容也可能读错。今天有三种值得单独验收的能力，读文件、找图和多轮回答。",
   "tldr": [
-    "GBrain 在两个 17 小时窗口各合并约 86 项改动，测试从 775 次减到 237 次。",
-    "53 个通过最后一轮测试的游戏版本中，25 个破坏了仍有效的旧需求。",
-    "七个模型接受自我改进测试，换成没见过的任务，收益差距明显。"
+    "Omni-Agent 将文件解码和答题分开测，最终答案准确率平均提高 8.8 个百分点。",
+    "DeepSeek 图片搜索支持圈出局部，再用图中选定的区域找图。",
+    "在 360 段模拟医疗对话中，患者反驳后，模型经常放弃原本安全的建议。"
   ],
-  "url": "https://qinxujunai.github.io/ai-signal/archive/2026-12-26.html",
+  "url": "https://qinxujunai.github.io/ai-signal/archive/2026-12-27.html",
   "sources": {
-    "builders": 13,
-    "tweets": 22,
-    "blogs": 5,
-    "hackernews": 10,
+    "builders": 9,
+    "tweets": 17,
+    "blogs": 2,
+    "hackernews": 13,
     "techmeme": 8,
-    "reddit": 8,
-    "papers": 8,
+    "reddit": 0,
+    "papers": 5,
     "models": 3,
-    "github": 6,
-    "products": 4,
+    "github": 3,
+    "products": 0,
     "chinese": 5,
-    "podcasts": 0
+    "podcasts": 1
   },
-  "missing": [],
-  "degraded": false,
-  "corrected": true
+  "missing": [
+    "Reddit",
+    "36氪"
+  ],
+  "degraded": false
 }

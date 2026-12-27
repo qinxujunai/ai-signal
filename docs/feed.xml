@@ -5,8 +5,15 @@
   <link href="https://qinxujunai.github.io/ai-signal/"/>
   <link rel="self" href="https://qinxujunai.github.io/ai-signal/feed.xml"/>
   <id>https://qinxujunai.github.io/ai-signal/</id>
-  <updated>2026-12-26T03:04:34.475Z</updated>
+  <updated>2026-12-27T01:50:21.823Z</updated>
   <author><name>秦徐俊</name><uri>https://qinxujunai.github.io/</uri></author>
+  <entry>
+    <title>Omni-Agent 先查文件怎么读，难题感知得分提高 10.1 个点</title>
+    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-27.html"/>
+    <id>https://qinxujunai.github.io/ai-signal/archive/2026-12-27.html</id>
+    <updated>2026-12-27T01:50:21.823Z</updated>
+    <summary>文件能打开，内容也可能读错。今天有三种值得单独验收的能力，读文件、找图和多轮回答。</summary>
+  </entry>
   <entry>
     <title>Garry Tan 把编程并发从 165 降到 24，合并量几乎没变</title>
     <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-26.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-28.html</id>
     <updated>2026-11-28T01:35:39.991Z</updated>
     <summary>Claude 可靠性争议与台股创纪录外资流出同现，国产算力与机器人生态则连发进展。</summary>
-  </entry>
-  <entry>
-    <title>OpenAI 修正 GPT-6.2 计费错误：Astra 用量上限快 40%</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-27.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-27.html</id>
-    <updated>2026-11-27T01:35:55.402Z</updated>
-    <summary>今天三条成本信号：OpenAI 用量更快耗尽、SAP 为 AI 裁 9% 员工、HN 追问 OpenAI 是否转控成本。</summary>
   </entry>
 </feed>
