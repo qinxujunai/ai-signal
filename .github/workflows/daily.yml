@@ -35,14 +35,18 @@ on:
       mode:
         description: 'now: unpublished issue only. relay: schedule. correction: one approved revision email.'
         type: choice
-        options: [now, relay, correction]
+        options: [now, relay, correction, reviewed]
         default: now
+      reviewed_json:
+        description: 'reviewed only: JSON with artifact ID, source sha256 and public editorial content. No secrets.'
+        type: string
+        default: ''
       wake:
         description: 'relay only: the environment whose wait timer delays the start to the next morning'
         type: string
         default: ''
       for_day:
-        description: 'relay or correction: the Beijing date this run is for, YYYY-MM-DD'
+        description: 'relay, reviewed or correction: the Beijing date this run is for, YYYY-MM-DD'
         type: string
         default: ''
       dry_run:
@@ -108,7 +112,8 @@ jobs:
           echo "key=$KEY" >> "$GITHUB_OUTPUT"
           echo "day=$DAY" >> "$GITHUB_OUTPUT"
           TIMED=false
-          if [ "$EVENT" = "schedule" ] || [ "$MODE" = "relay" ]; then TIMED=true; fi
+          if [ "$EVENT" = "schedule" ] || [ "$MODE" = "relay" ] || [ "$MODE" = reviewed ]; then TIMED=true; fi
+          if [ "$MODE" = reviewed ] && [ "$FOR_DAY" != "$DAY" ]; then echo "Wrong review date"; exit 1; fi
           echo "timed=$TIMED" >> "$GITHUB_OUTPUT"
           if [ "$MODE" = "relay" ] && [ "$FOR_DAY" != "$DAY" ]; then
             echo "::warning::This alarm is for $FOR_DAY but today is $DAY: it went off at the wrong time (a re-run on a later day, or the environment lost its wait timer). Doing nothing."
@@ -122,7 +127,7 @@ jobs:
             # crash after SMTP acceptance, so a missing Pages commit cannot cause a second send.
             count=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=reserved-$KEY" --jq .total_count)
             paused=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=paused-$KEY" --jq .total_count)
-            if [ "$count" -gt 0 ] || { [ "$TIMED" = true ] && [ "$paused" -gt 0 ]; }; then
+            if [ "$count" -gt 0 ] || { [ "$TIMED" = true ] && [ "$MODE" != reviewed ] && [ "$paused" -gt 0 ]; }; then
               echo "skip=true" >> "$GITHUB_OUTPUT"
               echo "hold=true" >> "$GITHUB_OUTPUT"
               echo "Held for review, not sending a duplicate."
@@ -151,8 +156,16 @@ jobs:
           DAY: ${{ steps.today.outputs.day }}
         run: node scripts/revision.js "$DAY" ~/.ai-signal/email.html
 
+      - name: Restore reviewed sources
+        if: steps.today.outputs.skip != 'true' && inputs.mode == 'reviewed'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAY: ${{ steps.today.outputs.day }}
+          REVIEWED_JSON: ${{ inputs.reviewed_json }}
+        run: node scripts/reviewed.js
+
       - name: Collect sources
-        if: steps.today.outputs.skip != 'true' && inputs.mode != 'correction'
+        if: steps.today.outputs.skip != 'true' && inputs.mode != 'correction' && inputs.mode != 'reviewed'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         timeout-minutes: 3
@@ -162,12 +175,14 @@ jobs:
         id: edit
         if: steps.today.outputs.skip != 'true' && inputs.mode != 'correction'
         env:
-          DEEPSEEK_API_KEY: ${{ inputs.dry_run != true && secrets.DEEPSEEK_API_KEY || '' }}
+          MODE: ${{ inputs.mode }}
+          DEEPSEEK_API_KEY: ${{ inputs.dry_run != true && inputs.mode != 'reviewed' && secrets.DEEPSEEK_API_KEY || '' }}
           DRY_RUN: ${{ inputs.dry_run }}
         timeout-minutes: 21
         run: |
           args=()
-          if [ "$DRY_RUN" = true ]; then args+=(--preview); fi
+          if [ "$MODE" = reviewed ]; then args+=(--content "$HOME/.ai-signal/reviewed.json")
+          elif [ "$DRY_RUN" = true ]; then args+=(--preview); fi
           cd scripts
           node remix-digest.js --file ~/.ai-signal/drafts/feed.json --out ~/.ai-signal/email.html --json-out ~/.ai-signal/drafts/issue.json --web-dir ../docs --seen ../data/seen.json "${args[@]}"
 
