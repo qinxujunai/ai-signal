@@ -2,12 +2,12 @@
 // AI Signal — keep tomorrow's alarm set.
 //
 // GitHub's cron starts only 3–5 of the 22 daily ticks, and on 2026-11-03 none before 10:12. So the cron is no longer
-// the only thing that wakes the daily run. Once today's issue is out, the run that sent it asks for tomorrow's run in
+// the only thing that wakes the daily run. The morning run asks for tomorrow's run in
 // advance: a workflow_dispatch of daily.yml in "relay" mode whose first job waits in an environment (WAKE_ENV) with a
 // wait timer. A job waiting on a timer holds no runner and no concurrency lock (measured 2026-11-07: runner null while
 // waiting, started 4 s after the timer). When the timer ends, about 08:10 the next morning, the run claims the day like
-// a scheduled one and waits for 09:35 and 10:00. The cron entries stay as a backup, and between 10:00 and 11:30 any run
-// that sees today's issue out, or sends it, sets one if none is set, so the chain repairs itself.
+// a scheduled one and waits for 09:35 and 10:00. A timed run finishing after editing starts can also keep the chain
+// alive on a failed edition. This does not mark the edition sent or change its publication or retry policy.
 //
 //   node relay.js arm --issue-out true|false [--mode now|relay] [--for-day YYYY-MM-DD] [--dry-run true|false]
 
@@ -23,16 +23,25 @@ export const ARM_WINDOW = ['10:00', '11:30'];
 export const relayTitle = (day) => `relay for ${day}`;
 const OPEN = new Set(['queued', 'pending', 'requested', 'waiting', 'in_progress']);
 
+// DAY is set by the claim step, including on already queued workflows. Only a real morning run for this
+// Beijing date can recover a broken chain independently of delivery. Manual sends still need a receipt.
+export function timedRunDay(mode, { GITHUB_EVENT_NAME: event, DAY: day } = {}) {
+  if (event === 'schedule' || (event === 'workflow_dispatch' && ['relay', 'reviewed'].includes(mode))) return day || '';
+  return '';
+}
+
 // Pure decision: should this run set tomorrow's alarm?
-export function armDecision({ now = new Date(), dryRun = false, mode = 'now', forDay = '', issueOut = false, existing = [] } = {}) {
+export function armDecision({ now = new Date(), dryRun = false, mode = 'now', forDay = '', issueOut = false, timedDay = '', existing = [] } = {}) {
   const today = beijingDate(now);
   const tomorrow = beijingTomorrow(now);
   // An alarm that goes off on the wrong day (a misconfigured timer) must not set another one: that would loop.
   if (mode === 'relay' && forDay !== today) {
     return { arm: false, reason: `this relay run is for ${forDay || 'no day'} but today is ${today}: the alarm went off at the wrong time, so it sets nothing` };
   }
-  if (!inWindow(...ARM_WINDOW, now)) return { arm: false, reason: `outside the ${ARM_WINDOW.join('–')} Beijing window` };
-  if (!issueOut) return { arm: false, reason: "today's issue is not out" };
+  const timed = timedDay === today;
+  const window = timed ? ['09:35', ARM_WINDOW[1]] : ARM_WINDOW;
+  if (!inWindow(...window, now)) return { arm: false, reason: `outside the ${window.join('–')} Beijing window` };
+  if (!issueOut && !timed) return { arm: false, reason: "today's issue is not out" };
   if (existing.some((r) => r.displayTitle === relayTitle(tomorrow) && OPEN.has(r.status))) return { arm: false, reason: `already set for ${tomorrow}` };
   if (dryRun) return { arm: false, wouldArm: true, forDay: tomorrow, reason: `rehearsal: would set the alarm for ${tomorrow}` };
   return { arm: true, forDay: tomorrow, reason: `set the alarm for ${tomorrow}` };
@@ -70,7 +79,11 @@ async function main(argv) {
     console.error('usage: relay.js arm --issue-out true|false [--mode now|relay] [--for-day YYYY-MM-DD] [--dry-run true|false] [--now ISO-time]');
     return 2;
   }
-  const d = armDecision({ ...parseArmArgs(rest), existing: listRuns() });
+  const args = parseArmArgs(rest);
+  const options = { ...args, timedDay: timedRunDay(args.mode, process.env) };
+  // Avoid an API call for a rehearsal, a wrong-day relay or any run outside the morning window.
+  let d = armDecision(options);
+  if (d.arm) d = armDecision({ ...options, existing: listRuns() });
   console.log(`[ai-signal] relay: ${d.reason}`);
   if (!d.arm) return 0;
   gh(['workflow', 'run', WORKFLOW, '-f', 'mode=relay', '-f', `wake=${WAKE}`, '-f', `for_day=${d.forDay}`]);

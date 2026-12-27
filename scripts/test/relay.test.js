@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { beijingTomorrow, inWindow } from '../clock.js';
-import { armDecision, relayTitle, parseArmArgs, alarmState, WAKE_ENV, ARM_WINDOW } from '../relay.js';
+import { armDecision, timedRunDay, relayTitle, parseArmArgs, alarmState, WAKE_ENV, ARM_WINDOW } from '../relay.js';
 
 // A moment given in Beijing time.
 const at = (hhmm, day = '2026-11-07') => new Date(`${day}T${hhmm}:00+08:00`);
@@ -85,4 +85,33 @@ test('relay: after a dispatch, only a run waiting on its timer counts as a worki
   assert.equal(alarmState([{ displayTitle: t, status: 'completed' }], '2026-11-08'), 'missing');
   assert.equal(alarmState([{ displayTitle: relayTitle('2026-11-09'), status: 'waiting' }], '2026-11-08'), 'missing');
   assert.equal(alarmState([], '2026-11-08'), 'missing');
+});
+
+test('relay: a rejected edition at 09:36 can keep tomorrow on schedule without marking today sent', () => {
+  const day = '2026-12-27';
+  const run = { GITHUB_EVENT_NAME: 'workflow_dispatch', DAY: day };
+  const options = { issueOut: false, now: at('09:36', day), forDay: day };
+  for (const [mode, env] of [['now', { ...run, GITHUB_EVENT_NAME: 'schedule' }], ['relay', run], ['reviewed', run]]) {
+    const timed = { ...options, mode, timedDay: timedRunDay(mode, env) };
+    assert.equal(armDecision(timed).forDay, '2026-12-28');
+    assert.equal(armDecision(timed).arm, true);
+    for (const [time, arm] of [['09:34', false], ['09:35', true], ['11:29', true], ['11:30', false]]) {
+      assert.equal(armDecision({ ...timed, now: at(time, day) }).arm, arm);
+    }
+    assert.equal(armDecision({ ...timed, dryRun: true }).arm, false);
+    assert.equal(armDecision({ ...timed, existing: [{ displayTitle: relayTitle('2026-12-28'), status: 'waiting' }] }).arm, false);
+  }
+});
+
+test('relay: a failed manual send, correction, missing claim or stale alarm cannot start a chain', () => {
+  const today = '2026-12-27', yesterday = '2026-12-26';
+  const run = { GITHUB_EVENT_NAME: 'workflow_dispatch', DAY: today };
+  const options = { now: at('10:01', today), issueOut: false };
+  for (const mode of ['now', 'correction', '']) {
+    assert.equal(armDecision({ ...options, mode, timedDay: timedRunDay(mode, run) }).arm, false);
+  }
+  for (const [claimed, forDay] of [[today, yesterday], [yesterday, today], ['', today]]) {
+    const timedDay = timedRunDay('relay', { ...run, DAY: claimed });
+    assert.equal(armDecision({ ...options, mode: 'relay', forDay, timedDay }).arm, false);
+  }
 });

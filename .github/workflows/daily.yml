@@ -5,12 +5,12 @@ name: AI Signal daily issue
 # GitHub's scheduler is late by hours at busy times and drops most runs (22 ticks a day, only 3–5 start; on 2026-11-03
 # none before 10:12), so the cron alone cannot be trusted. Two layers:
 #
-#  1. An alarm set the day before. Once a run has sent today's issue, scripts/relay.js asks for tomorrow's run: it
+#  1. An alarm set the day before. As the morning run finishes, scripts/relay.js asks for tomorrow's run: it
 #     dispatches this workflow in mode "relay" with wake=daily-wake. The first job of that run waits in the environment
 #     "daily-wake", whose wait timer (22 h 10 min; repository Settings -> Environments) holds no runner and no lock and
 #     ends at about 08:10 the next morning. The run then claims the day like a scheduled one.
-#  2. The cron as a backup: a run every 20 minutes from 04:07 to 09:47 Beijing, plus late backups. Between 10:00 and
-#     11:30, any scheduled or alarm run that sees today's issue out, and any run that sends it (a manual one too), sets
+#  2. The cron as a backup: a run every 20 minutes from 04:07 to 09:47 Beijing, plus late backups. Between 09:35 and
+#     11:30, a timed run (even if delivery failed) or a successful manual send from 10:00 sets
 #     tomorrow's alarm if none is set, so the chain repairs itself. Later than that the timer would go off too late.
 #
 # To stop the chain, cancel the waiting "relay for <day>" run. A re-run of an alarm run skips the alarm and goes
@@ -129,7 +129,6 @@ jobs:
             paused=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=paused-$KEY" --jq .total_count)
             if [ "$count" -gt 0 ] || { [ "$TIMED" = true ] && [ "$MODE" != reviewed ] && [ "$paused" -gt 0 ]; }; then
               echo "skip=true" >> "$GITHUB_OUTPUT"
-              echo "hold=true" >> "$GITHUB_OUTPUT"
               echo "Held for review, not sending a duplicate."
             elif [ "$TIMED" = true ] && ! node scripts/clock.js reachable 09:35 300; then
               echo "Too early to wait until 09:35; a later run will take today."; echo "skip=true" >> "$GITHUB_OUTPUT"
@@ -281,11 +280,7 @@ jobs:
           FOR_DAY: ${{ inputs.for_day }}
           DRY_RUN: ${{ inputs.dry_run }}
           SENT: ${{ steps.send.outputs.sent }}
-          HELD: ${{ steps.today.outputs.hold }}
           DAY: ${{ steps.today.outputs.day }}
         run: |
-          # A run that sent knows; the others look at master. A failed fetch must not end the step (bash runs with -e).
-          OUT=false
-          if [ "$SENT" = "true" ] || [ "$HELD" = true ]; then OUT=true
-          elif git fetch --quiet origin "$BRANCH" && git cat-file -e "origin/$BRANCH:docs/archive/$DAY.html" 2>/dev/null; then OUT=true; fi
-          node scripts/relay.js arm --issue-out "$OUT" --mode "$MODE" --for-day "$FOR_DAY" --dry-run "$DRY_RUN"
+          # DAY lets a timed run keep tomorrow on schedule even if editing or delivery failed.
+          node scripts/relay.js arm --issue-out "$SENT" --mode "$MODE" --for-day "$FOR_DAY" --dry-run "$DRY_RUN"
