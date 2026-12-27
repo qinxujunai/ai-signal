@@ -28,6 +28,10 @@ function checkNumbers(text, items, field) {
 }
 
 export function review(c, refs) {
+  return reviewRows(c, refs, true);
+}
+
+function reviewRows(c, refs, final) {
   required(c && chinese(c.headline, 4) && chinese(c.intro, 6), '缺少中文标题或导读');
   required(c.lead && chinese(c.lead.what, 10) && chinese(c.lead.why, 8), '头条缺少事实、限制或影响');
   required(Array.isArray(c.stories) && c.stories.length >= 2 && c.stories.length <= 4, '需有 2 至 4 条要闻');
@@ -36,8 +40,10 @@ export function review(c, refs) {
   const used = new Set(), urls = new Set(), titles = new Set();
   for (const s of Object.values(c).filter(v => typeof v === 'string')) required(validText(s), '标题和导读不得包含链接或联系方式');
   function take(id, type = '') {
+    required(typeof id === 'string' && /^[A-Z][1-9]\d*$/.test(id) && Object.hasOwn(refs, id), '引用了本期不存在的编号');
     const item = refs[id];
-    required(typeof id === 'string' && /^[A-Z][1-9]\d*$/.test(id) && id.startsWith(type) && item && !used.has(id), '编号无效、栏目不符或重复');
+    required(item && id.startsWith(type), '本栏只能用 ' + type + ' 开头的编号');
+    required(!used.has(id), id + ' 重复使用，包括 also 在内每个编号只能出现一次');
     const url = canonical(item.url);
     required(url && !urls.has(url), '来源链接无效或重复');
     used.add(id); urls.add(url);
@@ -75,8 +81,63 @@ export function review(c, refs) {
       c.podcast.points.every(s => chinese(s) && validText(s)), '播客提要不完整');
     checkNumbers([c.podcast.takeaway, ...c.podcast.points].join(' '), [source], '播客');
   }
-  checkNumbers(c.intro, [...used].map(id => refs[id]), '导读');
+  if (final) checkNumbers(c.intro, [...used].map(id => refs[id]), '导读');
   return c;
+}
+
+// Treat the lead and first two stories as a unit: the three takeaways point to
+// them in that order. Never promote a different story or guess a missing ID.
+export function reviewModelDraft(candidate, refs, report = console.error) {
+  if (!candidate?.lead || !Array.isArray(candidate.stories)) return review(candidate, refs);
+  const id = value => {
+    if (typeof value !== 'string') return value;
+    const normalized = value.trim().toUpperCase().replace(/^\[([A-Z]\d+)\]$/, '$1');
+    return Object.hasOwn(refs, normalized) ? normalized : value;
+  };
+  const story = row => {
+    if (!row || typeof row !== 'object') return row;
+    const ref = id(row.ref);
+    if (!Array.isArray(row.also)) return {...row, ref};
+    const also = [...new Set(row.also.map(id))].filter(other => other !== ref);
+    return {...row, ref, also};
+  };
+  const rows = candidate.stories.map(story);
+  const {headline, intro, tldr} = candidate;
+  const core = {headline, intro, tldr, lead:story(candidate.lead), stories:rows.slice(0, 2)};
+  // Intro figures can refer to an optional item. Check them against the final
+  // selection below, never against the unfiltered feed.
+  const probe = draft => reviewRows(draft, refs, false);
+  // A primary source must stay on its own story. Remove redundant copies
+  // from secondary citations, but still require all claims to be supported.
+  const primary = new Set([core.lead, ...core.stories].map(row => row?.ref));
+  const secondary = new Set();
+  for (const row of [core.lead, ...rows]) {
+    if (Array.isArray(row?.also)) row.also = row.also.filter(other => {
+      if (primary.has(other) || secondary.has(other)) return false;
+      secondary.add(other);
+      return true;
+    });
+  }
+  probe(core);
+  let draft = core, dropped = 0;
+  function tryAdding(next) {
+    try { probe(next); draft = next; }
+    catch (err) {
+      if (!(err instanceof EditorialError)) throw err;
+      dropped++;
+    }
+  }
+  for (const row of rows.slice(2, 4)) tryAdding({...draft, stories:[...draft.stories, row]});
+  for (const key of Object.keys(details)) {
+    if (!Array.isArray(candidate[key])) continue;
+    for (const row of candidate[key].slice(0, 4)) {
+      tryAdding({...draft, [key]:[...(draft[key] || []), {...row, ref:id(row?.ref)}]});
+    }
+  }
+  if (candidate.podcast) tryAdding({...draft, podcast:{...candidate.podcast, ref:id(candidate.podcast.ref)}});
+  const checked = review(draft, refs);
+  if (dropped) report('[ai-signal] filtered optional rows', dropped);
+  return checked;
 }
 
 export function parseJSON(raw) {

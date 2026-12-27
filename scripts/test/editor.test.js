@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { canonical, review, edit, parseJSON } from '../editor.js';
+import { canonical, review, reviewModelDraft, edit, parseJSON } from '../editor.js';
 import { renderIssue } from '../render.js';
 import { publishWeb } from '../publish.js';
 import { correction } from '../revision.js';
@@ -73,4 +73,33 @@ test('rebuild preserves latest and Atom identities; one correction contains only
   const bad=renderIssue({...item,degraded:true},data,{mode:'web'});
   await writeFile(join(archive,'2026-12-25.html'),bad);
   await assert.rejects(correction('2026-12-25',archive,'2026-12-26'));
+});
+
+test('a repeated, misfiled or invented optional source cannot sink a good edition or cost another edit',async()=>{
+  const feed = {...refs, G1:{url:'https://example.org/one',description:'Tested with 72 samples.'}};
+  const candidate = {...story, lead:{...story.lead,ref:' [b1] ',also:['P1','B1']},
+    intro:'完整回放覆盖 72 份原始样本。',
+    voices:[{ref:'G1',point:'放错了的仓库解读'}],
+    papers:[{ref:'P1',title:'另一篇文章',insight:'重复使用了编号'}],
+    quick:[{ref:'Q21',text:'引用了不存在的文章'}],
+    repos:[{ref:'G1',insight:'这个仓库可以用于回放测试。'}]};
+  const response = Response.json({choices:[{message:{content:JSON.stringify(candidate)}}]});
+  const t = transport([Response.json({is_available:true}),response]);
+  const output = await edit([], c=>reviewModelDraft(c,feed,()=>{}), t);
+  assert.equal(t.calls,2); // balance read + one edit
+  assert.equal(output.lead.ref,'B1');
+  assert.deepEqual(output.lead.also,[]);
+  assert.equal(output.repos[0].ref,'G1');
+  assert.ok(!output.quick && !output.voices && !output.papers);
+  assert.throws(()=>reviewModelDraft({...candidate,repos:[]},feed,()=>{}), /导读/);
+});
+test('do not guess missing core references, shift takeaways or keep unsupported figures',()=>{
+  const model = c=>reviewModelDraft(c,refs,()=>{});
+  assert.throws(()=>model({...story,lead:{...story.lead,ref:'B9'}}));
+  assert.throws(()=>model({...story,stories:[story.stories[0],story.stories[0]]}));
+  assert.throws(()=>model({...story,headline:'某模型提速 88%'}));
+  assert.throws(()=>model({...story,stories:[story.stories[0]]}));
+  assert.throws(()=>model({...story,tldr:[]}));
+  assert.deepEqual(model({...story,stories:[...story.stories,{ref:'B9'}]}),story);
+  assert.throws(()=>review({...story,quick:[{ref:'H1',text:'已经选过的条目'}]},refs));
 });

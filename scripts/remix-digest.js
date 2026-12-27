@@ -19,7 +19,7 @@ import { homedir } from 'os';
 import { config as loadEnv } from 'dotenv';
 import { renderIssue } from './render.js';
 import { publishWeb } from './publish.js';
-import { edit, review, canonical } from './editor.js';
+import { edit, review, reviewModelDraft, canonical } from './editor.js';
 import { beijingDate } from './clock.js';
 import { heat } from './sources.js';
 
@@ -137,8 +137,8 @@ const SYSTEM = `你是「AI Signal · 信号」的中文主编。读者亲手做
 
 // ── 3. Call the model ───────────────────────────────────────────────────────
 async function writeIssue() {
-  const messages = [{role:'system', content:SYSTEM}, {role:'user', content:'北京日期 ' + ymd + '，本期素材如下。\n' + lines.join('\n')}];
-  return edit(messages, candidate => review(candidate, refs), { key: API_KEY, model: MODEL });
+  const messages = [{role:'system', content:SYSTEM}, {role:'user', content:'北京日期 ' + ymd + '，本期素材如下。\n' + lines.join('\n') + '\n本期编号白名单（只填编号，不带方括号） ' + Object.keys(refs).join(' ') + '。示例编号不可照抄。头条和前两条要闻的主来源不得出现在其他条目的 also 中。没有对应素材的栏目一律省略。'}];
+  return edit(messages, candidate => reviewModelDraft(candidate, refs), { key: API_KEY, model: MODEL });
 }
 
 // ── 4. Resolve IDs to real links and numbers; drop anything that does not resolve ──
