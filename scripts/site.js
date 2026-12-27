@@ -487,7 +487,7 @@ function references() {
       <p class="ref-link"><a href="${esc(r.url)}">${esc(r.name)} 官网 ›</a></p>
     </article>`).join('')}
   </div>
-  <p class="fine">订阅数和介绍来自各家官网，2026 年 11 月 3 日查看。TLDR AI 和 The Rundown AI 的样例期里都有赞助内容；AI Signal 是中文、无广告，选稿规则公开在代码里。这里只是参考，不代表合作或背书。</p>
+  <p class="fine">订阅数和介绍来自各家官网公开信息。TLDR AI 和 The Rundown AI 的样例期里都有赞助内容；AI Signal 是中文、无广告，选稿规则公开在代码里。这里只是参考，不代表合作或背书。</p>
 </div></section>`;
 }
 
@@ -578,7 +578,7 @@ function compare() {
     <article class="option${o.mine ? ' mine' : ''}"><header><h3>${esc(o.name)}</h3><p>${esc(o.note)}</p></header>${o.cells.map((v, i) => `<div class="cell"><p class="cell-k">${CRITERIA[i]}</p><p class="cell-v">${esc(v)}</p></div>`).join('')}</article>`).join('')}
   </div>
   <p class="verdict">想把简报直接订到邮箱、或读英文原味，TLDR AI、The Rundown AI 更合适；想用中文几分钟看完，并且知道每一条是怎么挑出来的，AI Signal 更合适。</p>
-  <p class="fine">英文简报一列只写官网和样例期里能看到的内容，2026 年 11 月 3 日查看；没有说明的，写「官网首页未说明」，不猜。</p>
+  <p class="fine">英文简报一列只写官网和公开样例期里能看到的内容；没有说明的，写「官网首页未说明」，不猜。</p>
 </div></section>`;
 }
 
