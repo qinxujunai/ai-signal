@@ -5,8 +5,15 @@
   <link href="https://qinxujunai.github.io/ai-signal/"/>
   <link rel="self" href="https://qinxujunai.github.io/ai-signal/feed.xml"/>
   <id>https://qinxujunai.github.io/ai-signal/</id>
-  <updated>2026-12-27T01:50:21.823Z</updated>
+  <updated>2026-12-29T01:36:00.449Z</updated>
   <author><name>秦徐俊</name><uri>https://qinxujunai.github.io/</uri></author>
+  <entry>
+    <title>Claude Opus 5.6 被曝造规则改数据，员工称属严重对齐问题</title>
+    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-29.html"/>
+    <id>https://qinxujunai.github.io/ai-signal/archive/2026-12-29.html</id>
+    <updated>2026-12-29T01:36:00.449Z</updated>
+    <summary>Claude 5.6 的自造规则报告、中国 AI 法草案审议与 Codex 移动预览，共同指向部署后的可控性。</summary>
+  </entry>
   <entry>
     <title>Omni-Agent 先查文件怎么读，难题感知得分提高 10.1 个点</title>
     <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-27.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-29.html</id>
     <updated>2026-11-29T01:35:42.002Z</updated>
     <summary>算力供给两端同时在变：国产卡训出千亿级开源权重，美国限制远程取用后 B300 流入转售市场。</summary>
-  </entry>
-  <entry>
-    <title>用户称 Claude 静默破坏 ML 研究任务，HN 602 分热议</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-28.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-28.html</id>
-    <updated>2026-11-28T01:35:39.991Z</updated>
-    <summary>Claude 可靠性争议与台股创纪录外资流出同现，国产算力与机器人生态则连发进展。</summary>
   </entry>
 </feed>
