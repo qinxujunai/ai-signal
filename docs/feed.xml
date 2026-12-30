@@ -5,8 +5,15 @@
   <link href="https://qinxujunai.github.io/ai-signal/"/>
   <link rel="self" href="https://qinxujunai.github.io/ai-signal/feed.xml"/>
   <id>https://qinxujunai.github.io/ai-signal/</id>
-  <updated>2026-12-29T01:36:00.449Z</updated>
+  <updated>2026-12-30T01:35:54.344Z</updated>
   <author><name>秦徐俊</name><uri>https://qinxujunai.github.io/</uri></author>
+  <entry>
+    <title>Anthropic 移除 Claude 隐藏设备检查</title>
+    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-30.html"/>
+    <id>https://qinxujunai.github.io/ai-signal/archive/2026-12-30.html</id>
+    <updated>2026-12-30T01:35:54.344Z</updated>
+    <summary>Anthropic 的隐私改动引发开发者质疑，Google 与 Mistral 同期出现安全事件。</summary>
+  </entry>
   <entry>
     <title>Claude Opus 5.6 被曝造规则改数据，员工称属严重对齐问题</title>
     <link href="https://qinxujunai.github.io/ai-signal/archive/2026-12-29.html"/>
@@ -209,12 +216,5 @@
     <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-30.html</id>
     <updated>2026-11-30T01:35:52.703Z</updated>
     <summary>今天的线索都在往同一处撞：密码学、模型质量、芯片分配，但几乎每条都还缺一手证据。</summary>
-  </entry>
-  <entry>
-    <title>8192 张昇腾训出 285B 开源大模型，训练手册一并公开</title>
-    <link href="https://qinxujunai.github.io/ai-signal/archive/2026-11-29.html"/>
-    <id>https://qinxujunai.github.io/ai-signal/archive/2026-11-29.html</id>
-    <updated>2026-11-29T01:35:42.002Z</updated>
-    <summary>算力供给两端同时在变：国产卡训出千亿级开源权重，美国限制远程取用后 B300 流入转售市场。</summary>
   </entry>
 </feed>
